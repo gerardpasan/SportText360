@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Convierte datos/agenda.txt en eventos.json y para si encuentra un error."""
+import hashlib, json, re, sys, unicodedata
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+AQUI = Path(__file__).resolve().parent
+MES, MADRID = '2027-01', ZoneInfo('Europe/Madrid')
+app = (AQUI.parent / 'app.js').read_text()
+CANALES = set(re.findall(r"^  '([^']+)': 'https", app, re.M))
+DEPORTES = set(re.findall(r"[';]([a-z0-9]+)\|", app))
+DUR = dict(futbol=115, basket=130, famer=195, tenis=240, dardos=180, ciclismo=160, hipica=180, alpino=60, biat=90)
+
+
+def utc(dia, hora):
+    return datetime.fromisoformat(f'{dia}T{hora}').replace(tzinfo=MADRID).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+
+
+eventos, fallos, vistos, revisado = [], [], set(), None
+for n, linea in enumerate((AQUI / 'agenda.txt').read_text().splitlines(), 1):
+    if linea.startswith('@revisado'):
+        revisado = utc(*linea.split()[1:3])
+    if not linea.strip() or linea[0] in '#@':
+        continue
+    c = [x.strip() for x in linea.split('|')]
+    if len(c) != 7:
+        fallos.append(f'línea {n}: hay {len(c)} campos y deben ser 7'); continue
+    d, h, sp, a, b, comp, tv = c
+    canales = [x.strip() for x in tv.split(',') if x.strip()]
+    malos = [x for x in canales if x.rstrip('*') not in CANALES]
+    if malos: fallos.append(f'línea {n}: canal desconocido {malos}')
+    if sp not in DEPORTES: fallos.append(f'línea {n}: deporte desconocido {sp}')
+    try:
+        ini = utc(f'{MES}-{d}', h)
+    except ValueError as e:
+        fallos.append(f'línea {n}: {e}'); continue
+    # El identificador no cambia si cambia la hora: así no se pierden los avisos guardados
+    clave = unicodedata.normalize('NFKD', '|'.join((MES, sp, a, b, comp)))
+    i = 'e' + hashlib.sha256(clave.encode()).hexdigest()[:10]
+    if i in vistos: fallos.append(f'línea {n}: evento repetido')
+    vistos.add(i)
+    eventos.append({'id': i, 'sp': sp, 'ini': ini, 'dur': DUR.get(sp, 120), 'a': a, **({'b': b} if b else {}), 'c': comp, 'tv': {'ES': canales} if canales else {}})
+if not revisado: fallos.append('falta la línea @revisado')
+if fallos: sys.exit('\n'.join(fallos))
+eventos.sort(key=lambda e: (e['ini'], e['sp'], e['a']))
+(AQUI.parent / 'eventos.json').write_text(json.dumps({'revisado': revisado, 'eventos': eventos}, ensure_ascii=False, separators=(',', ':')).replace('{"id"', '\n{"id"') + '\n')
+print(len(eventos), 'eventos,', len({e['sp'] for e in eventos}), 'deportes,', sum(not e['tv'] for e in eventos), 'sin canal')

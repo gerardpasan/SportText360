@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
-<!-- Datos ficticios: quitar esta línea cuando haya datos reales -->
+<!-- En pruebas: quitar esta línea al publicar -->
 <meta name="robots" content="noindex">
 <title>SportText360 · Qué deporte hay y dónde verlo</title>
 <meta name="description" content="Guía de deportes con aspecto de teletexto: qué eventos hay, a qué hora y en qué plataforma se ven en tu país.">
@@ -12,7 +12,7 @@
 <meta property="og:title" content="SportText360"><meta property="og:description" content="Qué deporte hay y dónde verlo."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://sporttext360.appsis360.com/"><meta property="og:image" content="https://sporttext360.appsis360.com/icon-512.png">
 <link rel="canonical" href="https://sporttext360.appsis360.com/">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 <div id="app"></div>
@@ -96,15 +96,15 @@
 </article>
 </sc-for>
 <sc-if value="{{ev.tbc}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 0; border-bottom: 2px dotted #5A5A5A"><div style="font-size: 26px; color: #FF7BF5">{{ev.noTitle}}</div><div>{{ev.noText}}</div></div></sc-if>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span>Revisado a las {{checked}}</span><button onClick="{{report}}" style="min-height: 46px; border: 0; background: transparent; padding: 0; color: #3FE0FF; text-decoration: underline">Avisar de un error</button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span>Agenda revisada el {{checked}}. Puede haber cambios.</span></div>
 
 <sc-if value="{{ev.soon}}" hint-placeholder-val="{{ true }}">
 <section style="border: 2px solid #3DFF6E; padding: 12px; margin-top: 10px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 12px"><div style="flex: 1"><h2 style="margin: 0; font-weight: 400; font-size: 28px; line-height: 1; color: #3DFF6E">Avísame antes</h2><div>{{ev.bellText}}</div></div>
-<button role="switch" aria-checked="{{ev.follow}}" aria-label="Avísame antes" onClick="{{ev.bell}}" style="flex: none; width: 64px; height: 46px; border: 2px solid #3DFF6E; background: {{ev.swBg}}; color: {{ev.swFg}}; font-size: 26px; padding: 0">{{ev.swText}}</button></div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="flex: 1"><h2 style="margin: 0; font-weight: 400; font-size: 28px; line-height: 1; color: #3DFF6E">Mis eventos</h2><div>{{ev.bellText}}</div></div>
+<button role="switch" aria-checked="{{ev.follow}}" aria-label="Guardar evento" onClick="{{ev.bell}}" style="flex: none; width: 64px; height: 46px; border: 2px solid #3DFF6E; background: {{ev.swBg}}; color: {{ev.swFg}}; font-size: 26px; padding: 0">{{ev.swText}}</button></div>
 <sc-if value="{{ev.follow}}" hint-placeholder-val="{{ true }}">
 <div role="group" aria-label="Con cuánta antelación" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{leads}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 46px; border: 2px solid {{l.bd}}; background: {{l.bg}}; color: {{l.fg}}; padding: 0">{{l.label}}</button></sc-for></div>
-<div>En iPhone, instala antes la app para recibir avisos.</div>
+<div>De momento solo se guarda aquí: el aviso todavía no suena.</div>
 </sc-if>
 </section>
 </sc-if>
@@ -136,19 +136,19 @@
 <sc-if value="{{isCountry}}" hint-placeholder-val="{{ false }}">
 <section style="flex: none; background: #0A35B8; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><button onClick="{{closeCountry}}" aria-label="Volver" style="flex: none; width: 44px; height: 44px; border: 2px solid #FFFFFF; background: #000000; color: #FFFFFF; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h2v2H6zM4 3h2v2H4zM2 5h2v2H2zM4 7h2v2H4zM6 9h2v2H6z"/></svg></button><h1 style="margin: 0; font-weight: 400; color: #FFCC00; line-height: 0.9; font-size: 40px">¿Dónde lo ves?</h1></div>
-<div>Verás las plataformas de ese país y los horarios en su hora.</div>
+<div>Verás los horarios en la hora de ese país. Canales, por ahora, solo de España.</div>
 <label for="sg-pais">Busca tu país</label>
 <input id="sg-pais" type="text" value="{{query}}" onChange="{{onQuery}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 2px solid #FFFFFF; background: #000000; color: #FFCC00; padding: 0 12px; font-size: 26px">
 </section>
 <main style="flex: 1 0 auto; padding: 4px 0 18px">
 <sc-for list="{{countries}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="width: 100%; min-height: 54px; border: 0; border-bottom: 2px dotted #5A5A5A; background: {{c.bg}}; color: {{c.fg}}; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; text-align: left; font-size: 24px"><span>{{c.name}}</span><span>{{c.time}}</span></button></sc-for>
-<sc-if value="{{noCountry}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 16px; color: #FF7BF5">Este país no está en el ejemplo. Prueba con otro nombre.</div></sc-if>
+<sc-if value="{{noCountry}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 16px; color: #FF7BF5">Este país aún no está. Prueba con otro nombre.</div></sc-if>
 <div style="padding: 12px 16px 0">El primer país sale de los ajustes de tu móvil. No usamos tu ubicación.</div>
 </main>
 </sc-if>
 
 <footer style="flex: none; margin-top: auto; background: #002B66; padding: 10px 16px 12px; text-align: center; font-size: 20px">
-<div style="color: #FFCC00">Ejemplo con datos ficticios</div>
+<div style="color: #FFCC00">Versión de prueba. Revisado: {{checked}}</div><sc-if value="{{old}}"><div style="color: #FF7BF5">Agenda antigua: confirma en la plataforma</div></sc-if>
 <div style="display: flex; justify-content: space-between"><a href="https://appsis360.com" style="min-height: 44px; display: flex; align-items: center; color: #FFFFFF">appsis360.com</a><sc-for list="{{foot}}" as="f" hint-placeholder-count="3"><button onClick="{{f.go}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; text-decoration: underline">{{f.label}}</button></sc-for></div>
 <div>{{brand}}360 {{version}}<br>Generated by GpM1978</div>
 </footer>
@@ -160,6 +160,6 @@
 <nav aria-label="Teclas de color" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{keys}}" as="k" hint-placeholder-count="4"><button onClick="{{k.go}}" style="min-height: 52px; border: 0; padding: 0; background: {{k.bg}}; color: #000000">{{k.label}}</button></sc-for></nav>
 </div>
 </template>
-<script src="motor.js?v=1" defer></script><script src="app.js?v=1" defer></script><script src="aviso360.js?v=1" data-app="sporttext360" data-nombre="SportText360" data-version="v1" defer></script>
+<script src="motor.js?v=2" defer></script><script src="app.js?v=2" defer></script><script src="aviso360.js?v=2" data-app="sporttext360" data-nombre="SportText360" data-version="v2" defer></script>
 </body>
 </html>
