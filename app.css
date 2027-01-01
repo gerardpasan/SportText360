@@ -15,3 +15,17 @@ input,article a,[role=switch],[role=group] button,button[aria-label=Volver],butt
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #FFF;outline-offset:-3px}
 [data-lado]::-webkit-scrollbar{display:none}
 input::placeholder{color:#8FA0C4;opacity:1}
+/* Recorrido y guía para instalar */
+.g-d{width:min(92vw,420px);max-height:90dvh;overflow:auto;border:1px solid #8FA0C4;border-radius:12px;background:#0B0F19;color:#FFF;padding:16px;font-family:Plex,'Arial Narrow',Arial,sans-serif;font-size:16px;line-height:1.35}
+.g-d::backdrop{background:rgba(0,0,0,.7)}
+.g-d h2{margin:12px 0 6px;font-size:21px;font-weight:600;line-height:1.15;color:#FFCC00}
+.g-d p{margin:0 0 10px}.g-d ol{margin:8px 0 12px;padding-left:22px}.g-d li{margin:6px 0}
+.g-d svg{display:block;width:100%;height:auto;margin-top:8px;background:#0B0F19;border:1px solid #2A3550;border-radius:8px}
+.g-r{display:flex;justify-content:space-between;align-items:center}.g-m{color:#86D9F0}
+.g-b{display:block;width:100%;min-height:48px;margin-top:8px;border:0;border-radius:8px;background:#FFCC00;color:#0B0F19;font-weight:600;font-size:17px}
+.g-b.g-s{background:transparent;border:1px solid #8FA0C4;color:#FFF}
+.g-b.g-lk{width:auto;min-height:44px;margin:0;padding:0 4px;background:transparent;color:#86D9F0;text-decoration:underline;font-weight:400}
+.g-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-pts{display:flex;gap:6px;justify-content:center;margin:6px 0 2px}.g-pts i{width:8px;height:8px;border-radius:4px;background:#2A3550}.g-pts i.on{width:22px;background:#FFCC00}
+.g-ch{display:flex;gap:6px;flex-wrap:wrap}.g-ch button{min-height:44px;padding:0 14px;border:1px solid #8FA0C4;border-radius:8px;background:#0B0F19;color:#FFF}.g-ch button[aria-pressed=true]{background:#FFCC00;border-color:#FFCC00;color:#0B0F19;font-weight:600}
+.g-ch .g-b{flex:1;width:auto;margin:0;font-size:16px}

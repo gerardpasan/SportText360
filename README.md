@@ -2,7 +2,7 @@
 
 Qué deporte hay, a qué hora y en qué plataforma verlo, con aspecto de teletexto. No emite partidos: lleva a la plataforma. Dirección: [sporttext360.appsis360.com](https://sporttext360.appsis360.com/)
 
-**Estado: versión de prueba.** Agenda real de España, revisada a mano. Otros países ven los horarios en su hora, todavía sin canales.
+Agenda real de España, revisada a mano. Otros países ven los horarios en su hora, todavía sin canales.
 
 ## Archivos
 
@@ -10,6 +10,7 @@ Qué deporte hay, a qué hora y en qué plataforma verlo, con aspecto de teletex
 - `motor.js`: dibuja la plantilla (`{{valor}}`, `<sc-if>` y `<sc-for>`) y guarda las preferencias. Los textos entran siempre como texto, nunca como código.
 - `app.js`: deportes, países, eventos de ejemplo y navegación.
 - `datos/agenda.txt`: la agenda, una línea por evento, con sus fuentes. `datos/generar.py` la comprueba y crea `eventos.json`, que es lo que lee la app.
+- `guia.js`: recorrido inicial y guía para instalar. `uso360.js`: contador de uso, común a las apps 360.
 - `sw.js`: funcionamiento sin conexión. `aviso360.js`: aviso de versión nueva, común a las apps 360.
 - `fonts/`: letras IBM Plex Sans Condensed y Plex Mono (SIL Open Font License 1.1).
 
@@ -27,7 +28,7 @@ Cada mañana, una tarea programada revisa la agenda y sube solo estos dos archiv
 
 ## Seguridad y datos
 
-- Sin cuentas, sin servidor y sin claves. País, deportes favoritos y avisos se guardan solo en el dispositivo.
+- Sin cuentas y sin claves. Solo el contador de uso envía un número sin datos personales (se desactiva con `?nocontar=1`). País, deportes favoritos y avisos se guardan solo en el dispositivo.
 - El primer país sale de la zona horaria del dispositivo. No se pide la ubicación.
 - Cada campo de `eventos.json` se comprueba antes de usarlo, y solo se enlaza a los canales escritos en `app.js`.
 - Política de contenido estricta: sin código en línea ni recursos de otras webs.
@@ -37,12 +38,10 @@ Cada mañana, una tarea programada revisa la agenda y sube solo estos dos archiv
 - Actualizar la agenda sin hacerlo a mano.
 - Canales de otros países.
 - Avisos de verdad: ahora solo se guardan.
-- Recorrido inicial, guía de instalación con pestañas y manual.
-- Ficha en la web, privacidad y contador de uso (`uso360.js`).
-- Quitar `noindex` de `index.html` al publicar.
 
 ## Historial de versiones
 
+- **v7 · 01/01/2027:** recorrido inicial (no sale a quien llega por el enlace de un evento), guía de instalación con pestañas, manual en la web y contador de uso. Publicada: sin `noindex`.
 - **v6 · 01/01/2027:** botón Actualizar en el inicio: descarga la última agenda publicada y dice si hay cambios. Compartir la app o un evento, con enlace corto (`/#3fa9c1`, las seis primeras cifras del identificador) y vista previa (`portada.png`).
 - **v5 · 01/01/2027:** el inicio filtra por día, deporte, gratis y texto (equipo, competición o canal).
 - **v4 · 01/01/2027:** aspecto más limpio: letra normal, dibujos de línea y colores más suaves. Ajustes para iPhone y menú de compartir.

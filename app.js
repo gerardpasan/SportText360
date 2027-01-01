@@ -13,7 +13,7 @@ const URLS = {
   'TV3': 'https://www.3cat.cat/',
   'TVG': 'https://www.crtvg.es/'
 };
-const VERSION = 'v6', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
+const VERSION = 'v7', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};
@@ -236,7 +236,7 @@ class Component extends Logic {
       shareTabs: isEvent ? [['evento', 'Este evento'], ['app', 'Toda la app']].map(([k, label]) => ({ label, on: s.share === k, bg: s.share === k ? '#FFCC00' : '#0B0F19', fg: s.share === k ? '#0B0F19' : '#FFFFFF', pick: () => this.setState({ share: k }) })) : [],
       shareTitle: isEvent ? 'Compartir' : 'Compartir la app', shareText: text.replaceAll('*', ''), shareWa: 'https://wa.me/?text=' + encodeURIComponent(text), sharedWa: () => setTimeout(() => this.setState({ share: null }), 300),
       canShare: !!navigator.share, shareMore: () => navigator.share({ text: text.replaceAll('*', '') }).then(() => this.setState({ share: null }), (e) => { if (e.name !== 'AbortError') this.copiar(text.replaceAll('*', '')); }), shareCopy: () => this.copiar(text.replaceAll('*', '')),
-      foot: [['Manual', 'El manual aún no está hecho.'], ['Recorrido', 'El recorrido aún no está hecho.'], ['Instalar', 'Android: menú del navegador, Instalar. iPhone: en Safari, Compartir y Añadir a pantalla de inicio.']].map(([label, m]) => ({ label, go: say(m) })),
+      foot: [['Manual', 'manual'], ['Recorrido', 'tour'], ['Instalar', 'guia']].map(([label, k]) => ({ label, go: () => window.SportGuia?.[k]() })),
       update: actualizar, updating: !!s.busy, updateText: s.busy ? 'Buscando…' : 'Actualizar',
       hasMsg: !!s.msg, msg: s.msg, closeMsg: say('')
     };
