@@ -1,4 +1,20 @@
-{"revisado":"2027-01-01T10:25Z","eventos":[
+{"revisado":"2027-01-01T10:25Z","destacados":[
+{"id":"e0eeeceaee9","t":"El Mundial de Dardos, gratis","x":"Se completan las semifinales del Campeonato del Mundo.","dias":1},
+{"id":"eb978734073","t":"Derbi en Barcelona","x":"Espanyol y Barça se ven las caras en LaLiga.","dias":2},
+{"id":"eb1191ae7b7","t":"Noche NBA en buen horario","x":"Nuggets y Knicks, sin tener que madrugar.","dias":1},
+{"id":"e2dd4eaddcb","t":"Final del Mundial de Dardos","x":"Se decide el campeón del mundo.","dias":3},
+{"id":"e5394bf67ca","t":"Duelo clásico de la Liga Endesa","x":"Barça y Baskonia, el domingo por la tarde.","dias":2},
+{"id":"edf701859e3","t":"Se decide el Cuatro Trampolines","x":"Cuarta y última parada del torneo de saltos.","dias":3},
+{"id":"eb65b11f61b","t":"Copa del Rey en abierto","x":"El Real Madrid visita al CE Europa en octavos.","dias":4},
+{"id":"e43ad0c0085","t":"Noche grande de Euroliga","x":"Real Madrid y Olympiacos, en la Euroliga.","dias":3},
+{"id":"e631045dfa5","t":"Final de la United Cup","x":"El primer gran título por equipos del año en el tenis.","dias":4},
+{"id":"e2dcc729800","t":"Vuelve la Champions","x":"El Real Madrid recibe al LASK en la penúltima jornada.","dias":21},
+{"id":"edce31fe840","t":"El Barça, en Lisboa","x":"Sporting y Barça, en la Champions.","dias":10},
+{"id":"efd81cffcd2","t":"Final del Open de Australia","x":"El primer Grand Slam del año, en la final femenina.","dias":14},
+{"id":"eceb0dc1e73","t":"Supercopa de España en Estambul","x":"Barça y Atlético abren las semifinales.","dias":14},
+{"id":"e3bf3e415d3","t":"Segunda semifinal de la Supercopa","x":"Real Sociedad y Real Madrid, por un sitio en la final.","dias":7},
+{"id":"e029b9dbb6d","t":"Final de la Supercopa","x":"El primer título del año para el fútbol masculino español.","dias":7},
+{"id":"ecad387d107","t":"Llega la Super Bowl","x":"La final de la NFL, en abierto, en la madrugada del domingo al lunes.","dias":45}],"eventos":[
 {"id":"e3cde05f3bf","sp":"tenis","ini":"2027-01-01T09:00Z","dur":240,"a":"Polonia","b":"Suiza","c":"United Cup, grupos","tv":{}},
 {"id":"e1edc6f8ea2","sp":"dardos","ini":"2027-01-01T12:30Z","dur":180,"a":"Cuartos de final, sesión 1","c":"Mundial PDC","tv":{"ES":["DAZN*"]}},
 {"id":"edb495a6b36","sp":"hipica","ini":"2027-01-01T12:30Z","dur":180,"a":"Mishref bin Shannan Cup","c":"Temporada de Riad","tv":{"ES":["DAZN*"]}},
@@ -146,4 +162,13 @@
 {"id":"e78b42809dd","sp":"basket","ini":"2027-01-08T20:00Z","dur":130,"a":"Kids&Us Manresa","b":"Barça","c":"Liga Endesa","tv":{"ES":["DAZN"]}},
 {"id":"e5369f71a53","sp":"rally","ini":"2027-01-09T20:00Z","dur":120,"a":"Resumen del prólogo","c":"Rally Dakar","tv":{"ES":["DAZN"]}},
 {"id":"e631045dfa5","sp":"tenis","ini":"2027-01-10T06:30Z","dur":240,"a":"Final","c":"United Cup","tv":{}},
-{"id":"e101cc8e2e5","sp":"rally","ini":"2027-01-10T20:00Z","dur":120,"a":"Resumen de la etapa 1","c":"Rally Dakar","tv":{"ES":["DAZN"]}}]}
+{"id":"e101cc8e2e5","sp":"rally","ini":"2027-01-10T20:00Z","dur":120,"a":"Resumen de la etapa 1","c":"Rally Dakar","tv":{"ES":["DAZN"]}},
+{"id":"ebe573e5aec","sp":"futbol","ini":"2027-01-19T17:45Z","dur":115,"a":"Bodø/Glimt","b":"Atlético de Madrid","c":"Champions League, jornada 7","tv":{"ES":["Movistar Plus+"]}},
+{"id":"e2dcc729800","sp":"futbol","ini":"2027-01-19T20:00Z","dur":115,"a":"Real Madrid","b":"LASK","c":"Champions League, jornada 7","tv":{"ES":["Movistar Plus+"]}},
+{"id":"e2c14c08e4c","sp":"futbol","ini":"2027-01-20T20:00Z","dur":115,"a":"Real Betis","b":"Arsenal","c":"Champions League, jornada 7","tv":{"ES":["Movistar Plus+"]}},
+{"id":"edce31fe840","sp":"futbol","ini":"2027-01-20T20:00Z","dur":115,"a":"Sporting CP","b":"FC Barcelona","c":"Champions League, jornada 7","tv":{"ES":["Movistar Plus+"]}},
+{"id":"efd81cffcd2","sp":"tenis","ini":"2027-01-30T08:30Z","dur":240,"a":"Final femenina","c":"Open de Australia","tv":{"ES":["Eurosport","HBO Max"]}},
+{"id":"eceb0dc1e73","sp":"futbol","ini":"2027-02-02T19:00Z","dur":115,"a":"FC Barcelona","b":"Atlético de Madrid","c":"Supercopa de España, semifinal","tv":{"ES":["Movistar Plus+"]}},
+{"id":"e3bf3e415d3","sp":"futbol","ini":"2027-02-03T19:00Z","dur":115,"a":"Real Sociedad","b":"Real Madrid","c":"Supercopa de España, semifinal","tv":{"ES":["Movistar Plus+"]}},
+{"id":"e029b9dbb6d","sp":"futbol","ini":"2027-02-06T19:00Z","dur":115,"a":"Final","c":"Supercopa de España","tv":{"ES":["Movistar Plus+"]}},
+{"id":"ecad387d107","sp":"famer","ini":"2027-02-14T23:30Z","dur":195,"a":"Super Bowl LXI","c":"NFL","tv":{"ES":["Mediaset*"]}}]}

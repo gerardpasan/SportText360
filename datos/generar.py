@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convierte datos/agenda.txt en eventos.json y para si encuentra un error."""
 import hashlib, json, re, sys, unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -45,11 +45,26 @@ for n, linea in enumerate((AQUI / 'agenda.txt').read_text().splitlines(), 1):
     if any(v[:7] == i[:7] and v != i for v in vistos): fallos.append(f'línea {n}: el enlace corto coincide con otro evento')
     vistos.add(i)
     eventos.append({'id': i, 'sp': sp, 'ini': ini, 'dur': DUR.get(sp, 120), 'a': a, **({'b': b} if b else {}), 'c': comp, 'tv': {'ES': canales} if canales else {}})
+# Carrusel: cada mensaje tiene que apuntar a un evento de la agenda
+destacados, por = [], {}
+for e in eventos:
+    por.setdefault((datetime.strptime(e['ini'], '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc).astimezone(MADRID).strftime('%Y-%m-%d'), e['a'], e['c']), e['id'])
+hoy = datetime.now(MADRID).strftime('%Y-%m-%d')
+for n, linea in enumerate((AQUI / 'destacados.txt').read_text().splitlines(), 1):
+    if not linea.strip() or linea[0] == '#': continue
+    c = [x.strip() for x in linea.split('|')]
+    if len(c) != 6: fallos.append(f'destacados, línea {n}: hay {len(c)} campos y deben ser 6'); continue
+    d, a, comp, tit, tex, dias = c
+    if not tit or not tex or len(tit) > 40 or len(tex) > 90: fallos.append(f'destacados, línea {n}: titular o texto vacío o demasiado largo')
+    if not dias.isdigit() or not 0 <= int(dias) <= 60: fallos.append(f'destacados, línea {n}: los días van de 0 a 60'); continue
+    if (d, a, comp) in por: destacados.append({'id': por[(d, a, comp)], 't': tit, 'x': tex, 'dias': int(dias)})
+    elif d >= hoy: fallos.append(f'destacados, línea {n}: ese evento no está en la agenda')
 ahora = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
 if not revisado: fallos.append('falta la línea @revisado')
 elif revisado > ahora: fallos.append('@revisado está en el futuro')
-if sum(e['ini'] > ahora for e in eventos) < 10: fallos.append('quedan menos de 10 eventos por venir: no se publica')
+tope = (datetime.now(timezone.utc) + timedelta(days=7)).strftime('%Y-%m-%dT%H:%MZ')
+if sum(ahora < e['ini'] < tope for e in eventos) < 10: fallos.append('hay menos de 10 eventos en los próximos 7 días: no se publica')
 if fallos: sys.exit('\n'.join(fallos))
 eventos.sort(key=lambda e: (e['ini'], e['sp'], e['a']))
-(AQUI.parent / 'eventos.json').write_text(json.dumps({'revisado': revisado, 'eventos': eventos}, ensure_ascii=False, separators=(',', ':')).replace('{"id"', '\n{"id"') + '\n')
-print(len(eventos), 'eventos,', len({e['sp'] for e in eventos}), 'deportes,', sum(not e['tv'] for e in eventos), 'sin canal')
+(AQUI.parent / 'eventos.json').write_text(json.dumps({'revisado': revisado, 'destacados': destacados, 'eventos': eventos}, ensure_ascii=False, separators=(',', ':')).replace('{"id"', '\n{"id"') + '\n')
+print(len(eventos), 'eventos,', len({e['sp'] for e in eventos}), 'deportes,', sum(not e['tv'] for e in eventos), 'sin canal,', len(destacados), 'destacados')

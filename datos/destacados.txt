@@ -1,0 +1,21 @@
+# Mensajes del carrusel del inicio. Cada línea apunta a un evento que ya está en agenda.txt.
+# día | local (igual que en la agenda) | competición (igual) | titular (máx. 40) | texto (máx. 90) | días antes en que empieza a salir
+# El mensaje desaparece solo al terminar el evento. La hora y el canal los pone la app: no los escribas aquí.
+# Solo hechos comprobados: finales, eliminatorias, derbis, estrenos, grandes partidos gratis. Nada de pronósticos ni exageraciones.
+
+2027-01-01|Cuartos de final, sesión 2|Mundial PDC|El Mundial de Dardos, gratis|Se completan las semifinales del Campeonato del Mundo.|1
+2027-01-02|Espanyol|LaLiga, jornada 18|Derbi en Barcelona|Espanyol y Barça se ven las caras en LaLiga.|2
+2027-01-02|Denver Nuggets|NBA|Noche NBA en buen horario|Nuggets y Knicks, sin tener que madrugar.|1
+2027-01-03|Final|Mundial PDC|Final del Mundial de Dardos|Se decide el campeón del mundo.|3
+2027-01-03|Barça|Liga Endesa, jornada 16|Duelo clásico de la Liga Endesa|Barça y Baskonia, el domingo por la tarde.|2
+2027-01-06|Saltos: final masculina|Cuatro Trampolines, Bischofshofen|Se decide el Cuatro Trampolines|Cuarta y última parada del torneo de saltos.|3
+2027-01-06|CE Europa|Copa del Rey, octavos|Copa del Rey en abierto|El Real Madrid visita al CE Europa en octavos.|4
+2027-01-07|Real Madrid|Euroliga|Noche grande de Euroliga|Real Madrid y Olympiacos, en la Euroliga.|3
+2027-01-10|Final|United Cup|Final de la United Cup|El primer gran título por equipos del año en el tenis.|4
+2027-01-19|Real Madrid|Champions League, jornada 7|Vuelve la Champions|El Real Madrid recibe al LASK en la penúltima jornada.|21
+2027-01-20|Sporting CP|Champions League, jornada 7|El Barça, en Lisboa|Sporting y Barça, en la Champions.|10
+2027-01-30|Final femenina|Open de Australia|Final del Open de Australia|El primer Grand Slam del año, en la final femenina.|14
+2027-02-02|FC Barcelona|Supercopa de España, semifinal|Supercopa de España en Estambul|Barça y Atlético abren las semifinales.|14
+2027-02-03|Real Sociedad|Supercopa de España, semifinal|Segunda semifinal de la Supercopa|Real Sociedad y Real Madrid, por un sitio en la final.|7
+2027-02-06|Final|Supercopa de España|Final de la Supercopa|El primer título del año para el fútbol masculino español.|7
+2027-02-15|Super Bowl LXI|NFL|Llega la Super Bowl|La final de la NFL, en abierto, en la madrugada del domingo al lunes.|45

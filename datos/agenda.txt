@@ -174,3 +174,15 @@
 2027-01-02|13:30|hipica|Ministry of Sports Cup||Temporada de Riad|DAZN*
 2027-01-09|21:00|rally|Resumen del prólogo||Rally Dakar|DAZN
 2027-01-10|21:00|rally|Resumen de la etapa 1||Rally Dakar|DAZN
+
+## Grandes citas más allá de esta semana (movistar.es, matchcalendar.football, hoqaipost.com con dato de la WTA, neogol.com, elfolio.es)
+2027-01-19|18:45|futbol|Bodø/Glimt|Atlético de Madrid|Champions League, jornada 7|Movistar Plus+
+2027-01-19|21:00|futbol|Real Madrid|LASK|Champions League, jornada 7|Movistar Plus+
+2027-01-20|21:00|futbol|Sporting CP|FC Barcelona|Champions League, jornada 7|Movistar Plus+
+2027-01-20|21:00|futbol|Real Betis|Arsenal|Champions League, jornada 7|Movistar Plus+
+2027-01-30|09:30|tenis|Final femenina||Open de Australia|Eurosport, HBO Max
+2027-02-02|20:00|futbol|FC Barcelona|Atlético de Madrid|Supercopa de España, semifinal|Movistar Plus+
+2027-02-03|20:00|futbol|Real Sociedad|Real Madrid|Supercopa de España, semifinal|Movistar Plus+
+2027-02-06|20:00|futbol|Final||Supercopa de España|Movistar Plus+
+# Mediaset tiene los derechos en abierto; aún no ha dicho en cuál de sus canales
+2027-02-15|00:30|famer|Super Bowl LXI||NFL|Mediaset*

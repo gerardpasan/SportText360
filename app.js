@@ -11,9 +11,13 @@ const URLS = {
   'La 2': 'https://www.rtve.es/play/',
   'Teledeporte': 'https://www.rtve.es/play/',
   'TV3': 'https://www.3cat.cat/',
-  'TVG': 'https://www.crtvg.es/'
+  'TVG': 'https://www.crtvg.es/',
+  'Mediaset': 'https://www.mediasetinfinity.es/',
+  'Cuatro': 'https://www.mediasetinfinity.es/',
+  'Telecinco': 'https://www.mediasetinfinity.es/',
+  'Be Mad': 'https://www.mediasetinfinity.es/'
 };
-const VERSION = 'v9', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
+const VERSION = 'v10', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};
@@ -27,7 +31,8 @@ const txt = (x, n) => typeof x === 'string' && x.length > 0 && x.length <= n;
 const leer = (j) => {
   const ok = (e) => e && /^e[0-9a-f]{10}$/.test(e.id) && txt(e.sp, 10) && Number.isFinite(Date.parse(e.ini)) && e.dur > 0 && e.dur <= 1440 && txt(e.a, 60) && (e.b === undefined || txt(e.b, 60)) && txt(e.c, 60) && e.tv && typeof e.tv === 'object';
   if (!j || !Array.isArray(j.eventos) || !Number.isFinite(Date.parse(j.revisado))) throw new Error('agenda no válida');
-  return { rev: Date.parse(j.revisado), list: j.eventos.slice(0, 5000).filter(ok).map((e) => ({ id: e.id, sp: e.sp, ms: Date.parse(e.ini), dur: e.dur, a: e.a, b: e.b, c: e.c, tv: e.tv })) };
+  const des = (Array.isArray(j.destacados) ? j.destacados : []).slice(0, 100).filter((d) => d && /^e[0-9a-f]{10}$/.test(d.id) && txt(d.t, 40) && txt(d.x, 90) && d.dias >= 0 && d.dias <= 60).map((d) => ({ id: d.id, t: d.t, x: d.x, dias: d.dias }));
+  return { rev: Date.parse(j.revisado), des, list: j.eventos.slice(0, 5000).filter(ok).map((e) => ({ id: e.id, sp: e.sp, ms: Date.parse(e.ini), dur: e.dur, a: e.a, b: e.b, c: e.c, tv: e.tv })) };
 };
 
 // Botón Actualizar: pide la agenda a la web sin usar la copia guardada y cuenta qué ha cambiado
@@ -67,7 +72,7 @@ class Component extends Logic {
   }
   constructor(props) {
     super(props);
-    this.state = { screen: null, sport: 'futbol', day: 0, ev: null, from: null, country: 'ES', query: '', favs: ['futbol', 'basket', 'f1'], find: '', onlyToday: false, sback: 'inicio', follow: {}, lead: 30, msg: '', share: null, guia: false, hday: 0, hsport: '', hfree: false, q: '', max: 25, data: null, fail: false };
+    this.state = { screen: null, sport: 'futbol', day: 0, ev: null, from: null, country: 'ES', query: '', favs: ['futbol', 'basket', 'f1'], find: '', onlyToday: false, sback: 'inicio', follow: {}, lead: 30, msg: '', share: null, guia: false, car: 0, parado: matchMedia('(prefers-reduced-motion: reduce)').matches, hday: 0, hsport: '', hfree: false, q: '', max: 25, data: null, fail: false };
   }
   renderVals() {
     const s = this.state; let screen = s.screen ?? this.props.screen ?? 'inicio';
@@ -136,6 +141,7 @@ class Component extends Logic {
     const go = (o) => () => { this.setState({ msg: '', share: null, ...o }); if (this.sc) this.sc.scrollTop = 0; };
     const say = (msg) => () => this.setState({ msg });
     const leadName = { 10: '10 minutos', 30: '30 minutos', 60: '1 hora' };
+    const cuandoEs = (e) => e.d === 0 ? 'Hoy' : e.d === 1 ? 'Mañana' : full(e.d)[0].toUpperCase() + full(e.d).slice(1) + ' ' + num(e.d) + (e.d > 6 ? ' de ' + mon(e.d) : '');
     const view = (e, withSport) => {
       const on = !!s.follow[e.id], min = Math.max(1, Math.ceil((e.ms - ms) / 6e4));
       const left = min >= 60 ? Math.floor(min / 60) + ' h ' + (min % 60 ? (min % 60) + ' min' : '') : min + ' min';
@@ -145,9 +151,9 @@ class Component extends Logic {
         noText: s.country === 'ES' ? 'No hemos encontrado una fuente fiable que diga dónde se ve.' : 'El horario sí está en la hora de tu país.', follow: on, icon: SP[e.sp].icon,
         title: e.b ? e.a + ' – ' + e.b : e.a,
         big: e.b ? e.a + '\n' + e.b : e.a,
-        page: pagina[e.id] || '',
+        page: e.d < 7 && pagina[e.id] || '',
         sub: withSport ? SP[e.sp].name + ' · ' + e.c : e.c,
-        when: (e.d === 0 ? 'Hoy' : e.d === 1 ? 'Mañana' : full(e.d)[0].toUpperCase() + full(e.d).slice(1) + ' ' + num(e.d)) + ', ' + e.t,
+        when: cuandoEs(e) + ', ' + e.t,
         status: e.live ? 'En directo' : e.d === 0 ? 'Empieza en ' + left : e.d === 1 ? 'Falta 1 día' : 'Faltan ' + e.d + ' días',
         open: () => { this.pos = this.sc ? this.sc.scrollTop : 0; go({ screen: 'evento', ev: e.id, from: screen })(); },
         bell: () => this.setState({ follow: { ...s.follow, [e.id]: !on } }),
@@ -163,7 +169,7 @@ class Component extends Logic {
     if (screen === 'evento' && !cur) screen = s.screen = 'inicio'; // el evento ya ha terminado
     const isHome = screen === 'inicio', isSport = screen === 'deporte', isEvent = screen === 'evento', isCountry = screen === 'pais', isAll = screen === 'deportes';
     const openShare = (x) => () => { this.setState({ share: x, msg: '' }); document.getElementById('sg-compartir')?.focus(); };
-    const text = screen === 'evento' && s.share === 'evento' ? mensajeEvento(cur, SP[cur.sp].ic, (cur.d === 0 ? 'Hoy' : cur.d === 1 ? 'Mañana' : full(cur.d)[0].toUpperCase() + full(cur.d).slice(1) + ' ' + num(cur.d)) + ', ' + cur.t, s.country === 'ES' ? '' : ' (hora de ' + cc.name.split(' (')[0] + ')') : mensajeApp();
+    const text = screen === 'evento' && s.share === 'evento' ? mensajeEvento(cur, SP[cur.sp].ic, cuandoEs(cur) + ', ' + cur.t, s.country === 'ES' ? '' : ' (hora de ' + cc.name.split(' (')[0] + ')') : mensajeApp();
     const plain = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const found = Object.keys(C).filter((k) => plain(C[k].name).includes(plain(s.query.trim())));
     const dayEv = (sp, d) => E.filter((e) => e.sp === sp && e.d === d);
@@ -179,7 +185,7 @@ class Component extends Logic {
       const x = plain([e.a, e.b || '', e.c, SP[e.sp].name, full(e.d), e.d === 0 ? 'hoy' : e.d === 1 ? 'mañana' : '', ...e.p.map((p) => p.name), e.p.some((p) => p.free) ? 'gratis' : ''].join(' '));
       return x + (/barcelona/.test(x) ? ' barca' : /barca/.test(x) ? ' barcelona' : '') + (/saint-germain/.test(x) ? ' psg' : '') + (e.sp === 'f1' ? ' f1' : '');
     };
-    const hits = isHome ? E.filter((e) => { if (!words.length) return true; const l = hay(e).split(/[^a-z0-9+]+/); return words.every((w) => l.some((y) => y.startsWith(w))); }) : [];
+    const hits = isHome ? (words.length ? ALL : E).filter( /* al buscar entran también las grandes citas lejanas */ (e) => { if (!words.length) return true; const l = hay(e).split(/[^a-z0-9+]+/); return words.every((w) => l.some((y) => y.startsWith(w))); }) : [];
     const free = (e) => !s.hfree || e.p.some((p) => p.free), inDay = (e) => s.hday === null || e.d === s.hday, ofSport = (e) => !s.hsport || e.sp === s.hsport;
     const all = isHome ? hits.filter((e) => free(e) && inDay(e) && ofSport(e)).sort(byTime) : dayEv(s.sport, s.day).sort(byTime);
     const list = code ? [] : isHome ? all.slice(0, s.max) : all;
@@ -202,11 +208,15 @@ class Component extends Logic {
     ];
     const conEventos = new Set(E.map((e) => e.sp)), PG = isHome && (code || s.guia) ? paginas() : [];
     const guia = code ? PG.filter((p) => String(p.n).startsWith(code)) : PG.filter((p) => p.n < 300 || p.n === 700 || (p.k && (conEventos.has(p.k) || isFav(p.k))));
+    // Carrusel: mensajes vigentes, por orden de fecha
+    const car = (s.data ? s.data.des : []).map((d) => ({ ...d, e: ALL.find((e) => e.id === d.id) })).filter((d) => d.e && d.e.d <= d.dias).sort((a, b) => a.e.ms - b.e.ms).slice(0, 7);
+    const ic = car.length ? s.car % car.length : 0, sl = car[ic];
+    this.hayCarrusel = isHome && car.length > 1 && !filtered && !code && !s.guia;
     const groups = [];
     if (live.length) groups.push({ title: 'En directo', live: true, bg: '#B3263A', items: live });
-    week.forEach((i) => {
+    [...new Set([...week, ...nx.map((e) => e.d)])].sort((a, b) => a - b).forEach((i) => {
       const l = nx.filter((e) => e.d === i).map((e) => view(e, isHome));
-      if (l.length) groups.push({ title: i === 0 ? (live.length ? 'Más tarde hoy' : 'Hoy') : (i === 1 ? 'Mañana, ' + full(i) : full(i)[0].toUpperCase() + full(i).slice(1)) + ' ' + num(i), live: false, bg: '#17357E', items: l });
+      if (l.length) groups.push({ title: i === 0 ? (live.length ? 'Más tarde hoy' : 'Hoy') : (i === 1 ? 'Mañana, ' + full(i) : full(i)[0].toUpperCase() + full(i).slice(1)) + ' ' + num(i) + (i > 6 ? ' de ' + mon(i) : ''), live: false, bg: '#17357E', items: l });
     });
     const withEv = week.filter(has);
     const next = withEv.find((i) => i > sel) ?? withEv[0];
@@ -226,6 +236,9 @@ class Component extends Logic {
       page: isHome ? 100 : isAll ? 200 : isCountry ? 700 : isSport ? SP[s.sport].page : pagina[s.ev] || 800,
       dateText: wd(0) + ' ' + two(num(0)) + ' ' + mon(0)[0].toUpperCase() + mon(0).slice(1, 3),
       keys: [['Inicio', '#FF8D80', go({ screen: 'inicio', ...clear })], ['Deportes', '#6BE092', go({ screen: 'deportes', find: '' })], ['País', '#FFCC00', isCountry ? () => {} : go({ screen: 'pais', before: screen, query: '' })], ['Compartir', '#86D9F0', openShare(isEvent ? 'evento' : 'app')]].map(([label, bg, f]) => ({ label, bg, go: f })),
+      showCar: isHome && !!sl && !filtered && !code && !s.guia, carMany: car.length > 1, carText: s.parado ? 'Reanudar mensajes' : 'Parar mensajes', carIcon: s.parado ? 'M8 5l11 7-11 7z' : 'M7 5h3v14H7zM14 5h3v14h-3z',
+      carStop: () => this.setState({ parado: !s.parado }), car: sl ? { t: sl.t, x: sl.x, icon: SP[sl.e.sp].icon, live: sl.e.live, when: sl.e.live ? 'En directo' : cuandoEs(sl.e) + ', ' + sl.e.t, tv: sl.e.p.map((p) => p.name).join(' · '), free: sl.e.p.some((p) => p.free), open: view(sl.e).open, whenBg: sl.e.live ? '#B3263A' : '#0B0F19', whenFg: sl.e.live ? '#FFFFFF' : '#FFCC00' } : {},
+      dots: car.map((_, i) => ({ on: i === ic, label: 'Mensaje ' + (i + 1) + ' de ' + car.length, w: i === ic ? '20px' : '8px', bg: i === ic ? '#FFCC00' : '#8FA0C4', go: () => this.setState({ car: i }) })),
       isAll, goHome: go({ screen: 'inicio' }), openAll: go({ screen: 'deportes', find: '' }),
       allText: Object.keys(SP).length + ' deportes · ' + E.filter((e) => e.d === 0).length + ' eventos hoy',
       find: s.find, onFind: (e) => this.setState({ find: e.target.value }),
@@ -248,7 +261,7 @@ onQ: (e) => {
         const on = s.hsport === k; return { label, n, on, nfg: on ? '#0B0F19' : '#FFCC00', bg: on ? '#FFCC00' : '#0B0F19', fg: on ? '#0B0F19' : '#FFFFFF', bd: on ? '#FFCC00' : '#8FA0C4', pick: () => this.setState({ hsport: on ? '' : k, max: 25 }) };
       }),
       freeOn: s.hfree, freeBg: s.hfree ? '#6BE092' : '#0B0F19', freeFg: s.hfree ? '#0B0F19' : '#6BE092', toggleFree: () => this.setState({ hfree: !s.hfree, max: 25 }),
-      found: all.length + (all.length === 1 ? ' evento' : ' eventos') + (s.hday === null ? ' en 7 días' : ''), showFound: isHome && filtered && all.length > 0, clearAll: go(clear),
+      found: all.length + (all.length === 1 ? ' evento' : ' eventos') + (s.hday === null ? ' en total' : ''), showFound: isHome && filtered && all.length > 0, clearAll: go(clear),
       more: isHome && !code && all.length > s.max, moreText: 'Ver ' + Math.min(25, all.length - s.max) + ' más', showMore: () => this.setState({ max: s.max + 25 }),
       days: week.map((i) => { const on = sel === i, h = has(i); return { wd: i === 0 ? 'Hoy' : wd(i), num: num(i), on, label: full(i) + ' ' + num(i) + ' de ' + mon(i) + (h ? '' : ', sin eventos'),
         bg: on ? '#FFCC00' : '#0B0F19', fg: on ? '#0B0F19' : '#FFFFFF', dot: h ? (on ? '#0B0F19' : '#6BE092') : 'transparent',
@@ -300,4 +313,11 @@ let toque = 0;
 addEventListener('touchmove', () => { toque = Date.now(); }, { passive: true });
 setInterval(() => { if (!document.hidden && Date.now() - toque > 3000) app.paint(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; app.paint(); if (Date.now() - vista > 18e5) { vista = Date.now(); cargar(); } });
+// Carrusel: cambia cada 6 segundos, o deslizando el dedo
+const mueve = (n) => app.setState({ car: (app.state.car + n + 840) % 840 });
+addEventListener('pointerdown', () => { toque = Date.now(); }, { passive: true });
+setInterval(() => { if (app.hayCarrusel && !app.state.parado && !app.state.share && !document.hidden && !document.querySelector('dialog[open]') && Date.now() - toque > 5000 && !(app.sc && app.sc.scrollTop > 250) && document.activeElement?.id !== 'sg-q') mueve(1); }, 6000);
+let x0 = null, y0 = 0;
+addEventListener('touchstart', (e) => { x0 = e.target.closest?.('[data-car]') ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) && app.hayCarrusel) mueve(dx < 0 ? 1 : -1); }, { passive: true });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
