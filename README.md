@@ -23,7 +23,7 @@ Al publicar, sube a la vez `VERSION` y `FECHA` en `app.js`, `VERSION` en `sw.js`
 2. Ejecuta `python3 datos/generar.py`. Si hay un canal, un deporte o una fecha mal, avisa y no cambia nada.
 3. Sube los dos archivos. No hace falta cambiar la versión de la app.
 
-El mes está en `MES`, dentro de `generar.py`.
+Cada mañana, una tarea programada revisa la agenda y sube solo estos dos archivos.
 
 ## Seguridad y datos
 

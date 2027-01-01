@@ -1,175 +1,175 @@
 # Agenda de España. Hora peninsular, la del inicio de la prueba (no la del programa previo).
-# día | hora | deporte | local | visitante | competición | canales en España
+# año-mes-día | hora | deporte | local | visitante | competición | canales en España
 # Canales con * = gratis en ese evento. Sin canales = por confirmar.
 @revisado 2027-01-01 11:25
 
 ## Fútbol · LaLiga (laliga.com y guía de DAZN)
-02|14:00|futbol|Rayo Vallecano|Atlético de Madrid|LaLiga, jornada 18|DAZN
-02|16:15|futbol|Levante|Valencia|LaLiga, jornada 18|DAZN
-02|18:30|futbol|Real Sociedad|Osasuna|LaLiga, jornada 18|Movistar Plus+
-02|21:00|futbol|Espanyol|FC Barcelona|LaLiga, jornada 18|DAZN
-03|14:00|futbol|Villarreal|Sevilla|LaLiga, jornada 18|Movistar Plus+
-03|16:15|futbol|Real Madrid|Getafe|LaLiga, jornada 18|Movistar Plus+, Orange TV
-03|18:30|futbol|Málaga|Elche|LaLiga, jornada 18|DAZN
-03|18:30|futbol|Racing de Santander|Athletic Club|LaLiga, jornada 18|DAZN*, Movistar Plus+
-03|21:00|futbol|Celta|Deportivo|LaLiga, jornada 18|Movistar Plus+
-04|21:00|futbol|Real Betis|Alavés|LaLiga, jornada 18|DAZN
+2027-01-02|14:00|futbol|Rayo Vallecano|Atlético de Madrid|LaLiga, jornada 18|DAZN
+2027-01-02|16:15|futbol|Levante|Valencia|LaLiga, jornada 18|DAZN
+2027-01-02|18:30|futbol|Real Sociedad|Osasuna|LaLiga, jornada 18|Movistar Plus+
+2027-01-02|21:00|futbol|Espanyol|FC Barcelona|LaLiga, jornada 18|DAZN
+2027-01-03|14:00|futbol|Villarreal|Sevilla|LaLiga, jornada 18|Movistar Plus+
+2027-01-03|16:15|futbol|Real Madrid|Getafe|LaLiga, jornada 18|Movistar Plus+, Orange TV
+2027-01-03|18:30|futbol|Málaga|Elche|LaLiga, jornada 18|DAZN
+2027-01-03|18:30|futbol|Racing de Santander|Athletic Club|LaLiga, jornada 18|DAZN*, Movistar Plus+
+2027-01-03|21:00|futbol|Celta|Deportivo|LaLiga, jornada 18|Movistar Plus+
+2027-01-04|21:00|futbol|Real Betis|Alavés|LaLiga, jornada 18|DAZN
 
 ## Fútbol · Segunda (guía de DAZN y FotMob)
-02|14:00|futbol|Eibar|Real Sociedad B|LaLiga Hypermotion|DAZN
-02|16:15|futbol|Girona|Sabadell|LaLiga Hypermotion|DAZN
-02|18:30|futbol|Real Valladolid|Burgos|LaLiga Hypermotion|DAZN
-02|21:00|futbol|Granada|Almería|LaLiga Hypermotion|DAZN
-03|14:00|futbol|Córdoba|FC Andorra|LaLiga Hypermotion|DAZN
-03|16:15|futbol|Cádiz|Albacete|LaLiga Hypermotion|DAZN
-03|18:30|futbol|Real Oviedo|Castellón|LaLiga Hypermotion|DAZN
-03|18:30|futbol|Las Palmas|Tenerife|LaLiga Hypermotion|DAZN
-03|21:00|futbol|Mallorca|Sporting de Gijón|LaLiga Hypermotion|DAZN
-04|19:00|futbol|Leganés|Celta Fortuna|LaLiga Hypermotion|DAZN
-04|21:00|futbol|Eldense|Ceuta|LaLiga Hypermotion|DAZN
+2027-01-02|14:00|futbol|Eibar|Real Sociedad B|LaLiga Hypermotion|DAZN
+2027-01-02|16:15|futbol|Girona|Sabadell|LaLiga Hypermotion|DAZN
+2027-01-02|18:30|futbol|Real Valladolid|Burgos|LaLiga Hypermotion|DAZN
+2027-01-02|21:00|futbol|Granada|Almería|LaLiga Hypermotion|DAZN
+2027-01-03|14:00|futbol|Córdoba|FC Andorra|LaLiga Hypermotion|DAZN
+2027-01-03|16:15|futbol|Cádiz|Albacete|LaLiga Hypermotion|DAZN
+2027-01-03|18:30|futbol|Real Oviedo|Castellón|LaLiga Hypermotion|DAZN
+2027-01-03|18:30|futbol|Las Palmas|Tenerife|LaLiga Hypermotion|DAZN
+2027-01-03|21:00|futbol|Mallorca|Sporting de Gijón|LaLiga Hypermotion|DAZN
+2027-01-04|19:00|futbol|Leganés|Celta Fortuna|LaLiga Hypermotion|DAZN
+2027-01-04|21:00|futbol|Eldense|Ceuta|LaLiga Hypermotion|DAZN
 
 ## Fútbol · Copa del Rey (horarios de la RFEF en prensa y FotMob)
 # Athletic–Deportivo: las fuentes no coinciden en quién es local. Hora y canal, sí.
-05|21:00|futbol|Rayo Majadahonda|Atlético de Madrid|Copa del Rey, octavos|Movistar Plus+
-06|16:30|futbol|Antequera|Real Sociedad|Copa del Rey, octavos|Movistar Plus+
-06|18:45|futbol|Athletic Club|Deportivo|Copa del Rey, octavos|Movistar Plus+
-06|21:00|futbol|CE Europa|Real Madrid|Copa del Rey, octavos|La 1*, RTVE Play*, TV3*
-07|19:00|futbol|Castellón|Real Betis|Copa del Rey, octavos|Movistar Plus+
-07|20:00|futbol|Tenerife|Sevilla|Copa del Rey, octavos|Movistar Plus+
-07|21:00|futbol|Valencia|Alavés|Copa del Rey, octavos|Movistar Plus+
-07|21:00|futbol|Sporting de Gijón|FC Barcelona|Copa del Rey, octavos|Movistar Plus+
+2027-01-05|21:00|futbol|Rayo Majadahonda|Atlético de Madrid|Copa del Rey, octavos|Movistar Plus+
+2027-01-06|16:30|futbol|Antequera|Real Sociedad|Copa del Rey, octavos|Movistar Plus+
+2027-01-06|18:45|futbol|Athletic Club|Deportivo|Copa del Rey, octavos|Movistar Plus+
+2027-01-06|21:00|futbol|CE Europa|Real Madrid|Copa del Rey, octavos|La 1*, RTVE Play*, TV3*
+2027-01-07|19:00|futbol|Castellón|Real Betis|Copa del Rey, octavos|Movistar Plus+
+2027-01-07|20:00|futbol|Tenerife|Sevilla|Copa del Rey, octavos|Movistar Plus+
+2027-01-07|21:00|futbol|Valencia|Alavés|Copa del Rey, octavos|Movistar Plus+
+2027-01-07|21:00|futbol|Sporting de Gijón|FC Barcelona|Copa del Rey, octavos|Movistar Plus+
 
 ## Fútbol · Inglaterra (guía de DAZN, FotMob y openfootball)
-01|21:00|futbol|Leeds United|Everton|Premier League|DAZN
-02|13:30|futbol|Brighton|Manchester United|Premier League|DAZN, Movistar Plus+
-02|16:00|futbol|Arsenal|Ipswich Town|Premier League|DAZN
-02|16:00|futbol|Liverpool|Coventry City|Premier League|DAZN
-02|16:00|futbol|Brentford|Crystal Palace|Premier League|DAZN
-02|16:00|futbol|Nottingham Forest|Fulham|Premier League|DAZN
-02|16:00|futbol|Sunderland|Hull City|Premier League|DAZN
-02|18:30|futbol|Bournemouth|Aston Villa|Premier League|DAZN
-03|15:00|futbol|Chelsea|Newcastle United|Premier League|DAZN
-03|17:30|futbol|Manchester City|Tottenham|Premier League|DAZN
-05|20:30|futbol|Arsenal|Brentford|Premier League|DAZN
-05|20:30|futbol|Brighton|Bournemouth|Premier League|DAZN
-05|20:30|futbol|Everton|Aston Villa|Premier League|DAZN
-05|20:30|futbol|Nottingham Forest|Hull City|Premier League|DAZN
-05|21:15|futbol|Sunderland|Liverpool|Premier League|DAZN, Movistar Plus+
-06|20:30|futbol|Crystal Palace|Chelsea|Premier League|DAZN
-06|20:30|futbol|Fulham|Tottenham|Premier League|DAZN
-06|20:30|futbol|Ipswich Town|Coventry City|Premier League|DAZN
-06|21:15|futbol|Leeds United|Manchester City|Premier League|DAZN
-07|21:00|futbol|Manchester United|Newcastle United|Premier League|DAZN
+2027-01-01|21:00|futbol|Leeds United|Everton|Premier League|DAZN
+2027-01-02|13:30|futbol|Brighton|Manchester United|Premier League|DAZN, Movistar Plus+
+2027-01-02|16:00|futbol|Arsenal|Ipswich Town|Premier League|DAZN
+2027-01-02|16:00|futbol|Liverpool|Coventry City|Premier League|DAZN
+2027-01-02|16:00|futbol|Brentford|Crystal Palace|Premier League|DAZN
+2027-01-02|16:00|futbol|Nottingham Forest|Fulham|Premier League|DAZN
+2027-01-02|16:00|futbol|Sunderland|Hull City|Premier League|DAZN
+2027-01-02|18:30|futbol|Bournemouth|Aston Villa|Premier League|DAZN
+2027-01-03|15:00|futbol|Chelsea|Newcastle United|Premier League|DAZN
+2027-01-03|17:30|futbol|Manchester City|Tottenham|Premier League|DAZN
+2027-01-05|20:30|futbol|Arsenal|Brentford|Premier League|DAZN
+2027-01-05|20:30|futbol|Brighton|Bournemouth|Premier League|DAZN
+2027-01-05|20:30|futbol|Everton|Aston Villa|Premier League|DAZN
+2027-01-05|20:30|futbol|Nottingham Forest|Hull City|Premier League|DAZN
+2027-01-05|21:15|futbol|Sunderland|Liverpool|Premier League|DAZN, Movistar Plus+
+2027-01-06|20:30|futbol|Crystal Palace|Chelsea|Premier League|DAZN
+2027-01-06|20:30|futbol|Fulham|Tottenham|Premier League|DAZN
+2027-01-06|20:30|futbol|Ipswich Town|Coventry City|Premier League|DAZN
+2027-01-06|21:15|futbol|Leeds United|Manchester City|Premier League|DAZN
+2027-01-07|21:00|futbol|Manchester United|Newcastle United|Premier League|DAZN
 
 ## Fútbol · Italia y Francia (guía de DAZN y FotMob; las del 5 al 7, solo FotMob)
-02|12:30|futbol|Cagliari|Genoa|Serie A|DAZN
-02|15:00|futbol|Torino|Venezia|Serie A|DAZN
-02|18:00|futbol|Roma|Frosinone|Serie A|DAZN
-02|20:45|futbol|Monza|Milan|Serie A|DAZN, Movistar Plus+
-03|12:30|futbol|Inter|Sassuolo|Serie A|DAZN, Movistar Plus+
-03|15:00|futbol|Como|Lecce|Serie A|DAZN
-03|18:00|futbol|Parma|Napoli|Serie A|DAZN
-03|20:45|futbol|Bologna|Juventus|Serie A|DAZN
-05|18:30|futbol|Genoa|Monza|Serie A|DAZN
-05|18:30|futbol|Venezia|Roma|Serie A|DAZN
-05|20:45|futbol|Milan|Fiorentina|Serie A|DAZN
-06|12:30|futbol|Juventus|Torino|Serie A|DAZN, Movistar Plus+
-06|15:00|futbol|Frosinone|Bologna|Serie A|DAZN
-06|15:00|futbol|Lecce|Parma|Serie A|DAZN
-06|18:00|futbol|Atalanta|Como|Serie A|DAZN, Movistar Plus+
-07|20:45|futbol|Napoli|Cagliari|Serie A|DAZN
-02|17:00|futbol|Brest|Marsella|Ligue 1|DAZN
-02|21:00|futbol|Mónaco|Niza|Ligue 1|DAZN
-02|21:00|futbol|Lorient|Auxerre|Ligue 1|DAZN
-02|21:00|futbol|Toulouse|Angers|Ligue 1|DAZN
-02|21:00|futbol|Troyes|Rennes|Ligue 1|DAZN
-03|17:15|futbol|Lille|Estrasburgo|Ligue 1|DAZN
-03|17:15|futbol|Paris FC|Le Havre|Ligue 1|DAZN
-03|20:45|futbol|Lens|Paris Saint-Germain|Ligue 1|DAZN
+2027-01-02|12:30|futbol|Cagliari|Genoa|Serie A|DAZN
+2027-01-02|15:00|futbol|Torino|Venezia|Serie A|DAZN
+2027-01-02|18:00|futbol|Roma|Frosinone|Serie A|DAZN
+2027-01-02|20:45|futbol|Monza|Milan|Serie A|DAZN, Movistar Plus+
+2027-01-03|12:30|futbol|Inter|Sassuolo|Serie A|DAZN, Movistar Plus+
+2027-01-03|15:00|futbol|Como|Lecce|Serie A|DAZN
+2027-01-03|18:00|futbol|Parma|Napoli|Serie A|DAZN
+2027-01-03|20:45|futbol|Bologna|Juventus|Serie A|DAZN
+2027-01-05|18:30|futbol|Genoa|Monza|Serie A|DAZN
+2027-01-05|18:30|futbol|Venezia|Roma|Serie A|DAZN
+2027-01-05|20:45|futbol|Milan|Fiorentina|Serie A|DAZN
+2027-01-06|12:30|futbol|Juventus|Torino|Serie A|DAZN, Movistar Plus+
+2027-01-06|15:00|futbol|Frosinone|Bologna|Serie A|DAZN
+2027-01-06|15:00|futbol|Lecce|Parma|Serie A|DAZN
+2027-01-06|18:00|futbol|Atalanta|Como|Serie A|DAZN, Movistar Plus+
+2027-01-07|20:45|futbol|Napoli|Cagliari|Serie A|DAZN
+2027-01-02|17:00|futbol|Brest|Marsella|Ligue 1|DAZN
+2027-01-02|21:00|futbol|Mónaco|Niza|Ligue 1|DAZN
+2027-01-02|21:00|futbol|Lorient|Auxerre|Ligue 1|DAZN
+2027-01-02|21:00|futbol|Toulouse|Angers|Ligue 1|DAZN
+2027-01-02|21:00|futbol|Troyes|Rennes|Ligue 1|DAZN
+2027-01-03|17:15|futbol|Lille|Estrasburgo|Ligue 1|DAZN
+2027-01-03|17:15|futbol|Paris FC|Le Havre|Ligue 1|DAZN
+2027-01-03|20:45|futbol|Lens|Paris Saint-Germain|Ligue 1|DAZN
 
 ## Baloncesto · España y Europa (acb.com, gigantes.com, baloncestohoy.es, guía de DAZN)
-02|18:00|basket|Monbus Obradoiro|Valencia Basket|Liga Endesa, jornada 16|DAZN, Movistar Plus+
-02|19:30|basket|Unicaja|Surne Bilbao|Liga Endesa, jornada 16|DAZN
-02|21:00|basket|Real Madrid|La Laguna Tenerife|Liga Endesa, jornada 16|DAZN
-03|12:00|basket|Río Breogán|UCAM Murcia|Liga Endesa, jornada 16|DAZN, TVG*
-03|12:00|basket|iLERNA Lleida|FIATC Girona|Liga Endesa, jornada 16|DAZN
-03|12:30|basket|MoraBanc Andorra|San Pablo Burgos|Liga Endesa, jornada 16|DAZN
-03|17:00|basket|Asisa Joventut|Leyma Coruña|Liga Endesa, jornada 16|DAZN
-03|18:00|basket|Casademont Zaragoza|Kids&Us Manresa|Liga Endesa, jornada 16|DAZN
-03|19:00|basket|Barça|Kosner Baskonia|Liga Endesa, jornada 16|DAZN, Movistar Plus+
-04|20:00|basket|Valencia Basket|Real Madrid|Liga Endesa, jornada 15|DAZN, Movistar Plus+
-08|21:00|basket|Kids&Us Manresa|Barça|Liga Endesa|DAZN
-03|18:00|basket|Movistar Estudiantes|CB Jairis|Liga Femenina Endesa|Teledeporte*, RTVE Play*
-03|18:00|basket|Valencia Basket|Spar Girona|Liga Femenina Endesa|Movistar Plus+
-05|18:00|basket|Cluj-Napoca|La Laguna Tenerife|Eurocup|Movistar Plus+
-05|20:00|basket|Rostock Seawolves|San Pablo Burgos|Eurocup|Movistar Plus+
-06|20:30|basket|Barça|Beşiktaş|Euroliga|Movistar Plus+
-07|20:45|basket|Real Madrid|Olympiacos|Euroliga|Movistar Plus+
-08|20:30|basket|Kosner Baskonia|Virtus Bologna|Euroliga|Movistar Plus+
+2027-01-02|18:00|basket|Monbus Obradoiro|Valencia Basket|Liga Endesa, jornada 16|DAZN, Movistar Plus+
+2027-01-02|19:30|basket|Unicaja|Surne Bilbao|Liga Endesa, jornada 16|DAZN
+2027-01-02|21:00|basket|Real Madrid|La Laguna Tenerife|Liga Endesa, jornada 16|DAZN
+2027-01-03|12:00|basket|Río Breogán|UCAM Murcia|Liga Endesa, jornada 16|DAZN, TVG*
+2027-01-03|12:00|basket|iLERNA Lleida|FIATC Girona|Liga Endesa, jornada 16|DAZN
+2027-01-03|12:30|basket|MoraBanc Andorra|San Pablo Burgos|Liga Endesa, jornada 16|DAZN
+2027-01-03|17:00|basket|Asisa Joventut|Leyma Coruña|Liga Endesa, jornada 16|DAZN
+2027-01-03|18:00|basket|Casademont Zaragoza|Kids&Us Manresa|Liga Endesa, jornada 16|DAZN
+2027-01-03|19:00|basket|Barça|Kosner Baskonia|Liga Endesa, jornada 16|DAZN, Movistar Plus+
+2027-01-04|20:00|basket|Valencia Basket|Real Madrid|Liga Endesa, jornada 15|DAZN, Movistar Plus+
+2027-01-08|21:00|basket|Kids&Us Manresa|Barça|Liga Endesa|DAZN
+2027-01-03|18:00|basket|Movistar Estudiantes|CB Jairis|Liga Femenina Endesa|Teledeporte*, RTVE Play*
+2027-01-03|18:00|basket|Valencia Basket|Spar Girona|Liga Femenina Endesa|Movistar Plus+
+2027-01-05|18:00|basket|Cluj-Napoca|La Laguna Tenerife|Eurocup|Movistar Plus+
+2027-01-05|20:00|basket|Rostock Seawolves|San Pablo Burgos|Eurocup|Movistar Plus+
+2027-01-06|20:30|basket|Barça|Beşiktaş|Euroliga|Movistar Plus+
+2027-01-07|20:45|basket|Real Madrid|Olympiacos|Euroliga|Movistar Plus+
+2027-01-08|20:30|basket|Kosner Baskonia|Virtus Bologna|Euroliga|Movistar Plus+
 
 ## Baloncesto · NBA (baloncestohoy.es y guía de DAZN)
-01|23:00|basket|Washington Wizards|San Antonio Spurs|NBA|NBA League Pass
-02|01:30|basket|Toronto Raptors|LA Clippers|NBA|NBA League Pass
-02|01:30|basket|Detroit Pistons|Orlando Magic|NBA|NBA League Pass
-02|02:00|basket|Milwaukee Bucks|Philadelphia 76ers|NBA|NBA League Pass
-02|02:30|basket|Houston Rockets|Dallas Mavericks|NBA|DAZN, NBA League Pass
-02|03:30|basket|Utah Jazz|Boston Celtics|NBA|NBA League Pass
-02|19:00|basket|Charlotte Hornets|Cleveland Cavaliers|NBA|DAZN, NBA League Pass
-02|23:00|basket|Denver Nuggets|New York Knicks|NBA|DAZN, NBA League Pass
-03|02:00|basket|Chicago Bulls|LA Lakers|NBA|NBA League Pass
-03|23:00|basket|Denver Nuggets|Detroit Pistons|NBA|DAZN, NBA League Pass
-04|01:00|basket|Toronto Raptors|LA Lakers|NBA|NBA League Pass
-05|01:00|basket|Philadelphia 76ers|Atlanta Hawks|NBA|DAZN, NBA League Pass
+2027-01-01|23:00|basket|Washington Wizards|San Antonio Spurs|NBA|NBA League Pass
+2027-01-02|01:30|basket|Toronto Raptors|LA Clippers|NBA|NBA League Pass
+2027-01-02|01:30|basket|Detroit Pistons|Orlando Magic|NBA|NBA League Pass
+2027-01-02|02:00|basket|Milwaukee Bucks|Philadelphia 76ers|NBA|NBA League Pass
+2027-01-02|02:30|basket|Houston Rockets|Dallas Mavericks|NBA|DAZN, NBA League Pass
+2027-01-02|03:30|basket|Utah Jazz|Boston Celtics|NBA|NBA League Pass
+2027-01-02|19:00|basket|Charlotte Hornets|Cleveland Cavaliers|NBA|DAZN, NBA League Pass
+2027-01-02|23:00|basket|Denver Nuggets|New York Knicks|NBA|DAZN, NBA League Pass
+2027-01-03|02:00|basket|Chicago Bulls|LA Lakers|NBA|NBA League Pass
+2027-01-03|23:00|basket|Denver Nuggets|Detroit Pistons|NBA|DAZN, NBA League Pass
+2027-01-04|01:00|basket|Toronto Raptors|LA Lakers|NBA|NBA League Pass
+2027-01-05|01:00|basket|Philadelphia 76ers|Atlanta Hawks|NBA|DAZN, NBA League Pass
 
 ## Fútbol americano (dazn.com)
-03|02:00|famer|Los Angeles Chargers|Kansas City Chiefs|NFL, semana 17|DAZN
-03|19:00|famer|Atlanta Falcons|New Orleans Saints|NFL, semana 17|DAZN
-03|19:00|famer|Carolina Panthers|Seattle Seahawks|NFL, semana 17|DAZN
-03|19:00|famer|Cleveland Browns|Indianapolis Colts|NFL, semana 17|DAZN
-03|19:00|famer|Dallas Cowboys|New York Giants|NFL, semana 17|DAZN
-03|19:00|famer|Miami Dolphins|Buffalo Bills|NFL, semana 17|DAZN
-03|19:00|famer|New York Jets|Minnesota Vikings|NFL, semana 17|DAZN
-03|19:00|famer|Tampa Bay Buccaneers|Los Angeles Rams|NFL, semana 17|DAZN
-03|19:00|famer|Tennessee Titans|Pittsburgh Steelers|NFL, semana 17|DAZN
-03|22:05|famer|Arizona Cardinals|Las Vegas Raiders|NFL, semana 17|DAZN
-03|22:25|famer|Chicago Bears|Detroit Lions|NFL, semana 17|DAZN
-04|02:20|famer|San Francisco 49ers|Philadelphia Eagles|NFL, semana 17|DAZN
+2027-01-03|02:00|famer|Los Angeles Chargers|Kansas City Chiefs|NFL, semana 17|DAZN
+2027-01-03|19:00|famer|Atlanta Falcons|New Orleans Saints|NFL, semana 17|DAZN
+2027-01-03|19:00|famer|Carolina Panthers|Seattle Seahawks|NFL, semana 17|DAZN
+2027-01-03|19:00|famer|Cleveland Browns|Indianapolis Colts|NFL, semana 17|DAZN
+2027-01-03|19:00|famer|Dallas Cowboys|New York Giants|NFL, semana 17|DAZN
+2027-01-03|19:00|famer|Miami Dolphins|Buffalo Bills|NFL, semana 17|DAZN
+2027-01-03|19:00|famer|New York Jets|Minnesota Vikings|NFL, semana 17|DAZN
+2027-01-03|19:00|famer|Tampa Bay Buccaneers|Los Angeles Rams|NFL, semana 17|DAZN
+2027-01-03|19:00|famer|Tennessee Titans|Pittsburgh Steelers|NFL, semana 17|DAZN
+2027-01-03|22:05|famer|Arizona Cardinals|Las Vegas Raiders|NFL, semana 17|DAZN
+2027-01-03|22:25|famer|Chicago Bears|Detroit Lions|NFL, semana 17|DAZN
+2027-01-04|02:20|famer|San Francisco 49ers|Philadelphia Eagles|NFL, semana 17|DAZN
 
 ## Tenis · United Cup (horarios en prensa; canal en España sin confirmar)
-01|10:00|tenis|Polonia|Suiza|United Cup, grupos|
-02|00:30|tenis|Francia|Gran Bretaña|United Cup, grupos|
-02|03:00|tenis|Italia|Dinamarca|United Cup, grupos|
-02|07:30|tenis|Chequia|Grecia|United Cup, grupos|
-02|10:00|tenis|Estados Unidos|Kazajistán|United Cup, grupos|
-03|00:30|tenis|Bélgica|Argentina|United Cup, grupos|
-03|03:00|tenis|Alemania|Suiza|United Cup, grupos|
-04|07:30|tenis|España|Argentina|United Cup, grupos|
-06|00:30|tenis|Bélgica|España|United Cup, grupos|
-10|07:30|tenis|Final||United Cup|
+2027-01-01|10:00|tenis|Polonia|Suiza|United Cup, grupos|
+2027-01-02|00:30|tenis|Francia|Gran Bretaña|United Cup, grupos|
+2027-01-02|03:00|tenis|Italia|Dinamarca|United Cup, grupos|
+2027-01-02|07:30|tenis|Chequia|Grecia|United Cup, grupos|
+2027-01-02|10:00|tenis|Estados Unidos|Kazajistán|United Cup, grupos|
+2027-01-03|00:30|tenis|Bélgica|Argentina|United Cup, grupos|
+2027-01-03|03:00|tenis|Alemania|Suiza|United Cup, grupos|
+2027-01-04|07:30|tenis|España|Argentina|United Cup, grupos|
+2027-01-06|00:30|tenis|Bélgica|España|United Cup, grupos|
+2027-01-10|07:30|tenis|Final||United Cup|
 
 ## Nieve (Eurosport, mundoplus.tv, lugaresdenieve.com, snow-online.com)
-01|14:05|nordico|Fondo: esprint clásico||Tour de Ski, Les Rousses|Eurosport, HBO Max
-01|16:30|nordico|Saltos: final masculina||Cuatro Trampolines, Garmisch|La 2*, Teledeporte*, RTVE Play*, Eurosport, HBO Max
-02|10:15|nordico|Fondo: 10 km femenino||Tour de Ski, Les Rousses|Eurosport, HBO Max
-02|15:30|nordico|Saltos: final femenina||Cuatro Trampolines, Innsbruck|Eurosport, HBO Max
-02|17:45|nordico|Saltos: clasificación masculina||Cuatro Trampolines, Innsbruck|Eurosport, HBO Max
-03|16:30|nordico|Saltos: final masculina||Cuatro Trampolines, Innsbruck|Eurosport, HBO Max
-05|14:15|nordico|Saltos: final femenina||Cuatro Trampolines, Bischofshofen|Eurosport, HBO Max
-05|16:40|nordico|Saltos: clasificación masculina||Cuatro Trampolines, Bischofshofen|Eurosport, HBO Max
-06|16:30|nordico|Saltos: final masculina||Cuatro Trampolines, Bischofshofen|Eurosport, HBO Max
-02|10:00|alpino|Gigante masculino, 1.ª manga||Copa del Mundo, Kranjska Gora|Eurosport, HBO Max
-02|13:00|alpino|Gigante masculino, 2.ª manga||Copa del Mundo, Kranjska Gora|Eurosport, HBO Max
-03|10:00|alpino|Eslalon masculino, 1.ª manga||Copa del Mundo, Kranjska Gora|HBO Max
-03|13:00|alpino|Eslalon masculino, 2.ª manga||Copa del Mundo, Kranjska Gora|HBO Max
-02|11:15|biat|Esprint masculino||Copa del Mundo, Pokljuka|Eurosport, HBO Max
+2027-01-01|14:05|nordico|Fondo: esprint clásico||Tour de Ski, Les Rousses|Eurosport, HBO Max
+2027-01-01|16:30|nordico|Saltos: final masculina||Cuatro Trampolines, Garmisch|La 2*, Teledeporte*, RTVE Play*, Eurosport, HBO Max
+2027-01-02|10:15|nordico|Fondo: 10 km femenino||Tour de Ski, Les Rousses|Eurosport, HBO Max
+2027-01-02|15:30|nordico|Saltos: final femenina||Cuatro Trampolines, Innsbruck|Eurosport, HBO Max
+2027-01-02|17:45|nordico|Saltos: clasificación masculina||Cuatro Trampolines, Innsbruck|Eurosport, HBO Max
+2027-01-03|16:30|nordico|Saltos: final masculina||Cuatro Trampolines, Innsbruck|Eurosport, HBO Max
+2027-01-05|14:15|nordico|Saltos: final femenina||Cuatro Trampolines, Bischofshofen|Eurosport, HBO Max
+2027-01-05|16:40|nordico|Saltos: clasificación masculina||Cuatro Trampolines, Bischofshofen|Eurosport, HBO Max
+2027-01-06|16:30|nordico|Saltos: final masculina||Cuatro Trampolines, Bischofshofen|Eurosport, HBO Max
+2027-01-02|10:00|alpino|Gigante masculino, 1.ª manga||Copa del Mundo, Kranjska Gora|Eurosport, HBO Max
+2027-01-02|13:00|alpino|Gigante masculino, 2.ª manga||Copa del Mundo, Kranjska Gora|Eurosport, HBO Max
+2027-01-03|10:00|alpino|Eslalon masculino, 1.ª manga||Copa del Mundo, Kranjska Gora|HBO Max
+2027-01-03|13:00|alpino|Eslalon masculino, 2.ª manga||Copa del Mundo, Kranjska Gora|HBO Max
+2027-01-02|11:15|biat|Esprint masculino||Copa del Mundo, Pokljuka|Eurosport, HBO Max
 
 ## Otros (dazn.com y Ford para el Dakar)
-01|13:30|dardos|Cuartos de final, sesión 1||Mundial PDC|DAZN*
-01|20:00|dardos|Cuartos de final, sesión 2||Mundial PDC|DAZN*
-02|20:30|dardos|Semifinales||Mundial PDC|DAZN*
-03|21:00|dardos|Final||Mundial PDC|DAZN*
-03|14:10|ciclismo|Ciclocross, mujeres y hombres||Copa del Mundo, Zonhoven|Eurosport, HBO Max
-01|13:30|hipica|Mishref bin Shannan Cup||Temporada de Riad|DAZN*
-02|13:30|hipica|Ministry of Sports Cup||Temporada de Riad|DAZN*
-09|21:00|rally|Resumen del prólogo||Rally Dakar|DAZN
-10|21:00|rally|Resumen de la etapa 1||Rally Dakar|DAZN
+2027-01-01|13:30|dardos|Cuartos de final, sesión 1||Mundial PDC|DAZN*
+2027-01-01|20:00|dardos|Cuartos de final, sesión 2||Mundial PDC|DAZN*
+2027-01-02|20:30|dardos|Semifinales||Mundial PDC|DAZN*
+2027-01-03|21:00|dardos|Final||Mundial PDC|DAZN*
+2027-01-03|14:10|ciclismo|Ciclocross, mujeres y hombres||Copa del Mundo, Zonhoven|Eurosport, HBO Max
+2027-01-01|13:30|hipica|Mishref bin Shannan Cup||Temporada de Riad|DAZN*
+2027-01-02|13:30|hipica|Ministry of Sports Cup||Temporada de Riad|DAZN*
+2027-01-09|21:00|rally|Resumen del prólogo||Rally Dakar|DAZN
+2027-01-10|21:00|rally|Resumen de la etapa 1||Rally Dakar|DAZN
