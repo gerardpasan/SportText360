@@ -1,5 +1,14 @@
 [
  {
+  "version": "v3",
+  "fecha": "01/01/2027",
+  "titulo": "La app ya tiene dirección",
+  "cambios": [
+   "Al enviar un evento va también la dirección de la app.",
+   "La dirección aparece en el pie."
+  ]
+ },
+ {
   "version": "v2",
   "fecha": "01/01/2027",
   "titulo": "Primera agenda real",

@@ -1,6 +1,6 @@
 # SportText360
 
-Qué deporte hay, a qué hora y en qué plataforma verlo, con aspecto de teletexto. No emite partidos: lleva a la plataforma. Dirección prevista: [sporttext360.appsis360.com](https://sporttext360.appsis360.com/)
+Qué deporte hay, a qué hora y en qué plataforma verlo, con aspecto de teletexto. No emite partidos: lleva a la plataforma. Dirección: [sporttext360.appsis360.com](https://sporttext360.appsis360.com/)
 
 **Estado: versión de prueba.** Agenda real de España, revisada a mano. Otros países ven los horarios en su hora, todavía sin canales.
 
@@ -43,5 +43,6 @@ El mes está en `MES`, dentro de `generar.py`.
 
 ## Historial de versiones
 
+- **v3 · 01/01/2027:** dirección de la app en el pie y en lo que se envía.
 - **v2 · 01/01/2027:** primera agenda real de España, reloj real, directo calculado por la hora y aviso si la agenda es antigua.
 - **v1 · 01/01/2027:** primera versión de prueba, con datos ficticios.

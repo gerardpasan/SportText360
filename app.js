@@ -13,7 +13,7 @@ const URLS = {
   'TV3': 'https://www.3cat.cat/',
   'TVG': 'https://www.crtvg.es/'
 };
-const VERSION = 'v2', FECHA = '01/01/2027';
+const VERSION = 'v3', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};
@@ -32,7 +32,7 @@ const leer = (j) => {
 
 class Component extends Logic {
   copy(ev) {
-    const v = this.renderVals(), t = ev ? v.ev.title + '\n' + v.ev.when + '\n' + (v.ev.plats.map((p) => p.name + (p.free ? ' (gratis)' : '')).join(', ') || v.ev.tbcText) + '\n(Visto en SportText360)' : 'SportText360: qué deporte hay y dónde verlo';
+    const v = this.renderVals(), t = ev ? v.ev.title + '\n' + v.ev.when + '\n' + (v.ev.plats.map((p) => p.name + (p.free ? ' (gratis)' : '')).join(', ') || v.ev.tbcText) + '\n\nVisto en SportText360:\n' + WEB : 'SportText360: qué deporte hay y dónde verlo\n' + WEB;
     const ok = (msg) => this.setState({ msg });
     try { navigator.clipboard.writeText(t).then(() => ok('Copiado. Pégalo en WhatsApp.'), () => ok('Tu navegador no deja copiar aquí.')); } catch (e) { ok('Tu navegador no deja copiar aquí.'); }
   }
