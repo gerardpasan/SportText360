@@ -2,7 +2,7 @@
 
 Qué deporte hay, a qué hora y en qué plataforma verlo, con aspecto de teletexto. No emite partidos: lleva a la plataforma. Dirección: [sporttext360.appsis360.com](https://sporttext360.appsis360.com/)
 
-Agenda real de España, revisada a mano. Otros países ven los horarios en su hora, todavía sin canales.
+Agenda real de España, revisada cada mañana. Otros países ven los horarios en su hora, todavía sin canales.
 
 ## Archivos
 
@@ -41,6 +41,7 @@ Cada mañana, una tarea programada revisa la agenda y sube solo estos dos archiv
 
 ## Historial de versiones
 
+- **v9 · 01/01/2027:** el recorrido explica cómo ir por número de página.
 - **v8 · 01/01/2027:** se puede ir a una página escribiendo su número (301, fútbol), con guía de páginas en el inicio y el número de cada evento debajo de la hora.
 - **v7 · 01/01/2027:** recorrido inicial (no sale a quien llega por el enlace de un evento), guía de instalación con pestañas, manual en la web y contador de uso. Publicada: sin `noindex`.
 - **v6 · 01/01/2027:** botón Actualizar en el inicio: descarga la última agenda publicada y dice si hay cambios. Compartir la app o un evento, con enlace corto (`/#3fa9c1`, las seis primeras cifras del identificador) y vista previa (`portada.png`).

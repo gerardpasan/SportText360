@@ -13,7 +13,7 @@ const URLS = {
   'TV3': 'https://www.3cat.cat/',
   'TVG': 'https://www.crtvg.es/'
 };
-const VERSION = 'v8', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
+const VERSION = 'v9', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};
