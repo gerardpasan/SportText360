@@ -13,7 +13,7 @@
     // 2. Busca y filtra
     '<rect x="20" y="16" width="260" height="32" rx="6" fill="' + N + '" stroke="#8FA0C4"/><circle cx="40" cy="31" r="7" fill="none" stroke="' + Y + '" stroke-width="2"/><path d="M45 36l6 6" stroke="' + Y + '" stroke-width="2" stroke-linecap="round"/><text x="58" y="37" fill="' + Y + '" font-family="PlexMono" font-size="16">301</text><path d="M96 32h16M107 27l5 5-5 5" fill="none" stroke="' + C + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="122" y="37" fill="' + W + '" font-family="Plex" font-weight="600" font-size="14">Fútbol</text>' +
     [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<rect x="' + (20 + i * 37.5) + '" y="60" width="34" height="40" fill="' + (i === 1 ? Y : N) + '" stroke="#2A3550"/><rect x="' + (29 + i * 37.5) + '" y="92" width="16" height="3" fill="' + (i === 1 ? N : G) + '"/>'; }).join('') +
-    '<rect x="20" y="114" width="70" height="28" rx="6" fill="' + Y + '"/><rect x="98" y="114" width="80" height="28" rx="6" fill="' + N + '" stroke="' + Y + '"/><text x="119" y="133" fill="' + Y + '" font-family="Plex" font-weight="600" font-size="12">P Guía</text><rect x="186" y="114" width="94" height="28" rx="6" fill="' + G + '"/><text x="198" y="133" fill="' + N + '" font-family="Plex" font-weight="600" font-size="12">Solo gratis</text>',
+    '<rect x="20" y="114" width="70" height="28" rx="6" fill="' + Y + '"/><rect x="98" y="114" width="80" height="28" rx="6" fill="' + N + '" stroke="' + Y + '"/><text x="119" y="133" fill="' + Y + '" font-family="Plex" font-weight="600" font-size="12">P Guía</text><rect x="186" y="114" width="94" height="28" rx="6" fill="' + G + '"/><text x="216" y="133" fill="' + N + '" font-family="Plex" font-weight="600" font-size="12">Gratis</text>',
     // 3. Dónde verlo
     '<rect x="20" y="12" width="260" height="62" fill="' + A + '"/><rect x="32" y="24" width="130" height="12" rx="2" fill="' + Y + '"/><rect x="32" y="42" width="100" height="12" rx="2" fill="' + Y + '"/><rect x="200" y="42" width="66" height="16" rx="4" fill="' + Y + '"/>' +
     '<rect x="32" y="86" width="90" height="12" rx="2" fill="' + W + '"/><rect x="226" y="86" width="54" height="14" rx="4" fill="' + G + '"/><text x="232" y="97" fill="' + N + '" font-family="Plex" font-weight="600" font-size="10">GRATIS</text>' +
@@ -29,7 +29,7 @@
   ];
   var PASOS = [
     ['Qué hay hoy, de un vistazo', 'Nada más abrir ves lo que está en directo y lo que empieza después, con la hora de tu país. Como el teletexto de siempre.'],
-    ['Busca, o ve por número', 'Escribe un equipo, un canal o un número de página: 301 abre Fútbol, como en el teletexto. Los números están en «P Guía». También puedes elegir el día, el deporte o «Solo gratis».'],
+    ['Busca, o ve por número', 'Escribe un equipo, un canal o un número de página: 301 abre Fútbol, como en el teletexto. Los números están en «P Guía». También puedes elegir el día, el deporte o «Gratis».'],
     ['Dónde verlo', 'Toca un evento para ver en qué plataforma se emite y si es gratis. SportText360 no emite nada: te lleva a la plataforma.'],
     ['Tus deportes y tus avisos', 'Con la estrella, tus deportes salen antes en el inicio. En «País» cambias los horarios. Toca la campana de un partido y, con la app instalada, te avisamos antes de que empiece.'],
     ['Compártelo con quien quieras', 'Con «Compartir» mandas el evento por WhatsApp con la hora, el canal y un enlace que lo abre directo. Tus ajustes se quedan solo en este móvil.']

@@ -30,3 +30,7 @@ input::placeholder{color:#8FA0C4;opacity:1}
 .g-ch{display:flex;gap:6px;flex-wrap:wrap}.g-ch button{min-height:44px;padding:0 14px;border:1px solid #8FA0C4;border-radius:8px;background:#0B0F19;color:#FFF}.g-ch button[aria-pressed=true]{background:#FFCC00;border-color:#FFCC00;color:#0B0F19;font-weight:600}
 .g-ch .g-b{flex:1;width:auto;margin:0;font-size:16px}
 .guia{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));column-gap:14px;margin-top:6px}
+/* Botones bajos: la zona que se puede tocar sigue siendo de 44 px */
+.t{position:relative}
+.t::after{content:"";position:absolute;inset:-5px 0}
+[data-lado] button{border-radius:8px}

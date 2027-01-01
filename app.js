@@ -17,7 +17,7 @@ const URLS = {
   'Telecinco': 'https://www.mediasetinfinity.es/',
   'Be Mad': 'https://www.mediasetinfinity.es/'
 };
-const VERSION = 'v12', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
+const VERSION = 'v13', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};

@@ -1,5 +1,13 @@
 [
  {
+  "version": "v13",
+  "fecha": "01/01/2027",
+  "titulo": "Más sitio para los partidos",
+  "cambios": [
+   "Pie más pequeño y botones en menos filas."
+  ]
+ },
+ {
   "version": "v12",
   "fecha": "01/01/2027",
   "titulo": "Que no se te escape un derbi",
