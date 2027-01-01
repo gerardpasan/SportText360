@@ -1,0 +1,47 @@
+# Derbis y clásicos. Si los dos equipos se cruzan en la agenda, generar.py crea solo el mensaje destacado,
+# salvo que ya haya uno escrito a mano para ese partido en destacados.txt.
+# deporte | equipo | equipo | nombre (máx. 40) | días antes en que empieza a salir. El orden de los equipos da igual; los nombres, como en la agenda.
+
+## España
+futbol|Real Madrid|FC Barcelona|El Clásico|14
+futbol|Real Madrid|Atlético de Madrid|Derbi madrileño|7
+futbol|Real Betis|Sevilla|El gran derbi de Sevilla|7
+futbol|Athletic Club|Real Sociedad|Derbi vasco|5
+futbol|Espanyol|FC Barcelona|Derbi barcelonés|3
+futbol|Celta|Deportivo|O Noso Derbi|3
+futbol|Levante|Valencia|Derbi valenciano|3
+futbol|Las Palmas|Tenerife|Derbi canario|3
+futbol|Real Oviedo|Sporting de Gijón|Derbi asturiano|3
+futbol|Valencia|Villarreal|Derbi de la Comunitat Valenciana|2
+futbol|Athletic Club|Alavés|Derbi vasco|2
+futbol|Real Sociedad|Alavés|Derbi vasco|2
+futbol|Girona|FC Barcelona|Derbi catalán|2
+futbol|Girona|Espanyol|Derbi catalán|2
+futbol|Real Madrid|Getafe|Derbi madrileño|1
+futbol|Real Madrid|Rayo Vallecano|Derbi madrileño|2
+futbol|Atlético de Madrid|Getafe|Derbi madrileño|2
+futbol|Atlético de Madrid|Rayo Vallecano|Derbi madrileño|2
+futbol|Getafe|Leganés|Derbi del sur de Madrid|2
+futbol|Getafe|Rayo Vallecano|Derbi madrileño|1
+basket|Real Madrid|Barça|El Clásico del baloncesto|7
+basket|Barça|Asisa Joventut|Derbi barcelonés de baloncesto|2
+basket|Real Madrid|Movistar Estudiantes|Derbi madrileño de baloncesto|3
+
+## Resto del mundo
+futbol|Manchester United|Manchester City|Derbi de Mánchester|5
+futbol|Liverpool|Everton|Derbi de Merseyside|4
+futbol|Arsenal|Tottenham|Derbi del norte de Londres|4
+futbol|Liverpool|Manchester United|El gran duelo inglés|5
+futbol|Chelsea|Arsenal|Derbi londinense|3
+futbol|Chelsea|Tottenham|Derbi londinense|3
+futbol|Newcastle United|Sunderland|Derbi del noreste inglés|2
+futbol|Inter|Milan|Derbi de Milán|5
+futbol|Roma|Lazio|Derbi de Roma|4
+futbol|Juventus|Inter|Derbi de Italia|4
+futbol|Juventus|Torino|Derbi de Turín|2
+futbol|Paris Saint-Germain|Marsella|El Clásico francés|4
+futbol|Paris Saint-Germain|Paris FC|Derbi de París|2
+futbol|Mónaco|Niza|Derbi de la Costa Azul|1
+futbol|Bayern|Borussia Dortmund|El Clásico alemán|5
+futbol|Boca Juniors|River Plate|El Superclásico argentino|7
+futbol|Ajax|Feyenoord|El Clásico neerlandés|3

@@ -59,6 +59,15 @@ for n, linea in enumerate((AQUI / 'destacados.txt').read_text().splitlines(), 1)
     if not dias.isdigit() or not 0 <= int(dias) <= 60: fallos.append(f'destacados, línea {n}: los días van de 0 a 60'); continue
     if (d, a, comp) in por: destacados.append({'id': por[(d, a, comp)], 't': tit, 'x': tex, 'dias': int(dias)})
     elif d >= hoy: fallos.append(f'destacados, línea {n}: ese evento no está en la agenda')
+# Derbis: se detectan solos
+ya = {x['id'] for x in destacados}
+for n, linea in enumerate((AQUI / 'derbis.txt').read_text().splitlines(), 1):
+    if not linea.strip() or linea[0] == '#': continue
+    c = [x.strip() for x in linea.split('|')]
+    if len(c) != 5 or c[0] not in DEPORTES or not c[3] or len(c[3]) > 40 or not c[4].isdigit() or int(c[4]) > 60: fallos.append(f'derbis, línea {n}: mal escrita'); continue
+    for e in eventos:
+        if e['sp'] == c[0] and {e['a'], e.get('b')} == {c[1], c[2]} and e['id'] not in ya:
+            destacados.append({'id': e['id'], 't': c[3], 'x': f"{e['a']} y {e['b']}, frente a frente · {e['c'].split(',')[0]}"[:90], 'dias': int(c[4])}); ya.add(e['id'])
 ahora = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
 if not revisado: fallos.append('falta la línea @revisado')
 elif revisado > ahora: fallos.append('@revisado está en el futuro')

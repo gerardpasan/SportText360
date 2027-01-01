@@ -1,12 +1,13 @@
 # Mensajes del carrusel del inicio. Cada línea apunta a un evento que ya está en agenda.txt.
 # día | local (igual que en la agenda) | competición (igual) | titular (máx. 40) | texto (máx. 90) | días antes en que empieza a salir
 # El mensaje desaparece solo al terminar el evento. La hora y el canal los pone la app: no los escribas aquí.
+# Los derbis de derbis.txt salen solos: escribe aquí uno solo si quieres otro texto.
 # Solo hechos comprobados: finales, eliminatorias, derbis, estrenos, grandes partidos gratis. Nada de pronósticos ni exageraciones.
 
 2027-01-01|Cuartos de final, sesión 2|Mundial PDC|El Mundial de Dardos, gratis|Se completan las semifinales del Campeonato del Mundo.|1
-2027-01-02|Espanyol|LaLiga, jornada 18|Derbi en Barcelona|Espanyol y Barça se ven las caras en LaLiga.|2
+2027-01-02|Espanyol|LaLiga, jornada 18|Derbi barcelonés|Espanyol y Barça se ven las caras en LaLiga.|4
 2027-01-02|Denver Nuggets|NBA|Noche NBA en buen horario|Nuggets y Knicks, sin tener que madrugar.|1
-2027-01-03|Final|Mundial PDC|Final del Mundial de Dardos|Se decide el campeón del mundo.|3
+2027-01-03|Final|Mundial PDC|Final del Mundial de Dardos|Se decide el campeón del mundo.|5
 2027-01-03|Barça|Liga Endesa, jornada 16|Duelo clásico de la Liga Endesa|Barça y Baskonia, el domingo por la tarde.|2
 2027-01-06|Saltos: final masculina|Cuatro Trampolines, Bischofshofen|Se decide el Cuatro Trampolines|Cuarta y última parada del torneo de saltos.|3
 2027-01-06|CE Europa|Copa del Rey, octavos|Copa del Rey en abierto|El Real Madrid visita al CE Europa en octavos.|4

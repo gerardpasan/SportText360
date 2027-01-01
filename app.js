@@ -17,7 +17,7 @@ const URLS = {
   'Telecinco': 'https://www.mediasetinfinity.es/',
   'Be Mad': 'https://www.mediasetinfinity.es/'
 };
-const VERSION = 'v11', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
+const VERSION = 'v12', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};
@@ -214,7 +214,10 @@ class Component extends Logic {
     const conEventos = new Set(E.map((e) => e.sp)), PG = isHome && (code || s.guia) ? paginas() : [];
     const guia = code ? PG.filter((p) => String(p.n).startsWith(code)) : PG.filter((p) => p.n < 300 || p.n === 700 || (p.k && (conEventos.has(p.k) || isFav(p.k))));
     // Carrusel: mensajes vigentes, por orden de fecha
-    const car = (s.data ? s.data.des : []).map((d) => ({ ...d, e: ALL.find((e) => e.id === d.id) })).filter((d) => d.e && d.e.d <= d.dias).sort((a, b) => a.e.ms - b.e.ms).slice(0, 7);
+    const vig = (s.data ? s.data.des : []).map((d) => ({ ...d, e: ALL.find((e) => e.id === d.id) })).filter((d) => d.e && d.e.d <= d.dias);
+    // Como mucho siete cercanos (primero lo de hoy y lo más importante) y dos grandes citas lejanas
+    const lejos = (d) => d.e.d > 6, peso = (d) => (d.e.d === 0 ? 100 : 0) + d.dias;
+    const car = [...vig.filter((d) => !lejos(d)).sort((a, b) => peso(b) - peso(a) || a.e.ms - b.e.ms).slice(0, 7), ...vig.filter(lejos).sort((a, b) => a.e.ms - b.e.ms).slice(0, 2)].sort((a, b) => a.e.ms - b.e.ms);
     const ic = car.length ? s.car % car.length : 0, sl = car[ic];
     this.hayCarrusel = isHome && car.length > 1 && !filtered && !code && !s.guia;
     const groups = [];

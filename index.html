@@ -10,7 +10,7 @@
 <meta property="og:title" content="SportText360 · ¿Qué deporte dan y dónde?"><meta property="og:description" content="Busca tu equipo y mira a qué hora juega y en qué canal. Sin registro."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://sporttext360.appsis360.com/"><meta property="og:image" content="https://sporttext360.appsis360.com/portada.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SportText360: qué deporte hay y dónde verlo"><meta property="og:site_name" content="SportText360"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sporttext360.appsis360.com/">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=11">
+<link rel="stylesheet" href="app.css?v=12">
 </head>
 <body>
 <div id="app"></div>
@@ -46,7 +46,7 @@
 <sc-if value="{{showCar}}" hint-placeholder-val="{{ true }}">
 <section aria-label="No te lo pierdas" data-car="1" style="flex: none; margin: 4px 16px 6px; border: 1px solid #FFCC00; border-radius: 10px; background: #17357E; overflow: hidden; touch-action: pan-y">
 <button onClick="{{car.open}}" style="width: 100%; min-height: 104px; border: 0; background: transparent; padding: 10px 12px 2px; text-align: left; display: flex; gap: 12px; align-items: flex-start"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFCC00" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="{{car.icon}}"/></svg><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 600; line-height: 1.2; color: #FFCC00">{{car.t}}</span><span style="font-size: 15px; line-height: 1.25">{{car.x}}</span><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 3px; font-size: 14px"><span style="background: {{car.whenBg}}; color: {{car.whenFg}}; border-radius: 4px; padding: 1px 7px; font-weight: 600">{{car.when}}</span><span style="color: #6BE092">{{car.tv}}</span><sc-if value="{{car.free}}" hint-placeholder-val="{{ false }}"><span style="background: #6BE092; color: #0B0F19; border-radius: 4px; padding: 1px 6px; font-size: 13px; font-weight: 600">GRATIS</span></sc-if></span></span></button>
-<sc-if value="{{carMany}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; justify-content: center; position: relative; min-height: 36px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><button onClick="{{d.go}}" aria-label="{{d.label}}" aria-current="{{d.on}}" style="height: 36px; min-width: 24px; border: 0; background: transparent; padding: 0 3px; display: grid; place-items: center"><span style="display: block; width: {{d.w}}; height: 8px; border-radius: 4px; background: {{d.bg}}"></span></button></sc-for><button onClick="{{carStop}}" aria-label="{{carText}}" style="position: absolute; right: 0; width: 44px; height: 36px; border: 0; background: transparent; padding: 0; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="{{carIcon}}"/></svg></button></div></sc-if>
+<sc-if value="{{carMany}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; justify-content: center; position: relative; min-height: 36px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><button onClick="{{d.go}}" aria-label="{{d.label}}" aria-current="{{d.on}}" style="height: 36px; min-width: 20px; border: 0; background: transparent; padding: 0 2px; display: grid; place-items: center"><span style="display: block; width: {{d.w}}; height: 8px; border-radius: 4px; background: {{d.bg}}"></span></button></sc-for><button onClick="{{carStop}}" aria-label="{{carText}}" style="position: absolute; right: 0; width: 44px; height: 36px; border: 0; background: transparent; padding: 0; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="{{carIcon}}"/></svg></button></div></sc-if>
 </section>
 </sc-if>
 
@@ -209,6 +209,6 @@
 </sc-if>
 </div>
 </template>
-<script src="motor.js?v=11" defer></script><script src="avisos.js?v=11" defer></script><script src="app.js?v=11" defer></script><script src="guia.js?v=11" defer></script><script src="aviso360.js?v=11" data-app="sporttext360" data-nombre="SportText360" data-version="v11" defer></script><script src="uso360.js?v=11" data-app="sporttext360" defer></script>
+<script src="motor.js?v=12" defer></script><script src="avisos.js?v=12" defer></script><script src="app.js?v=12" defer></script><script src="guia.js?v=12" defer></script><script src="aviso360.js?v=12" data-app="sporttext360" data-nombre="SportText360" data-version="v12" defer></script><script src="uso360.js?v=12" data-app="sporttext360" defer></script>
 </body>
 </html>

@@ -1,5 +1,13 @@
 [
  {
+  "version": "v12",
+  "fecha": "01/01/2027",
+  "titulo": "Que no se te escape un derbi",
+  "cambios": [
+   "Los derbis y los clásicos salen en el carrusel y en los avisos."
+  ]
+ },
+ {
   "version": "v11",
   "fecha": "01/01/2027",
   "titulo": "Ya suenan los avisos",

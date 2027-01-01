@@ -1,8 +1,8 @@
 {"revisado":"2027-01-01T10:25Z","destacados":[
 {"id":"e0eeeceaee9","t":"El Mundial de Dardos, gratis","x":"Se completan las semifinales del Campeonato del Mundo.","dias":1},
-{"id":"eb978734073","t":"Derbi en Barcelona","x":"Espanyol y Barça se ven las caras en LaLiga.","dias":2},
+{"id":"eb978734073","t":"Derbi barcelonés","x":"Espanyol y Barça se ven las caras en LaLiga.","dias":4},
 {"id":"eb1191ae7b7","t":"Noche NBA en buen horario","x":"Nuggets y Knicks, sin tener que madrugar.","dias":1},
-{"id":"e2dd4eaddcb","t":"Final del Mundial de Dardos","x":"Se decide el campeón del mundo.","dias":3},
+{"id":"e2dd4eaddcb","t":"Final del Mundial de Dardos","x":"Se decide el campeón del mundo.","dias":5},
 {"id":"e5394bf67ca","t":"Duelo clásico de la Liga Endesa","x":"Barça y Baskonia, el domingo por la tarde.","dias":2},
 {"id":"edf701859e3","t":"Se decide el Cuatro Trampolines","x":"Cuarta y última parada del torneo de saltos.","dias":3},
 {"id":"eb65b11f61b","t":"Copa del Rey en abierto","x":"El Real Madrid visita al CE Europa en octavos.","dias":4},
@@ -14,7 +14,14 @@
 {"id":"eceb0dc1e73","t":"Supercopa de España en Estambul","x":"Barça y Atlético abren las semifinales.","dias":14},
 {"id":"e3bf3e415d3","t":"Segunda semifinal de la Supercopa","x":"Real Sociedad y Real Madrid, por un sitio en la final.","dias":7},
 {"id":"e029b9dbb6d","t":"Final de la Supercopa","x":"El primer título del año para el fútbol masculino español.","dias":7},
-{"id":"ecad387d107","t":"Llega la Super Bowl","x":"La final de la NFL, en abierto, en la madrugada del domingo al lunes.","dias":45}],"eventos":[
+{"id":"ecad387d107","t":"Llega la Super Bowl","x":"La final de la NFL, en abierto, en la madrugada del domingo al lunes.","dias":45},
+{"id":"ee5dbeb907d","t":"O Noso Derbi","x":"Celta y Deportivo, frente a frente · LaLiga","dias":3},
+{"id":"e202fb07f07","t":"Derbi valenciano","x":"Levante y Valencia, frente a frente · LaLiga","dias":3},
+{"id":"e9c2907f01c","t":"Derbi canario","x":"Las Palmas y Tenerife, frente a frente · LaLiga Hypermotion","dias":3},
+{"id":"e605a89fc5f","t":"Derbi madrileño","x":"Real Madrid y Getafe, frente a frente · LaLiga","dias":1},
+{"id":"e5fe2f7ad75","t":"Derbi madrileño","x":"Rayo Vallecano y Atlético de Madrid, frente a frente · LaLiga","dias":2},
+{"id":"edb2b2d2bcf","t":"Derbi de Turín","x":"Juventus y Torino, frente a frente · Serie A","dias":2},
+{"id":"e56879dc4f3","t":"Derbi de la Costa Azul","x":"Mónaco y Niza, frente a frente · Ligue 1","dias":1}],"eventos":[
 {"id":"e3cde05f3bf","sp":"tenis","ini":"2027-01-01T09:00Z","dur":240,"a":"Polonia","b":"Suiza","c":"United Cup, grupos","tv":{}},
 {"id":"e1edc6f8ea2","sp":"dardos","ini":"2027-01-01T12:30Z","dur":180,"a":"Cuartos de final, sesión 1","c":"Mundial PDC","tv":{"ES":["DAZN*"]}},
 {"id":"edb495a6b36","sp":"hipica","ini":"2027-01-01T12:30Z","dur":180,"a":"Mishref bin Shannan Cup","c":"Temporada de Riad","tv":{"ES":["DAZN*"]}},
