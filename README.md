@@ -42,6 +42,7 @@ Cada mañana, una tarea programada revisa la agenda y sube solo estos dos archiv
 
 ## Historial de versiones
 
+- **v14 · 01/01/2027:** el botón de avisos pasa a llamarse «¿Te aviso?», con campana.
 - **v13 · 01/01/2027:** pie y botones más compactos: caben más eventos en la pantalla.
 - **v12 · 01/01/2027:** los derbis salen solos en los mensajes y en los avisos (`datos/derbis.txt`).
 - **v11 · 01/01/2027:** avisos push con la app instalada: eventos guardados y una gran cita al día.

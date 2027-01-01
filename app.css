@@ -34,3 +34,4 @@ input::placeholder{color:#8FA0C4;opacity:1}
 .t{position:relative}
 .t::after{content:"";position:absolute;inset:-5px 0}
 [data-lado] button{border-radius:8px}
+@media(max-width:374px){.ancho{display:none}}

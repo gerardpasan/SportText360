@@ -10,7 +10,7 @@
 <meta property="og:title" content="SportText360 · ¿Qué deporte dan y dónde?"><meta property="og:description" content="Busca tu equipo y mira a qué hora juega y en qué canal. Sin registro."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://sporttext360.appsis360.com/"><meta property="og:image" content="https://sporttext360.appsis360.com/portada.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SportText360: qué deporte hay y dónde verlo"><meta property="og:site_name" content="SportText360"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sporttext360.appsis360.com/">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=13">
+<link rel="stylesheet" href="app.css?v=14">
 </head>
 <body>
 <div id="app"></div>
@@ -31,7 +31,7 @@
 </sc-if>
 
 <sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}">
-<div style="flex: none; min-height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 8px"><button onClick="{{openCountry}}" aria-label="Ves la TV de {{country.name}}. Cambiar, página 700" style="flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 8px; text-align: left"><span class="n" style="color: #FFCC00">700</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">TV de <span style="color: #86D9F0">{{country.name}}</span></span></button><sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}"><button class="t" onClick="{{toggleGuia}}" aria-expanded="{{guiaOn}}" style="min-height: 36px; padding: 0 11px; border-radius: 8px; font-size: 15px; font-weight: 600; border: 1px solid #FFCC00; background: {{guiaBg}}; color: {{guiaFg}}"><span class="n">P</span> Guía</button><button class="t" onClick="{{openAvisos}}" style="min-height: 36px; padding: 0 11px; border-radius: 8px; font-size: 15px; font-weight: 600; border: 1px solid #86D9F0; background: {{avBtnBg}}; color: {{avBtnFg}}">Avisos</button></sc-if></div>
+<div style="flex: none; min-height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 8px"><button onClick="{{openCountry}}" aria-label="Ves la TV de {{country.name}}. Cambiar, página 700" style="flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 8px; text-align: left"><span class="n" style="color: #FFCC00">700</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><span class="ancho">TV de </span><span style="color: #86D9F0">{{country.name}}</span></span></button><sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}"><button class="t" onClick="{{toggleGuia}}" aria-expanded="{{guiaOn}}" style="min-height: 36px; padding: 0 11px; border-radius: 8px; font-size: 15px; font-weight: 600; border: 1px solid #FFCC00; background: {{guiaBg}}; color: {{guiaFg}}"><span class="n">P</span> Guía</button><button class="t" onClick="{{openAvisos}}" style="min-height: 36px; padding: 0 11px; border-radius: 8px; font-size: 15px; font-weight: 600; border: 1px solid #86D9F0; background: {{avBtnBg}}; color: {{avBtnFg}}; flex: none; display: flex; align-items: center; gap: 5px; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v4.5L3.5 17v1h17v-1l-2-3.500V9A6.500 6.500 0 0 0 12 2.500zM9.500 19.500a2.500 2.500 0 0 0 5 0z"/></svg>{{avLabel}}</button></sc-if></div>
 </sc-if>
 
 <sc-if value="{{isSport}}" hint-placeholder-val="{{ false }}">
@@ -121,7 +121,7 @@
 <button role="switch" aria-checked="{{ev.follow}}" aria-label="Guardar evento" onClick="{{ev.bell}}" style="flex: none; width: 64px; height: 46px; border: 1px solid #6BE092; background: {{ev.swBg}}; color: {{ev.swFg}}; font-size: 18px; padding: 0">{{ev.swText}}</button></div>
 <sc-if value="{{ev.follow}}" hint-placeholder-val="{{ true }}">
 <div role="group" aria-label="Con cuánta antelación" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{leads}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 46px; border: 1px solid {{l.bd}}; background: {{l.bg}}; color: {{l.fg}}; padding: 0">{{l.label}}</button></sc-for></div>
-<sc-if value="{{avNoOn}}" hint-placeholder-val="{{ true }}"><button onClick="{{openAvisos}}" style="min-height: 46px; border: 1px solid #86D9F0; background: #0B0F19; color: #86D9F0; border-radius: 8px; font-weight: 600">Activar avisos</button></sc-if>
+<sc-if value="{{avNoOn}}" hint-placeholder-val="{{ true }}"><button onClick="{{openAvisos}}" style="min-height: 46px; border: 1px solid #86D9F0; background: #0B0F19; color: #86D9F0; border-radius: 8px; font-weight: 600">¿Te aviso?</button></sc-if>
 </sc-if>
 </section>
 </sc-if>
@@ -177,8 +177,8 @@
 <nav aria-label="Teclas de color" style="padding-bottom: env(safe-area-inset-bottom); flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{keys}}" as="k" hint-placeholder-count="4"><button onClick="{{k.go}}" style="min-height: 52px; border: 0; padding: 0; background: {{k.bg}}; color: #0B0F19; font-weight: 600">{{k.label}}</button></sc-for></nav>
 <sc-if value="{{avisos}}" hint-placeholder-val="{{ false }}">
 <div onClick="{{closeAvisos}}" style="position: fixed; inset: 0; z-index: 5; background: rgba(0, 0, 0, .7); display: flex; align-items: flex-end; justify-content: center">
-<div id="sg-avisos" role="dialog" aria-modal="true" aria-label="Avisos" tabindex="-1" onClick="{{stop}}" style="width: 100%; max-width: 480px; max-height: 92%; overflow-y: auto; background: #17357E; border-radius: 16px 16px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; outline: 0">
-<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-weight: 600; font-size: 20px; color: #FFCC00">Avisos</h2><button onClick="{{closeAvisos}}" style="min-height: 44px; border: 0; background: transparent; padding: 0; text-decoration: underline">Cerrar</button></div>
+<div id="sg-avisos" role="dialog" aria-modal="true" aria-label="{{avTitle}}" tabindex="-1" onClick="{{stop}}" style="width: 100%; max-width: 480px; max-height: 92%; overflow-y: auto; background: #17357E; border-radius: 16px 16px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; outline: 0">
+<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-weight: 600; font-size: 20px; color: #FFCC00">{{avTitle}}</h2><button onClick="{{closeAvisos}}" style="min-height: 44px; border: 0; background: transparent; padding: 0; text-decoration: underline">Cerrar</button></div>
 <div>{{avText}}</div>
 <sc-if value="{{avMsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #FFFFFF; color: #0B0F19; border-radius: 8px; padding: 10px 12px; font-weight: 600">{{msg}}</div></sc-if>
 <sc-if value="{{avOff}}" hint-placeholder-val="{{ true }}"><button onClick="{{avGo}}" style="min-height: 52px; border-radius: 8px; font-size: 17px; font-weight: 600; border: 0; background: #FFCC00; color: #0B0F19">{{avGoText}}</button></sc-if>
@@ -207,6 +207,6 @@
 </sc-if>
 </div>
 </template>
-<script src="motor.js?v=13" defer></script><script src="avisos.js?v=13" defer></script><script src="app.js?v=13" defer></script><script src="guia.js?v=13" defer></script><script src="aviso360.js?v=13" data-app="sporttext360" data-nombre="SportText360" data-version="v13" defer></script><script src="uso360.js?v=13" data-app="sporttext360" defer></script>
+<script src="motor.js?v=14" defer></script><script src="avisos.js?v=14" defer></script><script src="app.js?v=14" defer></script><script src="guia.js?v=14" defer></script><script src="aviso360.js?v=14" data-app="sporttext360" data-nombre="SportText360" data-version="v14" defer></script><script src="uso360.js?v=14" data-app="sporttext360" defer></script>
 </body>
 </html>
