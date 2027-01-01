@@ -17,7 +17,7 @@ const URLS = {
   'Telecinco': 'https://www.mediasetinfinity.es/',
   'Be Mad': 'https://www.mediasetinfinity.es/'
 };
-const VERSION = 'v10', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
+const VERSION = 'v11', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};
@@ -66,13 +66,14 @@ const mensajeEvento = (e, dibujo, cuando, zona) => [
 ].join('\n');
 
 class Component extends Logic {
+  setState(o) { super.setState(o); Avisos.cambio(); }
   copiar(t) {
     const ok = (msg) => this.setState({ msg, share: null });
     try { navigator.clipboard.writeText(t).then(() => ok('Copiado. Pégalo donde quieras.'), () => ok('Tu navegador no deja copiar aquí.')); } catch (e) { ok('Tu navegador no deja copiar aquí.'); }
   }
   constructor(props) {
     super(props);
-    this.state = { screen: null, sport: 'futbol', day: 0, ev: null, from: null, country: 'ES', query: '', favs: ['futbol', 'basket', 'f1'], find: '', onlyToday: false, sback: 'inicio', follow: {}, lead: 30, msg: '', share: null, guia: false, car: 0, parado: matchMedia('(prefers-reduced-motion: reduce)').matches, hday: 0, hsport: '', hfree: false, q: '', max: 25, data: null, fail: false };
+    this.state = { screen: null, sport: 'futbol', day: 0, ev: null, from: null, country: 'ES', query: '', favs: ['futbol', 'basket', 'f1'], find: '', onlyToday: false, sback: 'inicio', follow: {}, lead: 30, msg: '', share: null, guia: false, car: 0, avisos: false, avBusy: false, parado: matchMedia('(prefers-reduced-motion: reduce)').matches, hday: 0, hsport: '', hfree: false, q: '', max: 25, data: null, fail: false };
   }
   renderVals() {
     const s = this.state; let screen = s.screen ?? this.props.screen ?? 'inicio';
@@ -138,8 +139,9 @@ class Component extends Logic {
     (s.data ? s.data.list : []).filter((e) => Object.hasOwn(SP, e.sp)).map((e) => ({ id: e.id, ms: e.ms, d: local(e.ms, cc.tz).day - here.day })).filter((e) => e.d >= 0).sort((a, b) => a.ms - b.ms || (a.id < b.id ? -1 : 1))
       .forEach((e) => { cont[e.d] = (cont[e.d] || 0) + 1; if (cont[e.d] < 100) pagina[e.id] = 800 + cont[e.d]; });
     E.filter((e) => !pagina[e.id] && !e.d && e.live).forEach((e) => { cont[0] = (cont[0] || 0) + 1; if (cont[0] < 100) pagina[e.id] = 800 + cont[0]; }); // empezó ayer y sigue
-    const go = (o) => () => { this.setState({ msg: '', share: null, ...o }); if (this.sc) this.sc.scrollTop = 0; };
+    const go = (o) => () => { this.setState({ msg: '', share: null, avisos: false, ...o }); if (this.sc) this.sc.scrollTop = 0; };
     const say = (msg) => () => this.setState({ msg });
+    const av = Avisos.estado(), avOn = av === 'on';
     const leadName = { 10: '10 minutos', 30: '30 minutos', 60: '1 hora' };
     const cuandoEs = (e) => e.d === 0 ? 'Hoy' : e.d === 1 ? 'Mañana' : full(e.d)[0].toUpperCase() + full(e.d).slice(1) + ' ' + num(e.d) + (e.d > 6 ? ' de ' + mon(e.d) : '');
     const view = (e, withSport) => {
@@ -156,11 +158,14 @@ class Component extends Logic {
         when: cuandoEs(e) + ', ' + e.t,
         status: e.live ? 'En directo' : e.d === 0 ? 'Empieza en ' + left : e.d === 1 ? 'Falta 1 día' : 'Faltan ' + e.d + ' días',
         open: () => { this.pos = this.sc ? this.sc.scrollTop : 0; go({ screen: 'evento', ev: e.id, from: screen })(); },
-        bell: () => this.setState({ follow: { ...s.follow, [e.id]: !on } }),
+        bell: () => {
+          const av = Avisos.estado(); this.setState({ follow: { ...s.follow, [e.id]: !on }, msg: on ? 'Quitado de tus eventos.' : av === 'on' ? 'Te avisaremos ' + leadName[s.lead] + ' antes.' : '' });
+          if (!on && av !== 'on') { this.setState({ avisos: true }); document.getElementById('sg-avisos')?.focus(); }
+        },
         bellBg: on ? '#FFCC00' : '#232C42', bellFg: on ? '#0B0F19' : '#FFFFFF',
         stBg: e.live ? '#B3263A' : '#FFCC00', stFg: e.live ? '#FFFFFF' : '#0B0F19',
         bellLabel: (on ? 'Quitar de guardados ' : 'Guardar ') + e.a,
-        bellText: on ? 'Guardado: ' + leadName[s.lead] + ' antes.' : 'Guarda el evento para tenerlo marcado.',
+        bellText: !on ? 'Guárdalo y te avisamos antes de que empiece.' : avOn ? 'Te avisaremos ' + leadName[s.lead] + ' antes.' : 'Guardado. Activa los avisos para que suene.',
         swBg: on ? '#6BE092' : '#0B0F19', swFg: on ? '#0B0F19' : '#6BE092', swText: on ? 'SÍ' : 'NO',
         plats: e.p.map((p) => ({ ...p, url: URLS[p.name], tag: p.free ? 'GRATIS' : 'DE PAGO', tagBg: p.free ? '#6BE092' : '#FFFFFF', go: () => setTimeout(say('Se abre la portada de ' + p.name + '. Busca allí el evento.'), 300) }))
       };
@@ -239,6 +244,14 @@ class Component extends Logic {
       showCar: isHome && !!sl && !filtered && !code && !s.guia, carMany: car.length > 1, carText: s.parado ? 'Reanudar mensajes' : 'Parar mensajes', carIcon: s.parado ? 'M8 5l11 7-11 7z' : 'M7 5h3v14H7zM14 5h3v14h-3z',
       carStop: () => this.setState({ parado: !s.parado }), car: sl ? { t: sl.t, x: sl.x, icon: SP[sl.e.sp].icon, live: sl.e.live, when: sl.e.live ? 'En directo' : cuandoEs(sl.e) + ', ' + sl.e.t, tv: sl.e.p.map((p) => p.name).join(' · '), free: sl.e.p.some((p) => p.free), open: view(sl.e).open, whenBg: sl.e.live ? '#B3263A' : '#0B0F19', whenFg: sl.e.live ? '#FFFFFF' : '#FFCC00' } : {},
       dots: car.map((_, i) => ({ on: i === ic, label: 'Mensaje ' + (i + 1) + ' de ' + car.length, w: i === ic ? '20px' : '8px', bg: i === ic ? '#FFCC00' : '#8FA0C4', go: () => this.setState({ car: i }) })),
+      avisos: s.avisos, avOn, avOff: av === 'off', avNoOn: !avOn, avInst: av === 'instalar', avBtnBg: avOn ? '#86D9F0' : '#0B0F19', avBtnFg: avOn ? '#0B0F19' : '#86D9F0',
+      openAvisos: () => { this.setState({ avisos: true, share: null, msg: '' }); document.getElementById('sg-avisos')?.focus(); }, closeAvisos: () => this.setState({ avisos: false }),
+      avText: { on: 'Activados. Te avisamos de tus eventos guardados y de las grandes citas.', off: 'Te avisamos antes de que empiecen los eventos que guardes con la campana y, si quieres, de las grandes citas: una al día como mucho, a las 10 de la mañana.',
+        instalar: 'Los avisos llegan a la app instalada. Instálala en un minuto, ábrela desde su icono y vuelve aquí para activarlos.', viejo: 'Este dispositivo no admite avisos. En iPhone hace falta iOS 16.4 o posterior.',
+        bloqueado: 'Tienes bloqueados los avisos de SportText360. Permítelos en los ajustes de notificaciones de tu móvil y vuelve a entrar.' }[av],
+      avGo: () => Avisos.activar(), avStop: () => Avisos.desactivar(), avInstalar: () => { this.setState({ avisos: false }); window.SportGuia?.guia(); }, avGoText: s.avBusy ? 'Un momento…' : 'Activar avisos', avStopText: s.avBusy ? 'Un momento…' : 'Desactivar avisos',
+      avOps: [['todos', 'Todas'], ['favs', 'Mis favoritos'], ['no', 'Ninguna']].map(([k, label]) => { const on = Avisos.grandes() === k; return { label, on, bg: on ? '#FFCC00' : '#0B0F19', fg: on ? '#0B0F19' : '#FFFFFF', pick: () => Avisos.elige(k) }; }),
+      avSaved: (() => { const n = ALL.filter((e) => s.follow[e.id]).length; return n ? 'Tienes ' + n + (n === 1 ? ' evento guardado' : ' eventos guardados') + ': te avisaremos ' + leadName[s.lead] + ' antes.' : 'Aún no has guardado ningún evento: toca su campana.'; })(),
       isAll, goHome: go({ screen: 'inicio' }), openAll: go({ screen: 'deportes', find: '' }),
       allText: Object.keys(SP).length + ' deportes · ' + E.filter((e) => e.d === 0).length + ' eventos hoy',
       find: s.find, onFind: (e) => this.setState({ find: e.target.value }),
@@ -276,7 +289,7 @@ onQ: (e) => {
       canShare: !!navigator.share, shareMore: () => navigator.share({ text: text.replaceAll('*', '') }).then(() => this.setState({ share: null }), (e) => { if (e.name !== 'AbortError') this.copiar(text.replaceAll('*', '')); }), shareCopy: () => this.copiar(text.replaceAll('*', '')),
       foot: [['Manual', 'manual'], ['Recorrido', 'tour'], ['Instalar', 'guia']].map(([label, k]) => ({ label, go: () => window.SportGuia?.[k]() })),
       update: actualizar, updating: !!s.busy, updateText: s.busy ? 'Buscando…' : 'Actualizar',
-      hasMsg: !!s.msg, msg: s.msg, closeMsg: say('')
+      hasMsg: !!s.msg && !s.avisos, avMsg: !!s.msg, msg: s.msg, closeMsg: say('')
     };
   }
 }
@@ -299,7 +312,7 @@ const abrirEnlace = () => {
   if (app.sc) app.sc.scrollTop = 0;
 };
 addEventListener('hashchange', abrirEnlace);
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && app.state.share) app.setState({ share: null }); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && (app.state.share || app.state.avisos)) app.setState({ share: null, avisos: false }); });
 // La agenda va en eventos.json; en la copia de prueba viene dentro de la página
 const cargar = () => {
   const dentro = document.getElementById('agenda');
@@ -316,7 +329,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) retur
 // Carrusel: cambia cada 6 segundos, o deslizando el dedo
 const mueve = (n) => app.setState({ car: (app.state.car + n + 840) % 840 });
 addEventListener('pointerdown', () => { toque = Date.now(); }, { passive: true });
-setInterval(() => { if (app.hayCarrusel && !app.state.parado && !app.state.share && !document.hidden && !document.querySelector('dialog[open]') && Date.now() - toque > 5000 && !(app.sc && app.sc.scrollTop > 250) && document.activeElement?.id !== 'sg-q') mueve(1); }, 6000);
+setInterval(() => { if (app.hayCarrusel && !app.state.parado && !app.state.share && !app.state.avisos && !document.hidden && !document.querySelector('dialog[open]') && Date.now() - toque > 5000 && !(app.sc && app.sc.scrollTop > 250) && document.activeElement?.id !== 'sg-q') mueve(1); }, 6000);
 let x0 = null, y0 = 0;
 addEventListener('touchstart', (e) => { x0 = e.target.closest?.('[data-car]') ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
 addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) && app.hayCarrusel) mueve(dx < 0 ? 1 : -1); }, { passive: true });

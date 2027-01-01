@@ -10,7 +10,7 @@
 <meta property="og:title" content="SportText360 · ¿Qué deporte dan y dónde?"><meta property="og:description" content="Busca tu equipo y mira a qué hora juega y en qué canal. Sin registro."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://sporttext360.appsis360.com/"><meta property="og:image" content="https://sporttext360.appsis360.com/portada.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SportText360: qué deporte hay y dónde verlo"><meta property="og:site_name" content="SportText360"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sporttext360.appsis360.com/">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=10">
+<link rel="stylesheet" href="app.css?v=11">
 </head>
 <body>
 <div id="app"></div>
@@ -62,7 +62,8 @@
 <div role="group" aria-label="Filtra por deporte" data-lado="1" style="flex: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 16px 6px">
 <sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="flex: none; min-height: 44px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; padding: 0 14px; white-space: nowrap"><span class="n" style="color: {{c.nfg}}">{{c.n}}</span> {{c.label}}</button></sc-for>
 </div>
-<div style="flex: none; padding: 2px 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px"><button onClick="{{toggleFree}}" aria-pressed="{{freeOn}}" style="min-height: 44px; border: 1px solid #6BE092; background: {{freeBg}}; color: {{freeFg}}; padding: 0 14px; border-radius: 8px; font-weight: 600">Solo gratis</button><button onClick="{{toggleGuia}}" aria-expanded="{{guiaOn}}" style="min-height: 44px; border: 1px solid #FFCC00; background: {{guiaBg}}; color: {{guiaFg}}; padding: 0 14px; border-radius: 8px; font-weight: 600; margin-right: auto"><span class="n">P</span> Guía</button><sc-if value="{{showFound}}" hint-placeholder-val="{{ false }}"><span role="status" style="flex: 1; text-align: right">{{found}}</span><button onClick="{{clearAll}}" style="min-height: 44px; border: 0; background: transparent; padding: 0; color: #86D9F0; text-decoration: underline">Quitar</button></sc-if></div>
+<div style="flex: none; padding: 2px 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px"><button onClick="{{toggleFree}}" aria-pressed="{{freeOn}}" style="min-height: 44px; border: 1px solid #6BE092; background: {{freeBg}}; color: {{freeFg}}; padding: 0 14px; border-radius: 8px; font-weight: 600">Solo gratis</button><button onClick="{{toggleGuia}}" aria-expanded="{{guiaOn}}" style="min-height: 44px; border: 1px solid #FFCC00; background: {{guiaBg}}; color: {{guiaFg}}; padding: 0 14px; border-radius: 8px; font-weight: 600;"><span class="n">P</span> Guía</button><button onClick="{{openAvisos}}" style="min-height: 44px; border: 1px solid #86D9F0; background: {{avBtnBg}}; color: {{avBtnFg}}; padding: 0 14px; border-radius: 8px; font-weight: 600; margin-right: auto">Avisos</button></div>
+<sc-if value="{{showFound}}" hint-placeholder-val="{{ false }}"><div style="flex: none; padding: 0 16px; display: flex; align-items: center; gap: 12px"><span role="status">{{found}}</span><button onClick="{{clearAll}}" style="min-height: 44px; border: 0; background: transparent; padding: 0; color: #86D9F0; text-decoration: underline">Quitar</button></div></sc-if>
 <sc-if value="{{showGuia}}" hint-placeholder-val="{{ false }}">
 <section aria-label="Guía de páginas" style="flex: none; margin: 8px 16px 0; border: 1px solid #FFCC00; border-radius: 8px; padding: 10px 12px">
 <h2 style="margin: 0 0 4px; font-weight: 600; font-size: 17px; color: #FFCC00">{{guiaTitle}}</h2>
@@ -121,7 +122,7 @@
 <button role="switch" aria-checked="{{ev.follow}}" aria-label="Guardar evento" onClick="{{ev.bell}}" style="flex: none; width: 64px; height: 46px; border: 1px solid #6BE092; background: {{ev.swBg}}; color: {{ev.swFg}}; font-size: 18px; padding: 0">{{ev.swText}}</button></div>
 <sc-if value="{{ev.follow}}" hint-placeholder-val="{{ true }}">
 <div role="group" aria-label="Con cuánta antelación" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{leads}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 46px; border: 1px solid {{l.bd}}; background: {{l.bg}}; color: {{l.fg}}; padding: 0">{{l.label}}</button></sc-for></div>
-<div>De momento solo se guarda aquí: el aviso todavía no suena.</div>
+<sc-if value="{{avNoOn}}" hint-placeholder-val="{{ true }}"><button onClick="{{openAvisos}}" style="min-height: 46px; border: 1px solid #86D9F0; background: #0B0F19; color: #86D9F0; border-radius: 8px; font-weight: 600">Activar avisos</button></sc-if>
 </sc-if>
 </section>
 </sc-if>
@@ -176,6 +177,25 @@
 <div role="status" style="flex: none; background: #FFFFFF; color: #0B0F19; padding: 6px 8px 6px 16px; display: flex; align-items: center; gap: 8px"><span style="flex: 1">{{msg}}</span><button onClick="{{closeMsg}}" style="min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: #0B0F19; text-decoration: underline">Cerrar</button></div>
 </sc-if>
 <nav aria-label="Teclas de color" style="padding-bottom: env(safe-area-inset-bottom); flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{keys}}" as="k" hint-placeholder-count="4"><button onClick="{{k.go}}" style="min-height: 52px; border: 0; padding: 0; background: {{k.bg}}; color: #0B0F19; font-weight: 600">{{k.label}}</button></sc-for></nav>
+<sc-if value="{{avisos}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeAvisos}}" style="position: fixed; inset: 0; z-index: 5; background: rgba(0, 0, 0, .7); display: flex; align-items: flex-end; justify-content: center">
+<div id="sg-avisos" role="dialog" aria-modal="true" aria-label="Avisos" tabindex="-1" onClick="{{stop}}" style="width: 100%; max-width: 480px; max-height: 92%; overflow-y: auto; background: #17357E; border-radius: 16px 16px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; outline: 0">
+<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-weight: 600; font-size: 20px; color: #FFCC00">Avisos</h2><button onClick="{{closeAvisos}}" style="min-height: 44px; border: 0; background: transparent; padding: 0; text-decoration: underline">Cerrar</button></div>
+<div>{{avText}}</div>
+<sc-if value="{{avMsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="background: #FFFFFF; color: #0B0F19; border-radius: 8px; padding: 10px 12px; font-weight: 600">{{msg}}</div></sc-if>
+<sc-if value="{{avOff}}" hint-placeholder-val="{{ true }}"><button onClick="{{avGo}}" style="min-height: 52px; border-radius: 8px; font-size: 17px; font-weight: 600; border: 0; background: #FFCC00; color: #0B0F19">{{avGoText}}</button></sc-if>
+<sc-if value="{{avInst}}" hint-placeholder-val="{{ false }}"><button onClick="{{avInstalar}}" style="min-height: 52px; border-radius: 8px; font-size: 17px; font-weight: 600; border: 0; background: #FFCC00; color: #0B0F19">Cómo instalarla</button></sc-if>
+<sc-if value="{{avOn}}" hint-placeholder-val="{{ false }}">
+<h3 style="margin: 0; font-weight: 600; font-size: 17px; color: #86D9F0">Grandes citas</h3>
+<div role="group" aria-label="Grandes citas" style="display: flex; gap: 8px"><sc-for list="{{avOps}}" as="k" hint-placeholder-count="3"><button onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="flex: 1; min-height: 46px; border: 1px solid #8FA0C4; border-radius: 8px; background: {{k.bg}}; color: {{k.fg}}; padding: 0 4px">{{k.label}}</button></sc-for></div>
+<div style="font-size: 15px">Una al día como mucho, a las 10 de la mañana. Tus favoritos son los deportes con estrella.</div>
+<h3 style="margin: 0; font-weight: 600; font-size: 17px; color: #86D9F0">Tus eventos</h3>
+<div style="font-size: 15px">{{avSaved}}</div>
+<button onClick="{{avStop}}" style="min-height: 52px; border-radius: 8px; font-size: 17px; font-weight: 600; border: 1px solid #8FA0C4; background: #0B0F19; color: #FFFFFF">{{avStopText}}</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{sharing}}" hint-placeholder-val="{{ false }}">
 <div onClick="{{closeShare}}" style="position: fixed; inset: 0; z-index: 5; background: rgba(0, 0, 0, .7); display: flex; align-items: flex-end; justify-content: center">
 <div id="sg-compartir" role="dialog" aria-modal="true" aria-label="{{shareTitle}}" tabindex="-1" onClick="{{stop}}" style="width: 100%; max-width: 480px; max-height: 92%; overflow-y: auto; background: #17357E; border-radius: 16px 16px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; outline: 0">
@@ -189,6 +209,6 @@
 </sc-if>
 </div>
 </template>
-<script src="motor.js?v=10" defer></script><script src="app.js?v=10" defer></script><script src="guia.js?v=10" defer></script><script src="aviso360.js?v=10" data-app="sporttext360" data-nombre="SportText360" data-version="v10" defer></script><script src="uso360.js?v=10" data-app="sporttext360" defer></script>
+<script src="motor.js?v=11" defer></script><script src="avisos.js?v=11" defer></script><script src="app.js?v=11" defer></script><script src="guia.js?v=11" defer></script><script src="aviso360.js?v=11" data-app="sporttext360" data-nombre="SportText360" data-version="v11" defer></script><script src="uso360.js?v=11" data-app="sporttext360" defer></script>
 </body>
 </html>

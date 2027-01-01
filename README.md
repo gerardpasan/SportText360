@@ -12,6 +12,7 @@ Agenda real de España, revisada cada mañana. Otros países ven los horarios en
 - `datos/agenda.txt`: la agenda, una línea por evento, con sus fuentes. `datos/generar.py` la comprueba y crea `eventos.json`, que es lo que lee la app.
 - `guia.js`: recorrido inicial y guía para instalar. `uso360.js`: contador de uso, común a las apps 360.
 - `datos/destacados.txt`: mensajes del carrusel. Cada uno apunta a un evento de la agenda y desaparece al terminar.
+- `avisos.js`: alta, cambios y baja de los avisos push. El envío está en Supabase (función `st360-push`, tablas `st360_`): copia `eventos.json` dos veces por hora y revisa cada minuto si toca avisar.
 - `sw.js`: funcionamiento sin conexión. `aviso360.js`: aviso de versión nueva, común a las apps 360.
 - `fonts/`: letras IBM Plex Sans Condensed y Plex Mono (SIL Open Font License 1.1).
 
@@ -29,7 +30,7 @@ Cada mañana, una tarea programada revisa la agenda y sube solo estos dos archiv
 
 ## Seguridad y datos
 
-- Sin cuentas y sin claves. Solo el contador de uso envía un número sin datos personales (se desactiva con `?nocontar=1`). País, deportes favoritos y avisos se guardan solo en el dispositivo.
+- Sin cuentas y sin claves. Solo el contador de uso envía un número sin datos personales (se desactiva con `?nocontar=1`). País, deportes favoritos y eventos guardados se quedan en el dispositivo. Si alguien activa los avisos, se guardan en Supabase la dirección de aviso, el país, los deportes elegidos y los eventos marcados; se borran al desactivarlos o tras seis meses sin abrir la app.
 - El primer país sale de la zona horaria del dispositivo. No se pide la ubicación.
 - Cada campo de `eventos.json` se comprueba antes de usarlo, y solo se enlaza a los canales escritos en `app.js`.
 - Política de contenido estricta: sin código en línea ni recursos de otras webs.
@@ -38,10 +39,10 @@ Cada mañana, una tarea programada revisa la agenda y sube solo estos dos archiv
 
 - Actualizar la agenda sin hacerlo a mano.
 - Canales de otros países.
-- Avisos de verdad: ahora solo se guardan.
 
 ## Historial de versiones
 
+- **v11 · 01/01/2027:** avisos push con la app instalada: eventos guardados y una gran cita al día.
 - **v10 · 01/01/2027:** carrusel con los eventos que no te puedes perder (`datos/destacados.txt`), grandes citas de enero y febrero y canales de Mediaset.
 - **v9 · 01/01/2027:** el recorrido explica cómo ir por número de página.
 - **v8 · 01/01/2027:** se puede ir a una página escribiendo su número (301, fútbol), con guía de páginas en el inicio y el número de cada evento debajo de la hora.

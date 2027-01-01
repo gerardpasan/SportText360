@@ -1,5 +1,15 @@
 [
  {
+  "version": "v11",
+  "fecha": "01/01/2027",
+  "titulo": "Ya suenan los avisos",
+  "cambios": [
+   "Guarda un partido con la campana y te avisamos 10, 30 o 60 minutos antes.",
+   "Una gran cita al día, a las 10, de todos los deportes o solo de tus favoritos.",
+   "Necesitas tener la app instalada. Actívalos en «Avisos»."
+  ]
+ },
+ {
   "version": "v10",
   "fecha": "01/01/2027",
   "titulo": "Lo que no te puedes perder",
