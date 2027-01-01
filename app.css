@@ -1,0 +1,8 @@
+@font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;color-scheme:dark}
+#app{height:100%}
+a{color:#3FE0FF}
+button,input{font:inherit;border-radius:0;margin:0}
+button{cursor:pointer;color:inherit;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px dashed #FFF;outline-offset:-3px}
