@@ -41,6 +41,8 @@ for n, linea in enumerate((AQUI / 'agenda.txt').read_text().splitlines(), 1):
     clave = unicodedata.normalize('NFKD', '|'.join((d[:7], sp, a, b, comp)))
     i = 'e' + hashlib.sha256(clave.encode()).hexdigest()[:10]
     if i in vistos: fallos.append(f'línea {n}: evento repetido')
+    # El enlace para compartir usa solo seis cifras
+    if any(v[:7] == i[:7] and v != i for v in vistos): fallos.append(f'línea {n}: el enlace corto coincide con otro evento')
     vistos.add(i)
     eventos.append({'id': i, 'sp': sp, 'ini': ini, 'dur': DUR.get(sp, 120), 'a': a, **({'b': b} if b else {}), 'c': comp, 'tv': {'ES': canales} if canales else {}})
 ahora = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')

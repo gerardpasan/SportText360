@@ -43,6 +43,7 @@ Cada mañana, una tarea programada revisa la agenda y sube solo estos dos archiv
 
 ## Historial de versiones
 
+- **v6 · 01/01/2027:** botón Actualizar en el inicio: descarga la última agenda publicada y dice si hay cambios. Compartir la app o un evento, con enlace corto (`/#3fa9c1`, las seis primeras cifras del identificador) y vista previa (`portada.png`).
 - **v5 · 01/01/2027:** el inicio filtra por día, deporte, gratis y texto (equipo, competición o canal).
 - **v4 · 01/01/2027:** aspecto más limpio: letra normal, dibujos de línea y colores más suaves. Ajustes para iPhone y menú de compartir.
 - **v3 · 01/01/2027:** dirección de la app en el pie y en lo que se envía.

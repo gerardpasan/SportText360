@@ -1,5 +1,15 @@
 [
  {
+  "version": "v6",
+  "fecha": "01/01/2027",
+  "titulo": "Actualizar y compartir",
+  "cambios": [
+   "Botón Actualizar: pide la última agenda cuando quieras.",
+   "Comparte la app o un partido por WhatsApp.",
+   "El enlace abre directamente ese partido."
+  ]
+ },
+ {
   "version": "v5",
   "fecha": "01/01/2027",
   "titulo": "Busca desde el inicio",

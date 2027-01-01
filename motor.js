@@ -33,6 +33,6 @@ class Logic {
     if (this.sc) this.sc.scrollTop = top;
     if (lado) { const n = root.querySelector('[data-lado]'); if (n) n.scrollLeft = lado; }
     const back = id ? document.getElementById(id) : root.querySelectorAll('button,a,input')[idx];
-    if (back) { back.focus({ preventScroll: true }); if (id) back.setSelectionRange(pos, pos); }
+    if (back) { back.focus({ preventScroll: true }); if (id && back.setSelectionRange) back.setSelectionRange(pos, pos); }
   }
 }

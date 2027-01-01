@@ -13,7 +13,7 @@ const URLS = {
   'TV3': 'https://www.3cat.cat/',
   'TVG': 'https://www.crtvg.es/'
 };
-const VERSION = 'v5', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
+const VERSION = 'v6', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};
@@ -30,18 +30,44 @@ const leer = (j) => {
   return { rev: Date.parse(j.revisado), list: j.eventos.slice(0, 5000).filter(ok).map((e) => ({ id: e.id, sp: e.sp, ms: Date.parse(e.ini), dur: e.dur, a: e.a, b: e.b, c: e.c, tv: e.tv })) };
 };
 
+// Botón Actualizar: pide la agenda a la web sin usar la copia guardada y cuenta qué ha cambiado
+const cuando = (ms) => new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(ms);
+const actualizar = async () => {
+  if (app.state.busy) return;
+  if (document.getElementById('agenda')) return app.setState({ msg: 'Esta copia de prueba no se actualiza. Usa ' + WEB.slice(8, -1) + '.' });
+  app.setState({ busy: true, msg: '' });
+  try {
+    const res = await fetch('eventos.json', { cache: 'reload', signal: AbortSignal.timeout?.(12000) });
+    if (!res.ok) throw new Error(res.status);
+    const data = leer(await res.json()), old = app.state.data;
+    const antes = new Set((old ? old.list : []).map((e) => JSON.stringify(e))), n = data.list.filter((e) => !antes.has(JSON.stringify(e))).length;
+    vista = Date.now();
+    app.setState({ data, fail: false, busy: false, msg: (old && old.rev === data.rev && !n ? 'Ya tienes la última agenda' : 'Agenda actualizada' + (n ? ': ' + n + (n === 1 ? ' evento nuevo o cambiado' : ' eventos nuevos o cambiados') : '')) + '. Revisada el ' + cuando(data.rev) + '.' });
+  } catch (e) {
+    app.setState({ busy: false, msg: navigator.onLine === false ? 'No tienes conexión. Sigues viendo la agenda guardada.' : 'No se ha podido actualizar. Prueba dentro de un momento.' });
+  }
+};
+
+// Mensajes para compartir. WhatsApp pone en negrita lo que va entre asteriscos; en el resto se quitan
+const EMO = { futbol: '⚽', fsala: '⚽', fplaya: '⚽', basket: '🏀', balonmano: '🤾', voley: '🏐', vplaya: '🏐', rugby: '🏉', famer: '🏈', beisbol: '⚾', tenis: '🎾', dardos: '🎯', hipica: '🏇', ciclismo: '🚴', alpino: '⛷️', nordico: '⛷️', biat: '⛷️', f1: '🏎️' };
+const GRUPO = { casco: '🏁', rueda: '🚴', raqueta: '🎾', agua: '🌊', nieve: '❄️', guante: '🥊', bandera: '⛳', diana: '🎯', herradura: '🏇', mando: '🎮' };
+const enlace = (e) => WEB + (e ? '#' + e.id.slice(1, 7) : '');
+const mensajeApp = () => ['📺 *SportText360*', 'Qué deporte dan y dónde verlo, en segundos.', '', '⚽ 🏀 🎾 🏈 🏎️ y mucho más', '🆓 Te marca lo que es gratis', '🙌 Sin registro', '', '👉 ' + enlace()].join('\n');
+const mensajeEvento = (e, dibujo, cuando, zona) => [
+  (EMO[e.sp] || GRUPO[dibujo] || '🏅') + ' *' + e.a + (e.b ? ' – ' + e.b : '') + '*', '🏆 ' + e.c,
+  e.live ? '🔴 *¡En directo!*' : '🗓️ ' + cuando + ' h' + zona,
+  '📺 ' + (e.p.map((p) => p.name + (p.free ? ' (gratis)' : '')).join(' · ') || 'Canal por confirmar'), '',
+  e.live ? '¡Corre, que ya ha empezado! 🏃' : e.d === 0 ? '¿Lo vemos hoy? 👀' : '¿Te apuntas? 🍿', '👉 ' + enlace(e)
+].join('\n');
+
 class Component extends Logic {
-  copy(ev) {
-    const v = this.renderVals(), t = ev ? v.ev.title + '\n' + v.ev.when + '\n' + (v.ev.plats.map((p) => p.name + (p.free ? ' (gratis)' : '')).join(', ') || v.ev.tbcText) + '\n\nVisto en SportText360:\n' + WEB : 'SportText360: qué deporte hay y dónde verlo\n' + WEB;
-    const ok = (msg) => this.setState({ msg });
-    const copiar = () => { try { navigator.clipboard.writeText(t).then(() => ok('Copiado. Pégalo en WhatsApp.'), () => ok('Tu navegador no deja copiar aquí.')); } catch (e) { ok('Tu navegador no deja copiar aquí.'); } };
-    // En el móvil se abre el menú de compartir; si no lo hay, se copia
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: t }).catch((e) => { if (e.name !== 'AbortError') copiar(); });
-    else copiar();
+  copiar(t) {
+    const ok = (msg) => this.setState({ msg, share: null });
+    try { navigator.clipboard.writeText(t).then(() => ok('Copiado. Pégalo donde quieras.'), () => ok('Tu navegador no deja copiar aquí.')); } catch (e) { ok('Tu navegador no deja copiar aquí.'); }
   }
   constructor(props) {
     super(props);
-    this.state = { screen: null, sport: 'futbol', day: 0, ev: null, from: null, country: 'ES', query: '', favs: ['futbol', 'basket', 'f1'], find: '', onlyToday: false, sback: 'inicio', follow: {}, lead: 30, msg: '', hday: 0, hsport: '', hfree: false, q: '', max: 25, data: null, fail: false };
+    this.state = { screen: null, sport: 'futbol', day: 0, ev: null, from: null, country: 'ES', query: '', favs: ['futbol', 'basket', 'f1'], find: '', onlyToday: false, sback: 'inicio', follow: {}, lead: 30, msg: '', share: null, hday: 0, hsport: '', hfree: false, q: '', max: 25, data: null, fail: false };
   }
   renderVals() {
     const s = this.state; let screen = s.screen ?? this.props.screen ?? 'inicio';
@@ -96,13 +122,14 @@ class Component extends Logic {
     ].map(([name, t]) => ({ name, ids: t.split(';').map((x) => x.split('|')) }));
     const SP = {};
     let pg = 300;
-    FAM.forEach((f) => f.ids.forEach(([id, name, ic], i) => { SP[id] = { name, icon: IC[ic], col: COL[i % 5], page: ++pg, size: name.length > 9 ? '24px' : '30px' }; }));
-    const E = (s.data ? s.data.list : []).filter((e) => Object.hasOwn(SP, e.sp) && e.ms + e.dur * 6e4 > ms).map((e) => {
+    FAM.forEach((f) => f.ids.forEach(([id, name, ic], i) => { SP[id] = { name, ic, icon: IC[ic], col: COL[i % 5], page: ++pg, size: name.length > 9 ? '24px' : '30px' }; }));
+    const ALL = (s.data ? s.data.list : []).filter((e) => Object.hasOwn(SP, e.sp) && e.ms + e.dur * 6e4 > ms).map((e) => {
       const l = local(e.ms, cc.tz), tv = Array.isArray(e.tv[s.country]) ? e.tv[s.country] : [];
       // Lo que empezó ayer y sigue en directo se ve en el día de hoy
       return { ...e, d: Math.max(0, l.day - here.day), t: l.t, live: e.ms <= ms, p: tv.map((x) => String(x)).map((x) => ({ name: x.replace(/\*$/, ''), free: x.endsWith('*') })).filter((x) => Object.hasOwn(URLS, x.name)) };
-    }).filter((e) => e.d < 7);
-    const go = (o) => () => { this.setState({ msg: '', ...o }); if (this.sc) this.sc.scrollTop = 0; };
+    });
+    const E = ALL.filter((e) => e.d < 7);
+    const go = (o) => () => { this.setState({ msg: '', share: null, ...o }); if (this.sc) this.sc.scrollTop = 0; };
     const say = (msg) => () => this.setState({ msg });
     const leadName = { 10: '10 minutos', 30: '30 minutos', 60: '1 hora' };
     const view = (e, withSport) => {
@@ -124,12 +151,14 @@ class Component extends Logic {
         bellLabel: (on ? 'Quitar de guardados ' : 'Guardar ') + e.a,
         bellText: on ? 'Guardado: ' + leadName[s.lead] + ' antes.' : 'Guarda el evento para tenerlo marcado.',
         swBg: on ? '#6BE092' : '#0B0F19', swFg: on ? '#0B0F19' : '#6BE092', swText: on ? 'SÍ' : 'NO',
-        plats: e.p.map((p) => ({ ...p, url: URLS[p.name], tag: p.free ? 'GRATIS' : 'DE PAGO', tagBg: p.free ? '#6BE092' : '#FFFFFF', go: say('Se abre la portada de ' + p.name + '. Busca allí el evento.') }))
+        plats: e.p.map((p) => ({ ...p, url: URLS[p.name], tag: p.free ? 'GRATIS' : 'DE PAGO', tagBg: p.free ? '#6BE092' : '#FFFFFF', go: () => setTimeout(say('Se abre la portada de ' + p.name + '. Busca allí el evento.'), 300) }))
       };
     };
-    const cur = E.find((e) => e.id === s.ev);
+    const cur = ALL.find((e) => e.id === s.ev);
     if (screen === 'evento' && !cur) screen = s.screen = 'inicio'; // el evento ya ha terminado
     const isHome = screen === 'inicio', isSport = screen === 'deporte', isEvent = screen === 'evento', isCountry = screen === 'pais', isAll = screen === 'deportes';
+    const openShare = (x) => () => { this.setState({ share: x, msg: '' }); document.getElementById('sg-compartir')?.focus(); };
+    const text = screen === 'evento' && s.share === 'evento' ? mensajeEvento(cur, SP[cur.sp].ic, (cur.d === 0 ? 'Hoy' : cur.d === 1 ? 'Mañana' : full(cur.d)[0].toUpperCase() + full(cur.d).slice(1) + ' ' + num(cur.d)) + ', ' + cur.t, s.country === 'ES' ? '' : ' (hora de ' + cc.name.split(' (')[0] + ')') : mensajeApp();
     const plain = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const found = Object.keys(C).filter((k) => plain(C[k].name).includes(plain(s.query.trim())));
     const dayEv = (sp, d) => E.filter((e) => e.sp === sp && e.d === d);
@@ -180,7 +209,7 @@ class Component extends Logic {
       brand, version: VERSION + ' · ' + FECHA,
       page: isHome ? 100 : isAll ? 200 : isCountry ? 700 : isSport ? SP[s.sport].page : 801 + Math.max(0, E.filter((e) => e.d === cur?.d).findIndex((e) => e.id === s.ev)),
       dateText: wd(0) + ' ' + two(num(0)) + ' ' + mon(0)[0].toUpperCase() + mon(0).slice(1, 3),
-      keys: [['Inicio', '#FF8D80', go({ screen: 'inicio', ...clear })], ['Deportes', '#6BE092', go({ screen: 'deportes', find: '' })], ['País', '#FFCC00', isCountry ? () => {} : go({ screen: 'pais', before: screen, query: '' })], ['Enviar', '#86D9F0', () => this.copy(isEvent)]].map(([label, bg, f]) => ({ label, bg, go: f })),
+      keys: [['Inicio', '#FF8D80', go({ screen: 'inicio', ...clear })], ['Deportes', '#6BE092', go({ screen: 'deportes', find: '' })], ['País', '#FFCC00', isCountry ? () => {} : go({ screen: 'pais', before: screen, query: '' })], ['Compartir', '#86D9F0', openShare(isEvent ? 'evento' : 'app')]].map(([label, bg, f]) => ({ label, bg, go: f })),
       isAll, goHome: go({ screen: 'inicio' }), openAll: go({ screen: 'deportes', find: '' }),
       allText: Object.keys(SP).length + ' deportes · ' + E.filter((e) => e.d === 0).length + ' eventos hoy',
       find: s.find, onFind: (e) => this.setState({ find: e.target.value }),
@@ -203,8 +232,12 @@ class Component extends Logic {
       ev: cur ? view(cur, true) : {},
       leads: [10, 30, 60].map((m) => ({ label: m === 60 ? '1 hora' : m + ' min', on: s.lead === m, bd: s.lead === m ? '#FFCC00' : '#FFFFFF', bg: s.lead === m ? '#FFCC00' : '#0B0F19', fg: s.lead === m ? '#0B0F19' : '#FFFFFF', pick: () => this.setState({ lead: m }) })),
       back: isEvent ? () => { go({ screen: s.from || 'inicio' })(); if (this.sc) this.sc.scrollTop = this.pos || 0; } : go({ screen: s.sback }),
-      share: () => this.copy(isEvent),
+      shareEv: openShare('evento'), shareApp: openShare('app'), sharing: !!s.share, closeShare: () => this.setState({ share: null }), stop: (e) => e.stopPropagation(),
+      shareTabs: isEvent ? [['evento', 'Este evento'], ['app', 'Toda la app']].map(([k, label]) => ({ label, on: s.share === k, bg: s.share === k ? '#FFCC00' : '#0B0F19', fg: s.share === k ? '#0B0F19' : '#FFFFFF', pick: () => this.setState({ share: k }) })) : [],
+      shareTitle: isEvent ? 'Compartir' : 'Compartir la app', shareText: text.replaceAll('*', ''), shareWa: 'https://wa.me/?text=' + encodeURIComponent(text), sharedWa: () => setTimeout(() => this.setState({ share: null }), 300),
+      canShare: !!navigator.share, shareMore: () => navigator.share({ text: text.replaceAll('*', '') }).then(() => this.setState({ share: null }), (e) => { if (e.name !== 'AbortError') this.copiar(text.replaceAll('*', '')); }), shareCopy: () => this.copiar(text.replaceAll('*', '')),
       foot: [['Manual', 'El manual aún no está hecho.'], ['Recorrido', 'El recorrido aún no está hecho.'], ['Instalar', 'Android: menú del navegador, Instalar. iPhone: en Safari, Compartir y Añadir a pantalla de inicio.']].map(([label, m]) => ({ label, go: say(m) })),
+      update: actualizar, updating: !!s.busy, updateText: s.busy ? 'Buscando…' : 'Actualizar',
       hasMsg: !!s.msg, msg: s.msg, closeMsg: say('')
     };
   }
@@ -216,18 +249,30 @@ try {
   const old = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (old) { const ok = { country: /^(ES|AR|US|JP|MX|GB)$/.test(old.country), favs: Array.isArray(old.favs) && old.favs.every((x) => /^[a-z0-9]{1,10}$/.test(x)), follow: old.follow && typeof old.follow === 'object', lead: [10, 30, 60].includes(old.lead) }; KEEP.forEach((k) => { if (ok[k]) app.state[k] = old[k]; }); }
 } catch (e) {}
+let vista = Date.now();
+// Enlace corto de un evento: sporttext360.appsis360.com/#3fa9c1
+const abrirEnlace = () => {
+  const x = /^#([0-9a-f]{6})$/.exec(location.hash), st = app.state;
+  if (!x || !st.data) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  const e = st.data.list.find((y) => y.id.slice(1, 7) === x[1]);
+  if (e && e.ms + e.dur * 6e4 > Date.now()) app.setState({ screen: 'evento', ev: e.id, from: 'inicio', share: null, msg: '' });
+  else app.setState({ screen: 'inicio', share: null, msg: 'Ese evento ya ha terminado o ya no está en la agenda.' });
+  if (app.sc) app.sc.scrollTop = 0;
+};
+addEventListener('hashchange', abrirEnlace);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && app.state.share) app.setState({ share: null }); });
 // La agenda va en eventos.json; en la copia de prueba viene dentro de la página
 const cargar = () => {
   const dentro = document.getElementById('agenda');
   app.setState({ fail: false });
   (dentro ? Promise.resolve(JSON.parse(dentro.textContent)) : fetch('eventos.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }))
-    .then((j) => app.setState({ data: leer(j), fail: false }), () => { throw 0; }).catch(() => app.setState({ fail: !app.state.data }));
+    .then((j) => { app.setState({ data: leer(j), fail: false }); abrirEnlace(); }).catch(() => app.setState({ fail: !app.state.data }));
 };
 cargar();
 // El reloj avanza sin molestar mientras se toca la pantalla
 let toque = 0;
 addEventListener('touchmove', () => { toque = Date.now(); }, { passive: true });
 setInterval(() => { if (!document.hidden && Date.now() - toque > 3000) app.paint(); }, 30000);
-let vista = Date.now();
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; app.paint(); if (Date.now() - vista > 18e5) { vista = Date.now(); cargar(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

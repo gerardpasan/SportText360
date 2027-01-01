@@ -1,6 +1,7 @@
 # Agenda de España. Hora peninsular, la del inicio de la prueba (no la del programa previo).
 # año-mes-día | hora | deporte | local | visitante | competición | canales en España
 # Canales con * = gratis en ese evento. Sin canales = por confirmar.
+# No cambies los nombres ni la competición de un evento ya publicado: su enlace dejaría de abrir.
 @revisado 2027-01-01 11:25
 
 ## Fútbol · LaLiga (laliga.com y guía de DAZN)
