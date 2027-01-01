@@ -13,7 +13,7 @@ const URLS = {
   'TV3': 'https://www.3cat.cat/',
   'TVG': 'https://www.crtvg.es/'
 };
-const VERSION = 'v3', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
+const VERSION = 'v4', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};
@@ -34,7 +34,10 @@ class Component extends Logic {
   copy(ev) {
     const v = this.renderVals(), t = ev ? v.ev.title + '\n' + v.ev.when + '\n' + (v.ev.plats.map((p) => p.name + (p.free ? ' (gratis)' : '')).join(', ') || v.ev.tbcText) + '\n\nVisto en SportText360:\n' + WEB : 'SportText360: qué deporte hay y dónde verlo\n' + WEB;
     const ok = (msg) => this.setState({ msg });
-    try { navigator.clipboard.writeText(t).then(() => ok('Copiado. Pégalo en WhatsApp.'), () => ok('Tu navegador no deja copiar aquí.')); } catch (e) { ok('Tu navegador no deja copiar aquí.'); }
+    const copiar = () => { try { navigator.clipboard.writeText(t).then(() => ok('Copiado. Pégalo en WhatsApp.'), () => ok('Tu navegador no deja copiar aquí.')); } catch (e) { ok('Tu navegador no deja copiar aquí.'); } };
+    // En el móvil se abre el menú de compartir; si no lo hay, se copia
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: t }).catch((e) => { if (e.name !== 'AbortError') copiar(); });
+    else copiar();
   }
   constructor(props) {
     super(props);
@@ -55,33 +58,31 @@ class Component extends Logic {
     const WD = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], FULL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     const MON = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const week = [0, 1, 2, 3, 4, 5, 6], wd = (i) => WD[date(i).getUTCDay()], full = (i) => FULL[date(i).getUTCDay()], mon = (i) => MON[date(i).getUTCMonth()];
-    // dibujos de bloques, como los del teletexto
-    const px = (rows, x0 = 0) => rows.map((row, y) => row.split('').map((c, x) => c === '#' ? 'M' + (x + x0) + ' ' + y + 'h1.02v1.02h-1.02z' : '').join('')).join('');
+    // dibujos de línea, en una cuadrícula de 24 × 24
+    const O = (x, y, r) => 'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0z';
+    const B = O(12, 12, 9.5), wave = (y) => 'M2.5 ' + y + 'c2-2 4.300-2 6.300 0s4.300 2 6.400 0 4.300-2 6.300 0';
     const IC = {
-      futbol: '....####.../..#.####.#./.##..##..##/###.......#/####.....##/#.##...##.#/#..#...#..#/#..#####..#/.##.###.##./.#...#...#./...#####...',
-      basket: '...##.##.../.#.##.##.#./##..#.#..##/###.#.#.###/###.#.#.###/.........../###.#.#.###/###.#.#.###/##..#.#..##/.#.##.##.#./...##.##...',
-      balon: '...#####.../.##.####.#./.###.##.##./####.#.####/#####.#####/.....#...../####.######/###.##.####/.#.####.##./.#.####.##./...#####...',
-      costura: '...#####.../.#.#####.#./.##.###.##./###.###.###/####.#.####/####.#.####/####.#.####/###.###.###/.##.###.##./.#.#####.#./...#####...',
-      oval: '......#####/....#######/...####.###/..####.####/.####.#####/.###.#####./##.#.####../###.####.../########.../#######..../#####......',
-      raqueta: '....#####../...#.#.#.#./..##.#.#.##/..#########/..##.#.#.##/..#########/...#.#.#.#./....#####../...##....../.###......./###........',
-      casco: '...######../..########./.##########/.###......./###......../###......../####......./###########/###########/.#########./..#######..',
-      rueda: '...#####.../.##..#..##./.#.#.#.#.#./#...###...#/#..##.##..#/####...####/#..##.##..#/#...###...#/.#.#.#.#.#./.##..#..##./...#####...',
-      pista: '..#######../.#.......#./#..#####..#/#.#.....#.#/#.#.....#.#/#.#.....#.#/#.#.....#.#/#.#.....#.#/#..#####..#/.#.......#./..#######..',
-      guante: '..#######../.#########./###########/###########/####....###/##########./##########./.########../.........../..#######../..#######..',
-      agua: '.........../.##...##.../####.####.#/#..###..###/.........../.##...##.../####.####.#/#..###..###/.........../####.####.#/#..###..###',
-      nieve: '.....#...../....#.#..../...#...#.../...##.##.../..#######../..#######../.#########./.#########./###########/###########/...........',
-      stick: '##........./.##......../.##......../..##......./..##......./...##....../...##....../....##...../....#######/###..######/###........',
-      bandera: '...###...../...#####.../...#######./...#####.../...###...../...#......./...#......./...#......./...#......./.#########./###########',
-      diana: '...#####.../.##.....##./.#..###..#./#..#...#..#/#.#..#..#.#/#.#.###.#.#/#.#..#..#.#/#..#...#..#/.#..###..#./.##.....##./...#####...',
-      herradura: '...#####.../..#######../.###...###./###.....###/###.....###/###.....###/###.....###/.###...###./.###...###./..##...##../.###...###.',
-      medalla: '##.......##/.##.....##./..##...##../...#####.../..##...##../..#..#..#../..#.###.#../..#..#..#../..##...##../...#####.../...........',
-      mando: '.........../..#.....#../.#########./###########/##.######.#/#...#######/##.######.#/###########/####...####/###.....###/.#.......#.'
+      futbol: B + 'M12 8l3.800 2.800-1.500 4.500H9.700l-1.500-4.500zM12 8V2.500M15.800 10.800l5.200-1.700M14.300 15.300l3.300 4.400M9.700 15.300l-3.300 4.400M8.200 10.800L3 9.100',
+      basket: B + 'M2.500 12h19M12 2.500v19M5.300 5.300c3.600 3.600 3.600 9.800 0 13.400M18.700 5.300c-3.600 3.600-3.600 9.800 0 13.400',
+      balon: B + 'M12 12c-3-3-3-7-1-9.400M12 12c4-1.200 7.500.300 9.300 2.700M12 12c-1 4-4.300 6.200-7.300 6',
+      costura: B + 'M6.500 4.300c2.600 4.400 2.600 11 0 15.400M17.500 4.300c-2.600 4.400-2.600 11 0 15.400',
+      oval: 'M4 20C2.500 11 11 2.500 20 4c1.500 9-7 17.500-16 16zM8.500 15.500l7-7M9.700 12.200l2.100 2.100M12.200 9.700l2.100 2.100',
+      raqueta: O(14.5, 9.5, 6.5) + 'M9.900 14.100l-6.400 6.400M14.500 3v13M8 9.500h13',
+      casco: 'M3 15a9 9 0 0 1 18-1v4.500H9L3 17zM21 11.500h-8a2.800 2.800 0 0 0 0 5.600h8',
+      rueda: O(6, 16, 4) + O(18, 16, 4) + 'M6 16l4-7h6l2 7M10 9l3 7H6M13 16l3-7-.700-3h2.200M8.500 9h3',
+      pista: 'M8 5.500h8a6.500 6.500 0 0 1 0 13H8a6.500 6.500 0 0 1 0-13zM8.500 9.500h7a2.500 2.500 0 0 1 0 5h-7a2.500 2.500 0 0 1 0-5z',
+      guante: 'M7 20.500V16c-2-1-3-3-3-6 0-4 3-6.500 7-6.500h3c4 0 6 2.500 6 6 0 3-1.300 5.300-3 6.500v4.500zM7 16h10M4.300 11.500H12a2.200 2.200 0 0 0 0-4.400',
+      agua: wave(7) + wave(12.5) + wave(18),
+      nieve: 'M2.500 19.500l7-14 4.200 7.500 1.800-3 6 9.500zM6.800 11l2.700 1.600 2.400-2.700',
+      stick: 'M16 3l-5.500 13.500H5.300a2.200 2.200 0 0 0 0 4.500h8L20 4.600zM17.500 20.500h4',
+      bandera: 'M8 21V3l10.500 4L8 11M4 21h9',
+      diana: B + O(12, 12, 5.5) + O(12, 12, 1.5),
+      herradura: 'M7.300 20.500H4.500C2 11 5 3.500 12 3.500s10 7.500 7.500 17h-2.800C18.300 14 17.500 8 12 8s-6.300 6-4.700 12.500z',
+      medalla: O(12, 15.5, 5.5) + 'M8.500 11L4.500 3h5L12 9l2.500-6h5l-4 8',
+      mando: 'M7 7h10c3.200 0 5.200 10 3.500 11s-3.500-3-5-3h-7c-1.500 0-3.300 4-5 3S3.800 7 7 7zM8 9.300v4M6 11.300h4M15 12.300h.010M17.500 10.300h.010'
     };
-    Object.keys(IC).forEach((k) => { IC[k] = px(IC[k].split('/')); });
-    const ABC = { A: '0E11111F111111', B: '1E11111E11111E', C: '0E11101010110E', D: '1E11111111111E', E: '1F10101E10101F', F: '1F10101E101010', G: '0E11101711110F', H: '1111111F111111', I: '0E04040404040E', J: '0702020202120C', K: '11121418141211', L: '1010101010101F', M: '111B1515111111', N: '11191513111111', O: '0E11111111110E', P: '1E11111E101010', Q: '0E11111115120D', R: '1E11111E141211', S: '0F10100E01011E', T: '1F040404040404', U: '0E11111111110E'.replace('0E', '11'), V: '11111111110A04', W: '1111111515150A', X: '11110A040A1111', Y: '11110A04040404', Z: '1F01020408101F', 3: '1F02040201110E', 6: '0608101E11110E', 0: '0E11131519110E' };
-    const word = (w, x0) => w.toUpperCase().split('').map((ch, i) => px((ABC[ch] || '00000000000000').match(/../g).map((h) => parseInt(h, 16).toString(2).padStart(5, '0').replace(/1/g, '#')), x0 + i * 6)).join('');
     const brand = this.props.brand ?? 'SportText';
-    const COL = ['#3DFF6E', '#3FE0FF', '#FF7BF5', '#FFFFFF', '#FF6B5E'];
+    const COL = ['#6BE092', '#86D9F0', '#F0A8E4', '#FFFFFF', '#FF8D80'];
     const FAM = [
       ['Balón y pelota', 'futbol|Fútbol|futbol;basket|Baloncesto|basket;fsala|Fútbol sala|futbol;fplaya|Fútbol playa|futbol;balonmano|Balonmano|balon;voley|Voleibol|balon;vplaya|Vóley playa|balon;rugby|Rugby|oval;famer|Fútbol americano|oval;faus|Fútbol australiano|oval;fgae|Fútbol gaélico|balon;beisbol|Béisbol|costura;softbol|Sóftbol|costura;cricket|Críquet|costura;hhierba|Hockey hierba|stick;hpat|Hockey patines|stick;lacrosse|Lacrosse|stick;netball|Netball|balon'],
       ['Raqueta y pala', 'tenis|Tenis|raqueta;padel|Pádel|raqueta;tmesa|Tenis de mesa|raqueta;badm|Bádminton|raqueta;squash|Squash|raqueta;pickle|Pickleball|raqueta;vasca|Pelota vasca|costura'],
@@ -95,7 +96,7 @@ class Component extends Logic {
     ].map(([name, t]) => ({ name, ids: t.split(';').map((x) => x.split('|')) }));
     const SP = {};
     let pg = 300;
-    FAM.forEach((f) => f.ids.forEach(([id, name, ic], i) => { SP[id] = { name, icon: IC[ic], col: COL[i % 5], page: ++pg, size: name.length > 9 ? '34px' : '48px' }; }));
+    FAM.forEach((f) => f.ids.forEach(([id, name, ic], i) => { SP[id] = { name, icon: IC[ic], col: COL[i % 5], page: ++pg, size: name.length > 9 ? '24px' : '30px' }; }));
     const E = (s.data ? s.data.list : []).filter((e) => Object.hasOwn(SP, e.sp) && e.ms + e.dur * 6e4 > ms).map((e) => {
       const l = local(e.ms, cc.tz), tv = Array.isArray(e.tv[s.country]) ? e.tv[s.country] : [];
       // Lo que empezó ayer y sigue en directo se ve en el día de hoy
@@ -118,12 +119,12 @@ class Component extends Logic {
         status: e.live ? 'En directo' : e.d === 0 ? 'Empieza en ' + left : e.d === 1 ? 'Falta 1 día' : 'Faltan ' + e.d + ' días',
         open: go({ screen: 'evento', ev: e.id, from: screen }),
         bell: () => this.setState({ follow: { ...s.follow, [e.id]: !on } }),
-        bellBg: on ? '#FFCC00' : '#2E2E2E', bellFg: on ? '#000000' : '#FFFFFF',
-        stBg: e.live ? '#C4001A' : '#FFCC00', stFg: e.live ? '#FFFFFF' : '#000000',
+        bellBg: on ? '#FFCC00' : '#232C42', bellFg: on ? '#0B0F19' : '#FFFFFF',
+        stBg: e.live ? '#B3263A' : '#FFCC00', stFg: e.live ? '#FFFFFF' : '#0B0F19',
         bellLabel: (on ? 'Quitar de guardados ' : 'Guardar ') + e.a,
         bellText: on ? 'Guardado: ' + leadName[s.lead] + ' antes.' : 'Guarda el evento para tenerlo marcado.',
-        swBg: on ? '#3DFF6E' : '#000000', swFg: on ? '#000000' : '#3DFF6E', swText: on ? 'SÍ' : 'NO',
-        plats: e.p.map((p) => ({ ...p, url: URLS[p.name], tag: p.free ? 'GRATIS' : 'DE PAGO', tagBg: p.free ? '#3DFF6E' : '#FFFFFF', go: say('Se abre la portada de ' + p.name + '. Busca allí el evento.') }))
+        swBg: on ? '#6BE092' : '#0B0F19', swFg: on ? '#0B0F19' : '#6BE092', swText: on ? 'SÍ' : 'NO',
+        plats: e.p.map((p) => ({ ...p, url: URLS[p.name], tag: p.free ? 'GRATIS' : 'DE PAGO', tagBg: p.free ? '#6BE092' : '#FFFFFF', go: say('Se abre la portada de ' + p.name + '. Busca allí el evento.') }))
       };
     };
     const cur = E.find((e) => e.id === s.ev);
@@ -148,8 +149,8 @@ class Component extends Logic {
     };
     const openSport = (k) => go({ screen: 'deporte', sport: k, day: E.filter((e) => e.sp === k).sort(byTime)[0]?.d ?? 0, sback: screen });
     const groups = [];
-    if (live.length) groups.push({ title: 'En directo', live: true, bg: '#C4001A', items: live });
-    if (rest.length) groups.push({ title: isHome ? 'Más tarde hoy' : s.day === 0 ? 'Después' : 'El ' + full(s.day) + ' ' + num(s.day), live: false, bg: '#0A35B8', items: rest });
+    if (live.length) groups.push({ title: 'En directo', live: true, bg: '#B3263A', items: live });
+    if (rest.length) groups.push({ title: isHome ? 'Más tarde hoy' : s.day === 0 ? 'Después' : 'El ' + full(s.day) + ' ' + num(s.day), live: false, bg: '#17357E', items: rest });
     const withEv = week.filter((i) => dayEv(s.sport, i).length);
     const next = withEv.find((i) => i > s.day) ?? withEv[0];
     const families = FAM.map((f) => ({ name: f.name, items: f.ids.map((x) => x[0])
@@ -161,28 +162,28 @@ class Component extends Logic {
       old: !!s.data && ms - s.data.rev > 2 * 864e5,
       openCountry: go({ screen: 'pais', before: screen, query: '' }), closeCountry: go({ screen: s.before || 'inicio' }),
       query: s.query, onQuery: (e) => this.setState({ query: e.target.value }), noCountry: !found.length,
-      countries: found.map((k) => ({ name: C[k].name, time: local(ms, C[k].tz).t, on: k === s.country, bg: k === s.country ? '#FFCC00' : '#000000', fg: k === s.country ? '#000000' : '#FFFFFF', pick: go({ country: k, day: 0, screen: s.before || 'inicio' }) })), groups, isEmpty: (isHome || isSport) && !groups.length,
+      countries: found.map((k) => ({ name: C[k].name, time: local(ms, C[k].tz).t, on: k === s.country, bg: k === s.country ? '#FFCC00' : '#0B0F19', fg: k === s.country ? '#0B0F19' : '#FFFFFF', pick: go({ country: k, day: 0, screen: s.before || 'inicio' }) })), groups, isEmpty: (isHome || isSport) && !groups.length,
       emptyTitle: s.fail ? 'No se ha podido cargar la agenda' : !s.data ? 'Cargando la agenda…' : isHome ? 'No quedan eventos hoy' : next === undefined ? 'No hay eventos de ' + SP[s.sport].name.toLowerCase() + ' esta semana' : 'No hay ' + SP[s.sport].name.toLowerCase() + ' el ' + full(s.day),
       emptyBtn: s.fail ? 'Probar otra vez' : isHome || !s.data ? 'Ver todos los deportes' : next === undefined ? 'Ver todos los deportes' : 'Ver el ' + full(next) + ' ' + num(next), emptyGo: s.fail ? () => cargar() : isHome || !s.data ? go({ screen: 'deportes', find: '' }) : next === undefined ? go({ screen: 'deportes', find: '' }) : go({ day: next }),
-      brand, version: VERSION + ' · ' + FECHA, logo: { box: '0 0 ' + ((brand.length + 3) * 6 - 1) + ' 7', a: word(brand, 0), b: word('360', brand.length * 6) },
+      brand, version: VERSION + ' · ' + FECHA,
       page: isHome ? 100 : isAll ? 200 : isCountry ? 700 : isSport ? SP[s.sport].page : 801 + Math.max(0, E.filter((e) => e.d === cur?.d).findIndex((e) => e.id === s.ev)),
       dateText: wd(0) + ' ' + two(num(0)) + ' ' + mon(0)[0].toUpperCase() + mon(0).slice(1, 3),
-      keys: [['Inicio', '#FF6B5E', go({ screen: 'inicio' })], ['Deportes', '#3DFF6E', go({ screen: 'deportes', find: '' })], ['País', '#FFCC00', isCountry ? () => {} : go({ screen: 'pais', before: screen, query: '' })], ['Enviar', '#3FE0FF', () => this.copy(isEvent)]].map(([label, bg, f]) => ({ label, bg, go: f })),
+      keys: [['Inicio', '#FF8D80', go({ screen: 'inicio' })], ['Deportes', '#6BE092', go({ screen: 'deportes', find: '' })], ['País', '#FFCC00', isCountry ? () => {} : go({ screen: 'pais', before: screen, query: '' })], ['Enviar', '#86D9F0', () => this.copy(isEvent)]].map(([label, bg, f]) => ({ label, bg, go: f })),
       isAll, goHome: go({ screen: 'inicio' }), openAll: go({ screen: 'deportes', find: '' }),
       allText: Object.keys(SP).length + ' deportes · ' + E.filter((e) => e.d === 0).length + ' eventos hoy',
       find: s.find, onFind: (e) => this.setState({ find: e.target.value }),
-      filters: [[false, 'Todos'], [true, 'Con eventos hoy']].map(([v, label]) => ({ label, on: s.onlyToday === v, bd: s.onlyToday === v ? '#FFCC00' : '#FFFFFF', bg: s.onlyToday === v ? '#FFCC00' : '#000000', fg: s.onlyToday === v ? '#000000' : '#FFFFFF', pick: () => this.setState({ onlyToday: v }) })),
+      filters: [[false, 'Todos'], [true, 'Con eventos hoy']].map(([v, label]) => ({ label, on: s.onlyToday === v, bd: s.onlyToday === v ? '#FFCC00' : '#FFFFFF', bg: s.onlyToday === v ? '#FFCC00' : '#0B0F19', fg: s.onlyToday === v ? '#0B0F19' : '#FFFFFF', pick: () => this.setState({ onlyToday: v }) })),
       families, noSport: !families.length,
       sport: { ...SP[s.sport], fav: isFav(s.sport), star: star(s.sport), starLabel: starLabel(s.sport), starBg: isFav(s.sport) ? '#FFCC00' : '#8A8A8A' },
       sports: s.favs.map((k) => ({ ...SP[k], count: info(k), open: openSport(k) })),
       days: week.map((i) => ({ wd: i === 0 ? 'Hoy' : wd(i), num: num(i), on: s.day === i, label: full(i) + ' ' + num(i) + ' de ' + mon(i) + (dayEv(s.sport, i).length ? '' : ', sin eventos'),
-        bg: s.day === i ? '#FFCC00' : '#000000', fg: s.day === i ? '#000000' : '#FFFFFF',
-        dot: dayEv(s.sport, i).length ? (s.day === i ? '#000000' : '#3DFF6E') : 'transparent', pick: go({ day: i }) })),
+        bg: s.day === i ? '#FFCC00' : '#0B0F19', fg: s.day === i ? '#0B0F19' : '#FFFFFF',
+        dot: dayEv(s.sport, i).length ? (s.day === i ? '#0B0F19' : '#6BE092') : 'transparent', pick: go({ day: i }) })),
       ev: cur ? view(cur, true) : {},
-      leads: [10, 30, 60].map((m) => ({ label: m === 60 ? '1 hora' : m + ' min', on: s.lead === m, bd: s.lead === m ? '#FFCC00' : '#FFFFFF', bg: s.lead === m ? '#FFCC00' : '#000000', fg: s.lead === m ? '#000000' : '#FFFFFF', pick: () => this.setState({ lead: m }) })),
+      leads: [10, 30, 60].map((m) => ({ label: m === 60 ? '1 hora' : m + ' min', on: s.lead === m, bd: s.lead === m ? '#FFCC00' : '#FFFFFF', bg: s.lead === m ? '#FFCC00' : '#0B0F19', fg: s.lead === m ? '#0B0F19' : '#FFFFFF', pick: () => this.setState({ lead: m }) })),
       back: isEvent && s.from !== 'deporte' && s.from ? go({ screen: s.from }) : go({ screen: isEvent ? 'deporte' : s.sback }),
       share: () => this.copy(isEvent),
-      foot: [['Manual', 'El manual aún no está hecho.'], ['Recorrido', 'El recorrido aún no está hecho.'], ['Instalar', 'Android: menú del navegador, Instalar. iPhone: Compartir, Añadir a inicio.']].map(([label, m]) => ({ label, go: say(m) })),
+      foot: [['Manual', 'El manual aún no está hecho.'], ['Recorrido', 'El recorrido aún no está hecho.'], ['Instalar', 'Android: menú del navegador, Instalar. iPhone: en Safari, Compartir y Añadir a pantalla de inicio.']].map(([label, m]) => ({ label, go: say(m) })),
       hasMsg: !!s.msg, msg: s.msg, closeMsg: say('')
     };
   }

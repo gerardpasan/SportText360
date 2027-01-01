@@ -11,7 +11,7 @@ Qué deporte hay, a qué hora y en qué plataforma verlo, con aspecto de teletex
 - `app.js`: deportes, países, eventos de ejemplo y navegación.
 - `datos/agenda.txt`: la agenda, una línea por evento, con sus fuentes. `datos/generar.py` la comprueba y crea `eventos.json`, que es lo que lee la app.
 - `sw.js`: funcionamiento sin conexión. `aviso360.js`: aviso de versión nueva, común a las apps 360.
-- `fonts/vt323.woff2`: letra VT323 (SIL Open Font License 1.1).
+- `fonts/`: letras IBM Plex Sans Condensed y Plex Mono (SIL Open Font License 1.1).
 
 Páginas: 100 inicio, 200 todos los deportes, desde 301 cada deporte, 700 país, desde 801 eventos.
 
@@ -43,6 +43,7 @@ El mes está en `MES`, dentro de `generar.py`.
 
 ## Historial de versiones
 
+- **v4 · 01/01/2027:** aspecto más limpio: letra normal, dibujos de línea y colores más suaves. Ajustes para iPhone y menú de compartir.
 - **v3 · 01/01/2027:** dirección de la app en el pie y en lo que se envía.
 - **v2 · 01/01/2027:** primera agenda real de España, reloj real, directo calculado por la hora y aviso si la agenda es antigua.
 - **v1 · 01/01/2027:** primera versión de prueba, con datos ficticios.

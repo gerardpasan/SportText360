@@ -1,8 +1,15 @@
-@font-face{font-family:VT323;src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/plex-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/plex-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:PlexMono;font-weight:500;src:url(fonts/plex-mono-500.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:#000;color-scheme:dark}
-#app{height:100%}
-a{color:#3FE0FF}
+html{-webkit-text-size-adjust:100%}
+body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#0B0F19;color-scheme:dark}
+#app{height:100vh;height:100dvh}
+a{color:#86D9F0}
 button,input{font:inherit;border-radius:0;margin:0}
 button{cursor:pointer;color:inherit;touch-action:manipulation}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px dashed #FFF;outline-offset:-3px}
+/* Horas y números de página: letra de ancho fijo, el guiño al teletexto */
+.n{font-family:PlexMono,Consolas,monospace;font-weight:500;letter-spacing:-.03em}
+input,article a,[role=switch],[role=group] button,button[aria-label=Volver],button[aria-label=Volver]~button{border-radius:8px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #FFF;outline-offset:-3px}

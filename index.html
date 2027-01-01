@@ -2,58 +2,58 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <!-- En pruebas: quitar esta línea al publicar -->
 <meta name="robots" content="noindex">
 <title>SportText360 · Qué deporte hay y dónde verlo</title>
 <meta name="description" content="Guía de deportes con aspecto de teletexto: qué eventos hay, a qué hora y en qué plataforma se ven en tu país.">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SportText360"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0B0F19">
 <meta property="og:title" content="SportText360"><meta property="og:description" content="Qué deporte hay y dónde verlo."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://sporttext360.appsis360.com/"><meta property="og:image" content="https://sporttext360.appsis360.com/icon-512.png">
 <link rel="canonical" href="https://sporttext360.appsis360.com/">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=4">
 </head>
 <body>
 <div id="app"></div>
 <noscript>SportText360 necesita JavaScript. Actívalo en tu navegador para continuar.</noscript>
 <template id="tpl">
-<div style="width: 100%; max-width: 480px; height: 100%; margin: 0 auto; box-sizing: border-box; background: #000000; color: #FFFFFF; font-family: 'VT323', 'Courier New', monospace; font-size: 22px; line-height: 1.1; display: flex; flex-direction: column; overflow: hidden">
+<div style="width: 100%; max-width: 480px; height: 100%; margin: 0 auto; box-sizing: border-box; background: #0B0F19; color: #FFFFFF; font-family: Plex, 'Arial Narrow', Arial, sans-serif; font-size: 16px; line-height: 1.3; display: flex; flex-direction: column; overflow: hidden">
 
-<header style="flex: none; padding: 10px 16px 6px; display: flex; justify-content: space-between; gap: 6px; white-space: nowrap"><span>P{{page}}</span><span style="color: #3DFF6E">{{brand}}360</span><span>{{dateText}} <span style="color: #FFCC00">{{nowText}}</span></span></header>
+<header style="flex: none; padding: calc(10px + env(safe-area-inset-top)) 16px 6px; display: flex; justify-content: space-between; gap: 6px; white-space: nowrap"><span class="n">P{{page}}</span><span style="color: #6BE092">{{brand}}360</span><span>{{dateText}} <span class="n" style="color: #FFCC00">{{nowText}}</span></span></header>
 
 <div ref="{{scroller}}" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column">
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<section style="flex: none; background: #0A35B8; padding: 18px 16px 14px">
-<svg role="img" aria-label="{{brand}}360" viewBox="{{logo.box}}" width="358" shape-rendering="crispEdges" style="display: block; width: 100%; height: auto"><path d="{{logo.a}}" fill="#FFCC00"/><path d="{{logo.b}}" fill="#3FE0FF"/></svg>
-<h1 style="margin: 12px 0 0; font-weight: 400; font-size: 30px; line-height: 1">¿Qué quieres ver hoy?</h1>
+<section style="flex: none; background: #17357E; padding: 18px 16px 14px">
+<div style="font-size: 38px; font-weight: 600; line-height: 1.15; letter-spacing: -0.5px; color: #FFCC00">{{brand}}<span style="color: #86D9F0">360</span></div>
+<h1 style="margin: 12px 0 0; font-weight: 600; font-size: 22px; line-height: 1.15">¿Qué quieres ver hoy?</h1>
 </section>
 </sc-if>
 
 <sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{openCountry}}" style="flex: none; min-height: 46px; border: 0; background: #000000; color: #FFFFFF; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left"><span>Ves la TV de <span style="color: #3FE0FF">{{country.name}}</span></span><span style="color: #FFCC00">700</span></button>
+<button onClick="{{openCountry}}" style="flex: none; min-height: 46px; border: 0; background: #0B0F19; color: #FFFFFF; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left"><span>Ves la TV de <span style="color: #86D9F0">{{country.name}}</span></span><span class="n" style="color: #FFCC00">700</span></button>
 </sc-if>
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
 <section aria-label="Tus deportes" style="flex: none">
 <sc-for list="{{sports}}" as="sp" hint-placeholder-count="3">
-<button onClick="{{sp.open}}" style="width: 100%; min-height: 68px; border: 0; border-top: 2px solid #3A3A3A; background: #000000; color: {{sp.col}}; text-align: left; padding: 0 16px; display: flex; align-items: center; gap: 14px"><svg width="44" height="44" viewBox="0 0 11 11" fill="{{sp.col}}" shape-rendering="crispEdges" aria-hidden="true" style="flex: none; "><path d="{{sp.icon}}"/></svg><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 34px; line-height: 0.95">{{sp.name}}</span><span style="display: block; color: #FFFFFF">{{sp.count}}</span></span><span style="color: #FFCC00">{{sp.page}}</span></button>
+<button onClick="{{sp.open}}" style="width: 100%; min-height: 68px; border: 0; border-top: 1px solid #2A3550; background: #0B0F19; color: {{sp.col}}; text-align: left; padding: 0 16px; display: flex; align-items: center; gap: 14px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{sp.col}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="{{sp.icon}}"/></svg><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 20px; font-weight: 600; line-height: 1.2">{{sp.name}}</span><span style="display: block; color: #FFFFFF">{{sp.count}}</span></span><span class="n" style="color: #FFCC00">{{sp.page}}</span></button>
 </sc-for>
-<button onClick="{{openAll}}" style="width: 100%; min-height: 68px; border: 0; background: #FFCC00; color: #000000; text-align: left; padding: 0 16px; display: flex; align-items: center; gap: 12px"><span style="flex: 1"><span style="display: block; font-size: 34px; line-height: 0.95">Todos los deportes</span><span style="display: block">{{allText}}</span></span><span>200</span></button>
+<button onClick="{{openAll}}" style="width: 100%; min-height: 68px; border: 0; background: #FFCC00; color: #0B0F19; text-align: left; padding: 0 16px; display: flex; align-items: center; gap: 12px"><span style="flex: 1"><span style="display: block; font-size: 20px; font-weight: 600; line-height: 1.2">Todos los deportes</span><span style="display: block">{{allText}}</span></span><span class="n">200</span></button>
 </section>
 </sc-if>
 
 <sc-if value="{{isSport}}" hint-placeholder-val="{{ false }}">
-<section style="flex: none; background: #0A35B8; display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 92px; box-sizing: border-box">
-<button onClick="{{back}}" aria-label="Volver" style="flex: none; width: 44px; height: 44px; border: 2px solid #FFFFFF; background: #000000; color: #FFFFFF; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h2v2H6zM4 3h2v2H4zM2 5h2v2H2zM4 7h2v2H4zM6 9h2v2H6z"/></svg></button>
-<h1 style="margin: 0; font-weight: 400; color: #FFCC00; line-height: 0.9; flex: 1; min-width: 0; font-size: {{sport.size}}">{{sport.name}}</h1>
-<svg width="55" height="55" viewBox="0 0 11 11" fill="#3FE0FF" shape-rendering="crispEdges" aria-hidden="true" style="flex: none; "><path d="{{sport.icon}}"/></svg>
-<button onClick="{{sport.star}}" aria-pressed="{{sport.fav}}" aria-label="{{sport.starLabel}}" style="flex: none; width: 44px; height: 44px; border: 2px solid #FFFFFF; background: #000000; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 11 11" fill="{{sport.starBg}}" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v3H5zM4 2h3v2H4zM0 3h11v2H0zM2 5h7v2H2zM2 7h3v2H2zM6 7h3v2H6zM1 9h2v1H1zM8 9h2v1H8z"/></svg></button>
+<section style="flex: none; background: #17357E; display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 92px; box-sizing: border-box">
+<button onClick="{{back}}" aria-label="Volver" style="flex: none; width: 44px; height: 44px; border: 1px solid #8FA0C4; background: #0B0F19; color: #FFFFFF; display: grid; place-items: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<h1 style="margin: 0; font-weight: 600; color: #FFCC00; line-height: 1.15; flex: 1; min-width: 0; font-size: {{sport.size}}">{{sport.name}}</h1>
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#86D9F0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="{{sport.icon}}"/></svg>
+<button onClick="{{sport.star}}" aria-pressed="{{sport.fav}}" aria-label="{{sport.starLabel}}" style="flex: none; width: 44px; height: 44px; border: 1px solid #8FA0C4; background: #0B0F19; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{sport.starBg}}" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.700.900-4.900 4.700 1.200 6.700-5.900-3.200L6.100 21l1.200-6.700L2.400 9.600l6.700-.900z"/></svg></button>
 </section>
 <div role="group" aria-label="Elige el día" style="flex: none; padding: 8px 12px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px">
 <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
-<button onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.label}}" style="height: 62px; border: 0; padding: 0; background: {{d.bg}}; color: {{d.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center"><span>{{d.wd}}</span><span style="font-size: 30px; line-height: 0.85">{{d.num}}</span><span aria-hidden="true" style="width: 18px; height: 4px; margin-top: 4px; background: {{d.dot}}"></span></button>
+<button onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.label}}" style="height: 62px; border: 0; padding: 0; background: {{d.bg}}; color: {{d.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center"><span>{{d.wd}}</span><span class="n" style="font-size: 22px; line-height: 1.15">{{d.num}}</span><span aria-hidden="true" style="width: 18px; height: 4px; margin-top: 4px; background: {{d.dot}}"></span></button>
 </sc-for>
 </div>
 </sc-if>
@@ -62,11 +62,11 @@
 <main style="flex: 1 0 auto; padding: 10px 0 18px; display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
 <section>
-<h2 style="margin: 0; padding: 4px 16px; font-weight: 400; font-size: 26px; line-height: 1.1; background: {{g.bg}}; color: #FFFFFF">{{g.title}}</h2>
+<h2 style="margin: 0; padding: 4px 16px; font-weight: 600; font-size: 18px; line-height: 1.1; background: {{g.bg}}; color: #FFFFFF">{{g.title}}</h2>
 <sc-for list="{{g.items}}" as="e" hint-placeholder-count="2">
-<div style="display: flex; align-items: stretch; border-bottom: 2px dotted #5A5A5A">
-<button onClick="{{e.open}}" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #FFFFFF; text-align: left; padding: 9px 0 9px 16px; display: flex; gap: 12px"><span style="flex: none; width: 46px; color: #FFCC00">{{e.time}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span>{{e.title}}</span><span style="color: #3FE0FF">{{e.sub}}</span><sc-for list="{{e.plats}}" as="p" hint-placeholder-count="1"><span style="color: #3DFF6E">{{p.name}}<sc-if value="{{p.free}}" hint-placeholder-val="{{ false }}"> <span style="background: #3DFF6E; color: #000000; padding: 0 6px">GRATIS</span></sc-if></span></sc-for><sc-if value="{{e.tbc}}" hint-placeholder-val="{{ false }}"><span style="color: #FF7BF5">{{e.tbcText}}</span></sc-if></span></button>
-<sc-if value="{{e.soon}}" hint-placeholder-val="{{ false }}"><button onClick="{{e.bell}}" aria-pressed="{{e.follow}}" aria-label="{{e.bellLabel}}" style="flex: none; width: 60px; border: 0; background: transparent; padding: 0; display: grid; place-items: center"><span aria-hidden="true" style="width: 40px; height: 40px; background: {{e.bellBg}}; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 11 11" fill="{{e.bellFg}}" shape-rendering="crispEdges"><path d="M5 0h1v1H5zM4 1h3v1H4zM3 2h5v4H3zM2 6h7v1H2zM1 7h9v1H1zM4 9h3v1H4z"/></svg></span></button></sc-if>
+<div style="display: flex; align-items: stretch; border-bottom: 1px solid #2A3550">
+<button onClick="{{e.open}}" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #FFFFFF; text-align: left; padding: 9px 0 9px 16px; display: flex; gap: 12px"><span class="n" style="flex: none; width: 50px; color: #FFCC00">{{e.time}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600">{{e.title}}</span><span style="color: #86D9F0">{{e.sub}}</span><sc-for list="{{e.plats}}" as="p" hint-placeholder-count="1"><span style="color: #6BE092">{{p.name}}<sc-if value="{{p.free}}" hint-placeholder-val="{{ false }}"> <span style="background: #6BE092; color: #0B0F19; padding: 1px 6px; border-radius: 4px; font-size: 13px; font-weight: 600">GRATIS</span></sc-if></span></sc-for><sc-if value="{{e.tbc}}" hint-placeholder-val="{{ false }}"><span style="color: #F0A8E4">{{e.tbcText}}</span></sc-if></span></button>
+<sc-if value="{{e.soon}}" hint-placeholder-val="{{ false }}"><button onClick="{{e.bell}}" aria-pressed="{{e.follow}}" aria-label="{{e.bellLabel}}" style="flex: none; width: 60px; border: 0; background: transparent; padding: 0; display: grid; place-items: center"><span aria-hidden="true" style="width: 40px; height: 40px; background: {{e.bellBg}}; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{e.bellFg}}"><path d="M12 2.500a6.500 6.500 0 0 0-6.500 6.500v4.500L3.500 17v1h17v-1l-2-3.500V9A6.500 6.500 0 0 0 12 2.500zM9.500 19.500a2.500 2.500 0 0 0 5 0z"/></svg></span></button></sc-if>
 <sc-if value="{{e.live}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: 16px"></span></sc-if>
 </div>
 </sc-for>
@@ -74,36 +74,36 @@
 </sc-for>
 <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
 <section style="padding: 14px 16px; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-weight: 400; font-size: 30px; line-height: 1; color: #3FE0FF">{{emptyTitle}}</h2>
-<button onClick="{{emptyGo}}" style="min-height: 50px; border: 0; background: #FFCC00; color: #000000; font-size: 24px">{{emptyBtn}}</button>
+<h2 style="margin: 0; font-weight: 600; font-size: 22px; line-height: 1.15; color: #86D9F0">{{emptyTitle}}</h2>
+<button onClick="{{emptyGo}}" style="min-height: 50px; border: 0; background: #FFCC00; color: #0B0F19; font-size: 17px">{{emptyBtn}}</button>
 </section>
 </sc-if>
 </main>
 </sc-if>
 
 <sc-if value="{{isEvent}}" hint-placeholder-val="{{ false }}">
-<section style="flex: none; background: #0A35B8; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 12px"><button onClick="{{back}}" aria-label="Volver" style="flex: none; width: 44px; height: 44px; border: 2px solid #FFFFFF; background: #000000; color: #FFFFFF; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h2v2H6zM4 3h2v2H4zM2 5h2v2H2zM4 7h2v2H4zM6 9h2v2H6z"/></svg></button><span style="flex: 1; min-width: 0; color: #3FE0FF">{{ev.sub}}</span><svg width="44" height="44" viewBox="0 0 11 11" fill="#FFFFFF" shape-rendering="crispEdges" aria-hidden="true" style="flex: none; "><path d="{{ev.icon}}"/></svg></div>
-<h1 style="margin: 0; font-weight: 400; color: #FFCC00; line-height: 0.9; white-space: pre-line; font-size: 48px">{{ev.big}}</h1>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 24px"><span>{{ev.when}}</span><span style="background: {{ev.stBg}}; color: {{ev.stFg}}; padding: 0 8px">{{ev.status}}</span></div>
+<section style="flex: none; background: #17357E; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px"><button onClick="{{back}}" aria-label="Volver" style="flex: none; width: 44px; height: 44px; border: 1px solid #8FA0C4; background: #0B0F19; color: #FFFFFF; display: grid; place-items: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span style="flex: 1; min-width: 0; color: #86D9F0">{{ev.sub}}</span><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="{{ev.icon}}"/></svg></div>
+<h1 style="margin: 0; font-weight: 600; color: #FFCC00; line-height: 1.15; white-space: pre-line; font-size: 32px">{{ev.big}}</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 17px"><span>{{ev.when}}</span><span style="background: {{ev.stBg}}; color: {{ev.stFg}}; padding: 1px 8px; border-radius: 4px; font-size: 15px; font-weight: 600">{{ev.status}}</span></div>
 </section>
 <main style="flex: 1 0 auto; padding: 12px 16px 18px; display: flex; flex-direction: column">
-<h2 style="margin: 0 0 4px; font-weight: 400; font-size: 28px; color: #3FE0FF">Dónde verlo en {{placeName}}</h2>
+<h2 style="margin: 0 0 4px; font-weight: 600; font-size: 19px; color: #86D9F0">Dónde verlo en {{placeName}}</h2>
 <sc-for list="{{ev.plats}}" as="p" hint-placeholder-count="2">
-<article style="padding: 10px 0 14px; border-bottom: 2px dotted #5A5A5A; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-weight: 400; font-size: 30px; line-height: 1">{{p.name}}</h3><span style="background: {{p.tagBg}}; color: #000000; padding: 0 8px">{{p.tag}}</span></div>
-<a href="{{p.url}}" target="_blank" rel="noopener" onClick="{{p.go}}" style="min-height: 52px; border: 0; background: #FFCC00; color: #000000; font-size: 26px; display: grid; place-items: center; text-decoration: none">Ver en {{p.name}}</a>
+<article style="padding: 10px 0 14px; border-bottom: 1px solid #2A3550; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-weight: 600; font-size: 22px; line-height: 1.15">{{p.name}}</h3><span style="background: {{p.tagBg}}; color: #0B0F19; padding: 1px 8px; border-radius: 4px; font-size: 13px; font-weight: 600">{{p.tag}}</span></div>
+<a href="{{p.url}}" target="_blank" rel="noopener" onClick="{{p.go}}" style="min-height: 52px; border: 0; background: #FFCC00; color: #0B0F19; font-size: 18px; display: grid; place-items: center; text-decoration: none; font-weight: 600">Ver en {{p.name}}</a>
 </article>
 </sc-for>
-<sc-if value="{{ev.tbc}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 0; border-bottom: 2px dotted #5A5A5A"><div style="font-size: 26px; color: #FF7BF5">{{ev.noTitle}}</div><div>{{ev.noText}}</div></div></sc-if>
+<sc-if value="{{ev.tbc}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 0; border-bottom: 1px solid #2A3550"><div style="font-size: 18px; color: #F0A8E4">{{ev.noTitle}}</div><div>{{ev.noText}}</div></div></sc-if>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span>Agenda revisada el {{checked}}. Puede haber cambios.</span></div>
 
 <sc-if value="{{ev.soon}}" hint-placeholder-val="{{ true }}">
-<section style="border: 2px solid #3DFF6E; padding: 12px; margin-top: 10px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 12px"><div style="flex: 1"><h2 style="margin: 0; font-weight: 400; font-size: 28px; line-height: 1; color: #3DFF6E">Mis eventos</h2><div>{{ev.bellText}}</div></div>
-<button role="switch" aria-checked="{{ev.follow}}" aria-label="Guardar evento" onClick="{{ev.bell}}" style="flex: none; width: 64px; height: 46px; border: 2px solid #3DFF6E; background: {{ev.swBg}}; color: {{ev.swFg}}; font-size: 26px; padding: 0">{{ev.swText}}</button></div>
+<section style="border: 1px solid #6BE092; padding: 12px; margin-top: 10px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px"><div style="flex: 1"><h2 style="margin: 0; font-weight: 600; font-size: 19px; line-height: 1.15; color: #6BE092">Mis eventos</h2><div>{{ev.bellText}}</div></div>
+<button role="switch" aria-checked="{{ev.follow}}" aria-label="Guardar evento" onClick="{{ev.bell}}" style="flex: none; width: 64px; height: 46px; border: 1px solid #6BE092; background: {{ev.swBg}}; color: {{ev.swFg}}; font-size: 18px; padding: 0">{{ev.swText}}</button></div>
 <sc-if value="{{ev.follow}}" hint-placeholder-val="{{ true }}">
-<div role="group" aria-label="Con cuánta antelación" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{leads}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 46px; border: 2px solid {{l.bd}}; background: {{l.bg}}; color: {{l.fg}}; padding: 0">{{l.label}}</button></sc-for></div>
+<div role="group" aria-label="Con cuánta antelación" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{leads}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 46px; border: 1px solid {{l.bd}}; background: {{l.bg}}; color: {{l.fg}}; padding: 0">{{l.label}}</button></sc-for></div>
 <div>De momento solo se guarda aquí: el aviso todavía no suena.</div>
 </sc-if>
 </section>
@@ -112,54 +112,54 @@
 </sc-if>
 
 <sc-if value="{{isAll}}" hint-placeholder-val="{{ false }}">
-<section style="flex: none; background: #0A35B8; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; gap: 12px"><button onClick="{{goHome}}" aria-label="Volver" style="flex: none; width: 44px; height: 44px; border: 2px solid #FFFFFF; background: #000000; color: #FFFFFF; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h2v2H6zM4 3h2v2H4zM2 5h2v2H2zM4 7h2v2H4zM6 9h2v2H6z"/></svg></button><h1 style="margin: 0; font-weight: 400; color: #FFCC00; line-height: 0.9; font-size: 40px">Todos los deportes</h1></div>
+<section style="flex: none; background: #17357E; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px"><button onClick="{{goHome}}" aria-label="Volver" style="flex: none; width: 44px; height: 44px; border: 1px solid #8FA0C4; background: #0B0F19; color: #FFFFFF; display: grid; place-items: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 style="margin: 0; font-weight: 600; color: #FFCC00; line-height: 1.15; font-size: 26px">Todos los deportes</h1></div>
 <label for="sg-dep">Escribe un deporte o su página</label>
-<input id="sg-dep" type="text" value="{{find}}" onChange="{{onFind}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 2px solid #FFFFFF; background: #000000; color: #FFCC00; padding: 0 12px; font-size: 26px">
+<input id="sg-dep" type="text" value="{{find}}" onChange="{{onFind}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 1px solid #8FA0C4; background: #0B0F19; color: #FFCC00; padding: 0 12px; font-size: 18px">
 </section>
 <main style="flex: 1 0 auto; padding: 12px 0 18px; display: flex; flex-direction: column; gap: 10px">
-<div role="group" aria-label="Qué deportes mostrar" style="padding: 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="2"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 46px; border: 2px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; padding: 0">{{f.label}}</button></sc-for></div>
+<div role="group" aria-label="Qué deportes mostrar" style="padding: 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="2"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 46px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; padding: 0">{{f.label}}</button></sc-for></div>
 <div style="padding: 0 16px">Marca la estrella para tenerlo en el inicio.</div>
 <sc-for list="{{families}}" as="g" hint-placeholder-count="3">
 <section>
-<h2 style="margin: 0; padding: 4px 16px; font-weight: 400; font-size: 26px; line-height: 1.1; background: #0A35B8">{{g.name}}</h2>
+<h2 style="margin: 0; padding: 4px 16px; font-weight: 600; font-size: 18px; line-height: 1.1; background: #17357E">{{g.name}}</h2>
 <sc-for list="{{g.items}}" as="sp" hint-placeholder-count="4">
-<div style="display: flex; align-items: stretch; border-bottom: 2px dotted #5A5A5A"><button onClick="{{sp.open}}" style="flex: 1; min-width: 0; min-height: 58px; border: 0; background: transparent; color: #FFFFFF; text-align: left; padding: 5px 0 5px 16px; display: flex; align-items: center; gap: 14px"><svg width="33" height="33" viewBox="0 0 11 11" fill="{{sp.col}}" shape-rendering="crispEdges" aria-hidden="true" style="flex: none; "><path d="{{sp.icon}}"/></svg><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 24px; line-height: 1; color: {{sp.col}}">{{sp.name}}</span><span style="display: block">{{sp.info}}</span></span><span style="color: #FFCC00">{{sp.page}}</span></button>
-<button onClick="{{sp.star}}" aria-pressed="{{sp.fav}}" aria-label="{{sp.starLabel}}" style="flex: none; width: 56px; border: 0; background: transparent; padding: 0; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 11 11" fill="{{sp.starBg}}" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v3H5zM4 2h3v2H4zM0 3h11v2H0zM2 5h7v2H2zM2 7h3v2H2zM6 7h3v2H6zM1 9h2v1H1zM8 9h2v1H8z"/></svg></button></div>
+<div style="display: flex; align-items: stretch; border-bottom: 1px solid #2A3550"><button onClick="{{sp.open}}" style="flex: 1; min-width: 0; min-height: 58px; border: 0; background: transparent; color: #FFFFFF; text-align: left; padding: 5px 0 5px 16px; display: flex; align-items: center; gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{sp.col}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="{{sp.icon}}"/></svg><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; line-height: 1.15; color: {{sp.col}}">{{sp.name}}</span><span style="display: block">{{sp.info}}</span></span><span class="n" style="color: #FFCC00">{{sp.page}}</span></button>
+<button onClick="{{sp.star}}" aria-pressed="{{sp.fav}}" aria-label="{{sp.starLabel}}" style="flex: none; width: 56px; border: 0; background: transparent; padding: 0; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{sp.starBg}}" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.700.900-4.900 4.700 1.200 6.700-5.900-3.200L6.100 21l1.200-6.700L2.400 9.600l6.700-.900z"/></svg></button></div>
 </sc-for>
 </section>
 </sc-for>
-<sc-if value="{{noSport}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 16px; color: #FF7BF5">No encontramos ese deporte. Prueba con otro nombre o mira todos.</div></sc-if>
+<sc-if value="{{noSport}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 16px; color: #F0A8E4">No encontramos ese deporte. Prueba con otro nombre o mira todos.</div></sc-if>
 </main>
 </sc-if>
 
 <sc-if value="{{isCountry}}" hint-placeholder-val="{{ false }}">
-<section style="flex: none; background: #0A35B8; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; gap: 12px"><button onClick="{{closeCountry}}" aria-label="Volver" style="flex: none; width: 44px; height: 44px; border: 2px solid #FFFFFF; background: #000000; color: #FFFFFF; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h2v2H6zM4 3h2v2H4zM2 5h2v2H2zM4 7h2v2H4zM6 9h2v2H6z"/></svg></button><h1 style="margin: 0; font-weight: 400; color: #FFCC00; line-height: 0.9; font-size: 40px">¿Dónde lo ves?</h1></div>
+<section style="flex: none; background: #17357E; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px"><button onClick="{{closeCountry}}" aria-label="Volver" style="flex: none; width: 44px; height: 44px; border: 1px solid #8FA0C4; background: #0B0F19; color: #FFFFFF; display: grid; place-items: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 style="margin: 0; font-weight: 600; color: #FFCC00; line-height: 1.15; font-size: 26px">¿Dónde lo ves?</h1></div>
 <div>Verás los horarios en la hora de ese país. Canales, por ahora, solo de España.</div>
 <label for="sg-pais">Busca tu país</label>
-<input id="sg-pais" type="text" value="{{query}}" onChange="{{onQuery}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 2px solid #FFFFFF; background: #000000; color: #FFCC00; padding: 0 12px; font-size: 26px">
+<input id="sg-pais" type="text" value="{{query}}" onChange="{{onQuery}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 1px solid #8FA0C4; background: #0B0F19; color: #FFCC00; padding: 0 12px; font-size: 18px">
 </section>
 <main style="flex: 1 0 auto; padding: 4px 0 18px">
-<sc-for list="{{countries}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="width: 100%; min-height: 54px; border: 0; border-bottom: 2px dotted #5A5A5A; background: {{c.bg}}; color: {{c.fg}}; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; text-align: left; font-size: 24px"><span>{{c.name}}</span><span>{{c.time}}</span></button></sc-for>
-<sc-if value="{{noCountry}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 16px; color: #FF7BF5">Este país aún no está. Prueba con otro nombre.</div></sc-if>
+<sc-for list="{{countries}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="width: 100%; min-height: 54px; border: 0; border-bottom: 1px solid #2A3550; background: {{c.bg}}; color: {{c.fg}}; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; text-align: left; font-size: 17px"><span>{{c.name}}</span><span class="n">{{c.time}}</span></button></sc-for>
+<sc-if value="{{noCountry}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 16px; color: #F0A8E4">Este país aún no está. Prueba con otro nombre.</div></sc-if>
 <div style="padding: 12px 16px 0">El primer país sale de los ajustes de tu móvil. No usamos tu ubicación.</div>
 </main>
 </sc-if>
 
-<footer style="flex: none; margin-top: auto; background: #002B66; padding: 10px 16px 12px; text-align: center; font-size: 20px">
-<div style="color: #FFCC00">Versión de prueba. Revisado: {{checked}}</div><sc-if value="{{old}}"><div style="color: #FF7BF5">Agenda antigua: confirma en la plataforma</div></sc-if>
+<footer style="flex: none; margin-top: auto; background: #002B66; padding: 10px 16px 12px; text-align: center; font-size: 13px">
+<div style="color: #FFCC00">Versión de prueba. Revisado: {{checked}}</div><sc-if value="{{old}}"><div style="color: #F0A8E4">Agenda antigua: confirma en la plataforma</div></sc-if>
 <div style="display: flex; justify-content: space-between"><a href="https://appsis360.com" style="min-height: 44px; display: flex; align-items: center; color: #FFFFFF">appsis360.com</a><sc-for list="{{foot}}" as="f" hint-placeholder-count="3"><button onClick="{{f.go}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; text-decoration: underline">{{f.label}}</button></sc-for></div>
 <div>{{brand}}360 {{version}}<br><a href="https://sporttext360.appsis360.com/" style="display: inline-block; padding: 12px 0; color: #FFCC00">sporttext360.appsis360.com</a><br>Generated by GpM1978</div>
 </footer>
 </div>
 
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="flex: none; background: #FFFFFF; color: #000000; padding: 6px 8px 6px 16px; display: flex; align-items: center; gap: 8px"><span style="flex: 1">{{msg}}</span><button onClick="{{closeMsg}}" style="min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: #000000; text-decoration: underline">Cerrar</button></div>
+<div role="status" style="flex: none; background: #FFFFFF; color: #0B0F19; padding: 6px 8px 6px 16px; display: flex; align-items: center; gap: 8px"><span style="flex: 1">{{msg}}</span><button onClick="{{closeMsg}}" style="min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: #0B0F19; text-decoration: underline">Cerrar</button></div>
 </sc-if>
-<nav aria-label="Teclas de color" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{keys}}" as="k" hint-placeholder-count="4"><button onClick="{{k.go}}" style="min-height: 52px; border: 0; padding: 0; background: {{k.bg}}; color: #000000">{{k.label}}</button></sc-for></nav>
+<nav aria-label="Teclas de color" style="padding-bottom: env(safe-area-inset-bottom); flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{keys}}" as="k" hint-placeholder-count="4"><button onClick="{{k.go}}" style="min-height: 52px; border: 0; padding: 0; background: {{k.bg}}; color: #0B0F19; font-weight: 600">{{k.label}}</button></sc-for></nav>
 </div>
 </template>
-<script src="motor.js?v=3" defer></script><script src="app.js?v=3" defer></script><script src="aviso360.js?v=3" data-app="sporttext360" data-nombre="SportText360" data-version="v3" defer></script>
+<script src="motor.js?v=4" defer></script><script src="app.js?v=4" defer></script><script src="aviso360.js?v=4" data-app="sporttext360" data-nombre="SportText360" data-version="v4" defer></script>
 </body>
 </html>
