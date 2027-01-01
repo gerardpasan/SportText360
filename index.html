@@ -12,7 +12,7 @@
 <meta property="og:title" content="SportText360"><meta property="og:description" content="Qué deporte hay y dónde verlo."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://sporttext360.appsis360.com/"><meta property="og:image" content="https://sporttext360.appsis360.com/icon-512.png">
 <link rel="canonical" href="https://sporttext360.appsis360.com/">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <div id="app"></div>
@@ -25,23 +25,15 @@
 <div ref="{{scroller}}" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column">
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<section style="flex: none; background: #17357E; padding: 18px 16px 14px">
-<div style="font-size: 38px; font-weight: 600; line-height: 1.15; letter-spacing: -0.5px; color: #FFCC00">{{brand}}<span style="color: #86D9F0">360</span></div>
-<h1 style="margin: 12px 0 0; font-weight: 600; font-size: 22px; line-height: 1.15">¿Qué quieres ver hoy?</h1>
+<section style="flex: none; background: #17357E; padding: 14px 16px 16px">
+<div style="font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: -0.5px; color: #FFCC00">{{brand}}<span style="color: #86D9F0">360</span></div>
+<h1 style="margin: 12px 0 6px; font-weight: 600; font-size: 18px; line-height: 1.15"><label for="sg-q">¿Qué quieres ver?</label></h1>
+<div style="display: flex; gap: 8px"><input id="sg-q" type="text" inputmode="search" enterkeyhint="search" value="{{q}}" onChange="{{onQ}}" placeholder="Equipo, competición o canal" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" style="flex: 1; min-width: 0; min-height: 48px; border: 1px solid #8FA0C4; background: #0B0F19; color: #FFCC00; padding: 0 12px; font-size: 18px"><sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearQ}}" aria-label="Borrar búsqueda" style="flex: none; width: 48px; border: 1px solid #8FA0C4; background: #0B0F19; display: grid; place-items: center; padding: 0; border-radius: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></sc-if></div>
 </section>
 </sc-if>
 
 <sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}">
 <button onClick="{{openCountry}}" style="flex: none; min-height: 46px; border: 0; background: #0B0F19; color: #FFFFFF; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left"><span>Ves la TV de <span style="color: #86D9F0">{{country.name}}</span></span><span class="n" style="color: #FFCC00">700</span></button>
-</sc-if>
-
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<section aria-label="Tus deportes" style="flex: none">
-<sc-for list="{{sports}}" as="sp" hint-placeholder-count="3">
-<button onClick="{{sp.open}}" style="width: 100%; min-height: 68px; border: 0; border-top: 1px solid #2A3550; background: #0B0F19; color: {{sp.col}}; text-align: left; padding: 0 16px; display: flex; align-items: center; gap: 14px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="{{sp.col}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="{{sp.icon}}"/></svg><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 20px; font-weight: 600; line-height: 1.2">{{sp.name}}</span><span style="display: block; color: #FFFFFF">{{sp.count}}</span></span><span class="n" style="color: #FFCC00">{{sp.page}}</span></button>
-</sc-for>
-<button onClick="{{openAll}}" style="width: 100%; min-height: 68px; border: 0; background: #FFCC00; color: #0B0F19; text-align: left; padding: 0 16px; display: flex; align-items: center; gap: 12px"><span style="flex: 1"><span style="display: block; font-size: 20px; font-weight: 600; line-height: 1.2">Todos los deportes</span><span style="display: block">{{allText}}</span></span><span class="n">200</span></button>
-</section>
 </sc-if>
 
 <sc-if value="{{isSport}}" hint-placeholder-val="{{ false }}">
@@ -51,11 +43,21 @@
 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#86D9F0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; "><path d="{{sport.icon}}"/></svg>
 <button onClick="{{sport.star}}" aria-pressed="{{sport.fav}}" aria-label="{{sport.starLabel}}" style="flex: none; width: 44px; height: 44px; border: 1px solid #8FA0C4; background: #0B0F19; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{sport.starBg}}" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.700.900-4.900 4.700 1.200 6.700-5.900-3.200L6.100 21l1.200-6.700L2.400 9.600l6.700-.900z"/></svg></button>
 </section>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
 <div role="group" aria-label="Elige el día" style="flex: none; padding: 8px 12px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px">
 <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
 <button onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.label}}" style="height: 62px; border: 0; padding: 0; background: {{d.bg}}; color: {{d.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center"><span>{{d.wd}}</span><span class="n" style="font-size: 22px; line-height: 1.15">{{d.num}}</span><span aria-hidden="true" style="width: 18px; height: 4px; margin-top: 4px; background: {{d.dot}}"></span></button>
 </sc-for>
 </div>
+</sc-if>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Filtra por deporte" data-lado="1" style="flex: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 16px 6px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="flex: none; min-height: 44px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; padding: 0 14px; white-space: nowrap">{{c.label}}</button></sc-for>
+</div>
+<div style="flex: none; padding: 2px 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px"><button onClick="{{toggleFree}}" aria-pressed="{{freeOn}}" style="min-height: 44px; border: 1px solid #6BE092; background: {{freeBg}}; color: {{freeFg}}; padding: 0 14px; border-radius: 8px; font-weight: 600">Solo gratis</button><sc-if value="{{showFound}}" hint-placeholder-val="{{ false }}"><span role="status" style="flex: 1; text-align: right">{{found}}</span><button onClick="{{clearAll}}" style="min-height: 44px; border: 0; background: transparent; padding: 0; color: #86D9F0; text-decoration: underline">Quitar</button></sc-if></div>
 </sc-if>
 
 <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
@@ -72,12 +74,14 @@
 </sc-for>
 </section>
 </sc-for>
+<sc-if value="{{more}}" hint-placeholder-val="{{ false }}"><button onClick="{{showMore}}" style="margin: 4px 16px; min-height: 48px; border: 1px solid #8FA0C4; background: #0B0F19; border-radius: 8px; font-weight: 600">{{moreText}}</button></sc-if>
 <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
 <section style="padding: 14px 16px; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-weight: 600; font-size: 22px; line-height: 1.15; color: #86D9F0">{{emptyTitle}}</h2>
 <button onClick="{{emptyGo}}" style="min-height: 50px; border: 0; background: #FFCC00; color: #0B0F19; font-size: 17px">{{emptyBtn}}</button>
 </section>
 </sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}"><button onClick="{{openAll}}" style="width: 100%; min-height: 68px; border: 0; background: #FFCC00; color: #0B0F19; text-align: left; padding: 0 16px; display: flex; align-items: center; gap: 12px"><span style="flex: 1"><span style="display: block; font-size: 20px; font-weight: 600; line-height: 1.2">Todos los deportes</span><span style="display: block">{{allText}}</span></span><span class="n">200</span></button></sc-if>
 </main>
 </sc-if>
 
@@ -119,7 +123,7 @@
 </section>
 <main style="flex: 1 0 auto; padding: 12px 0 18px; display: flex; flex-direction: column; gap: 10px">
 <div role="group" aria-label="Qué deportes mostrar" style="padding: 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="2"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 46px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; padding: 0">{{f.label}}</button></sc-for></div>
-<div style="padding: 0 16px">Marca la estrella para tenerlo en el inicio.</div>
+<div style="padding: 0 16px">Marca la estrella para tenerlo primero en el inicio.</div>
 <sc-for list="{{families}}" as="g" hint-placeholder-count="3">
 <section>
 <h2 style="margin: 0; padding: 4px 16px; font-weight: 600; font-size: 18px; line-height: 1.1; background: #17357E">{{g.name}}</h2>
@@ -160,6 +164,6 @@
 <nav aria-label="Teclas de color" style="padding-bottom: env(safe-area-inset-bottom); flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{keys}}" as="k" hint-placeholder-count="4"><button onClick="{{k.go}}" style="min-height: 52px; border: 0; padding: 0; background: {{k.bg}}; color: #0B0F19; font-weight: 600">{{k.label}}</button></sc-for></nav>
 </div>
 </template>
-<script src="motor.js?v=4" defer></script><script src="app.js?v=4" defer></script><script src="aviso360.js?v=4" data-app="sporttext360" data-nombre="SportText360" data-version="v4" defer></script>
+<script src="motor.js?v=5" defer></script><script src="app.js?v=5" defer></script><script src="aviso360.js?v=5" data-app="sporttext360" data-nombre="SportText360" data-version="v5" defer></script>
 </body>
 </html>

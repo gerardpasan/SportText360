@@ -1,5 +1,15 @@
 [
  {
+  "version": "v5",
+  "fecha": "01/01/2027",
+  "titulo": "Busca desde el inicio",
+  "cambios": [
+   "Elige día y deporte en la primera pantalla.",
+   "Escribe un equipo, una competición o un canal.",
+   "Botón para ver solo lo gratis."
+  ]
+ },
+ {
   "version": "v4",
   "fecha": "01/01/2027",
   "titulo": "Se lee mejor",

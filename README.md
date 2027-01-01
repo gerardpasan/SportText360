@@ -43,6 +43,7 @@ El mes está en `MES`, dentro de `generar.py`.
 
 ## Historial de versiones
 
+- **v5 · 01/01/2027:** el inicio filtra por día, deporte, gratis y texto (equipo, competición o canal).
 - **v4 · 01/01/2027:** aspecto más limpio: letra normal, dibujos de línea y colores más suaves. Ajustes para iPhone y menú de compartir.
 - **v3 · 01/01/2027:** dirección de la app en el pie y en lo que se envía.
 - **v2 · 01/01/2027:** primera agenda real de España, reloj real, directo calculado por la hora y aviso si la agenda es antigua.
