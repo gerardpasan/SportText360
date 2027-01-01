@@ -1,5 +1,15 @@
 [
  {
+  "version": "v8",
+  "fecha": "01/01/2027",
+  "titulo": "Ve directo por número",
+  "cambios": [
+   "Escribe 301 en el buscador y se abre Fútbol, como en el teletexto.",
+   "Botón Guía en el inicio con los números de página.",
+   "Cada partido tiene su número debajo de la hora."
+  ]
+ },
+ {
   "version": "v7",
   "fecha": "01/01/2027",
   "titulo": "Recorrido, instalación y manual",

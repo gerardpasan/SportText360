@@ -13,7 +13,7 @@ const URLS = {
   'TV3': 'https://www.3cat.cat/',
   'TVG': 'https://www.crtvg.es/'
 };
-const VERSION = 'v7', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
+const VERSION = 'v8', FECHA = '01/01/2027', WEB = 'https://sporttext360.appsis360.com/';
 
 // Fecha y hora de un instante en una zona horaria
 const FMT = {};
@@ -67,7 +67,7 @@ class Component extends Logic {
   }
   constructor(props) {
     super(props);
-    this.state = { screen: null, sport: 'futbol', day: 0, ev: null, from: null, country: 'ES', query: '', favs: ['futbol', 'basket', 'f1'], find: '', onlyToday: false, sback: 'inicio', follow: {}, lead: 30, msg: '', share: null, hday: 0, hsport: '', hfree: false, q: '', max: 25, data: null, fail: false };
+    this.state = { screen: null, sport: 'futbol', day: 0, ev: null, from: null, country: 'ES', query: '', favs: ['futbol', 'basket', 'f1'], find: '', onlyToday: false, sback: 'inicio', follow: {}, lead: 30, msg: '', share: null, guia: false, hday: 0, hsport: '', hfree: false, q: '', max: 25, data: null, fail: false };
   }
   renderVals() {
     const s = this.state; let screen = s.screen ?? this.props.screen ?? 'inicio';
@@ -129,6 +129,10 @@ class Component extends Logic {
       return { ...e, d: Math.max(0, l.day - here.day), t: l.t, live: e.ms <= ms, p: tv.map((x) => String(x)).map((x) => ({ name: x.replace(/\*$/, ''), free: x.endsWith('*') })).filter((x) => Object.hasOwn(URLS, x.name)) };
     });
     const E = ALL.filter((e) => e.d < 7);
+    const cont = {}, pagina = {};
+    (s.data ? s.data.list : []).filter((e) => Object.hasOwn(SP, e.sp)).map((e) => ({ id: e.id, ms: e.ms, d: local(e.ms, cc.tz).day - here.day })).filter((e) => e.d >= 0).sort((a, b) => a.ms - b.ms || (a.id < b.id ? -1 : 1))
+      .forEach((e) => { cont[e.d] = (cont[e.d] || 0) + 1; if (cont[e.d] < 100) pagina[e.id] = 800 + cont[e.d]; });
+    E.filter((e) => !pagina[e.id] && !e.d && e.live).forEach((e) => { cont[0] = (cont[0] || 0) + 1; if (cont[0] < 100) pagina[e.id] = 800 + cont[0]; }); // empezó ayer y sigue
     const go = (o) => () => { this.setState({ msg: '', share: null, ...o }); if (this.sc) this.sc.scrollTop = 0; };
     const say = (msg) => () => this.setState({ msg });
     const leadName = { 10: '10 minutos', 30: '30 minutos', 60: '1 hora' };
@@ -141,6 +145,7 @@ class Component extends Logic {
         noText: s.country === 'ES' ? 'No hemos encontrado una fuente fiable que diga dónde se ve.' : 'El horario sí está en la hora de tu país.', follow: on, icon: SP[e.sp].icon,
         title: e.b ? e.a + ' – ' + e.b : e.a,
         big: e.b ? e.a + '\n' + e.b : e.a,
+        page: pagina[e.id] || '',
         sub: withSport ? SP[e.sp].name + ' · ' + e.c : e.c,
         when: (e.d === 0 ? 'Hoy' : e.d === 1 ? 'Mañana' : full(e.d)[0].toUpperCase() + full(e.d).slice(1) + ' ' + num(e.d)) + ', ' + e.t,
         status: e.live ? 'En directo' : e.d === 0 ? 'Empieza en ' + left : e.d === 1 ? 'Falta 1 día' : 'Faltan ' + e.d + ' días',
@@ -167,7 +172,9 @@ class Component extends Logic {
     const starLabel = (k) => (isFav(k) ? 'Quitar de primeros en el inicio ' : 'Poner primero en el inicio ') + SP[k].name;
 
     // Inicio: día, deporte, gratis y texto se combinan
-    const words = plain(s.q).split(/[^a-z0-9+]+/).filter(Boolean);
+    const codigo = (q) => /^\s*p?\s*(\d{1,3})\s*$/i.exec(q)?.[1] || '', code = isHome ? codigo(s.q) : '', dia = s.hday ?? 0;
+    const nomDia = dia === 0 ? 'hoy' : dia === 1 ? 'mañana' : 'el ' + full(dia) + ' ' + num(dia);
+    const words = code ? [] : plain(s.q).split(/[^a-z0-9+]+/).filter(Boolean);
     const hay = (e) => {
       const x = plain([e.a, e.b || '', e.c, SP[e.sp].name, full(e.d), e.d === 0 ? 'hoy' : e.d === 1 ? 'mañana' : '', ...e.p.map((p) => p.name), e.p.some((p) => p.free) ? 'gratis' : ''].join(' '));
       return x + (/barcelona/.test(x) ? ' barca' : /barca/.test(x) ? ' barcelona' : '') + (/saint-germain/.test(x) ? ' psg' : '') + (e.sp === 'f1' ? ' f1' : '');
@@ -175,7 +182,7 @@ class Component extends Logic {
     const hits = isHome ? E.filter((e) => { if (!words.length) return true; const l = hay(e).split(/[^a-z0-9+]+/); return words.every((w) => l.some((y) => y.startsWith(w))); }) : [];
     const free = (e) => !s.hfree || e.p.some((p) => p.free), inDay = (e) => s.hday === null || e.d === s.hday, ofSport = (e) => !s.hsport || e.sp === s.hsport;
     const all = isHome ? hits.filter((e) => free(e) && inDay(e) && ofSport(e)).sort(byTime) : dayEv(s.sport, s.day).sort(byTime);
-    const list = isHome ? all.slice(0, s.max) : all;
+    const list = code ? [] : isHome ? all.slice(0, s.max) : all;
     const live = list.filter((e) => e.live).map((e) => view(e, isHome)), nx = list.filter((e) => !e.live);
     const has = (i) => isHome ? hits.some((e) => e.d === i && free(e) && ofSport(e)) : dayEv(s.sport, i).length > 0;
     const sel = isHome ? s.hday : s.day, filtered = !!(words.length || s.hsport || s.hfree);
@@ -186,6 +193,15 @@ class Component extends Logic {
       return w ? 'Próximo: ' + (w.d === 1 ? 'mañana' : full(w.d) + ' ' + num(w.d)) + ', ' + w.t : 'Sin eventos esta semana';
     };
     const openSport = (k) => go({ screen: 'deporte', sport: k, day: E.filter((e) => e.sp === k).sort(byTime)[0]?.d ?? 0, sback: screen });
+    // Páginas a las que se puede ir con un número
+    const paginas = () => [
+      { n: 100, name: 'Inicio', go: go({ screen: 'inicio', ...clear }) }, { n: 200, name: 'Todos los deportes', go: go({ screen: 'deportes', find: '', q: '' }) },
+      ...Object.keys(SP).map((k) => ({ n: SP[k].page, name: SP[k].name, k, go: () => { this.setState({ q: '' }); openSport(k)(); } })),
+      { n: 700, name: 'Cambiar de país', go: go({ screen: 'pais', before: 'inicio', query: '', q: '' }) },
+      ...E.filter((e) => e.d === dia && pagina[e.id]).map((e) => ({ n: pagina[e.id], name: e.t + '  ' + e.a + (e.b ? ' – ' + e.b : ''), go: () => { this.setState({ q: '' }); this.pos = 0; go({ screen: 'evento', ev: e.id, from: 'inicio' })(); } })).sort((a, b) => a.n - b.n)
+    ];
+    const conEventos = new Set(E.map((e) => e.sp)), PG = isHome && (code || s.guia) ? paginas() : [];
+    const guia = code ? PG.filter((p) => String(p.n).startsWith(code)) : PG.filter((p) => p.n < 300 || p.n === 700 || (p.k && (conEventos.has(p.k) || isFav(p.k))));
     const groups = [];
     if (live.length) groups.push({ title: 'En directo', live: true, bg: '#B3263A', items: live });
     week.forEach((i) => {
@@ -203,11 +219,11 @@ class Component extends Logic {
       old: !!s.data && ms - s.data.rev > 2 * 864e5,
       openCountry: go({ screen: 'pais', before: screen, query: '' }), closeCountry: go({ screen: s.before || 'inicio' }),
       query: s.query, onQuery: (e) => this.setState({ query: e.target.value }), noCountry: !found.length,
-      countries: found.map((k) => ({ name: C[k].name, time: local(ms, C[k].tz).t, on: k === s.country, bg: k === s.country ? '#FFCC00' : '#0B0F19', fg: k === s.country ? '#0B0F19' : '#FFFFFF', pick: go({ country: k, day: 0, screen: s.before || 'inicio' }) })), groups, isEmpty: (isHome || isSport) && !groups.length,
+      countries: found.map((k) => ({ name: C[k].name, time: local(ms, C[k].tz).t, on: k === s.country, bg: k === s.country ? '#FFCC00' : '#0B0F19', fg: k === s.country ? '#0B0F19' : '#FFFFFF', pick: go({ country: k, day: 0, screen: s.before || 'inicio' }) })), groups, isEmpty: (isHome || isSport) && !groups.length && !code,
       emptyTitle: s.fail ? 'No se ha podido cargar la agenda' : !s.data ? 'Cargando la agenda…' : isHome ? (words.length ? 'No encontramos «' + s.q.trim() + '»' : 'No quedan eventos ' + (s.hday ? 'el ' + full(s.hday) : 'hoy') + (filtered ? ' con ese filtro' : '')) : next === undefined ? 'No hay eventos de ' + SP[s.sport].name.toLowerCase() + ' esta semana' : 'No hay ' + SP[s.sport].name.toLowerCase() + ' el ' + full(s.day),
       emptyBtn: s.fail ? 'Probar otra vez' : isHome && filtered ? 'Quitar filtros' : isHome && next !== undefined ? 'Ver el ' + full(next) + ' ' + num(next) : isHome || !s.data ? 'Ver todos los deportes' : next === undefined ? 'Ver todos los deportes' : 'Ver el ' + full(next) + ' ' + num(next), emptyGo: s.fail ? () => cargar() : isHome && filtered ? go(clear) : isHome && next !== undefined ? go({ hday: next }) : isHome || !s.data ? go({ screen: 'deportes', find: '' }) : next === undefined ? go({ screen: 'deportes', find: '' }) : go({ day: next }),
       brand, version: VERSION + ' · ' + FECHA,
-      page: isHome ? 100 : isAll ? 200 : isCountry ? 700 : isSport ? SP[s.sport].page : 801 + Math.max(0, E.filter((e) => e.d === cur?.d).findIndex((e) => e.id === s.ev)),
+      page: isHome ? 100 : isAll ? 200 : isCountry ? 700 : isSport ? SP[s.sport].page : pagina[s.ev] || 800,
       dateText: wd(0) + ' ' + two(num(0)) + ' ' + mon(0)[0].toUpperCase() + mon(0).slice(1, 3),
       keys: [['Inicio', '#FF8D80', go({ screen: 'inicio', ...clear })], ['Deportes', '#6BE092', go({ screen: 'deportes', find: '' })], ['País', '#FFCC00', isCountry ? () => {} : go({ screen: 'pais', before: screen, query: '' })], ['Compartir', '#86D9F0', openShare(isEvent ? 'evento' : 'app')]].map(([label, bg, f]) => ({ label, bg, go: f })),
       isAll, goHome: go({ screen: 'inicio' }), openAll: go({ screen: 'deportes', find: '' }),
@@ -218,13 +234,22 @@ class Component extends Logic {
       sport: { ...SP[s.sport], fav: isFav(s.sport), star: star(s.sport), starLabel: starLabel(s.sport), starBg: isFav(s.sport) ? '#FFCC00' : '#8A8A8A' },
       q: s.q, hasQ: !!s.q, clearQ: () => { this.setState({ q: '', hday: 0, max: 25 }); document.getElementById('sg-q')?.focus(); },
       // Al buscar se mira toda la semana; al borrar se vuelve a hoy
-      onQ: (e) => { const v = e.target.value.slice(0, 60); this.setState({ q: v, max: 25, hday: v.trim() ? (s.q.trim() ? s.hday : null) : s.hday ?? 0 }); },
-      chips: [['', 'Todos'], ...Object.keys(SP).filter((k) => k === s.hsport || hits.some((e) => e.sp === k && inDay(e) && free(e))).sort((a, b) => isFav(b) - isFav(a)).map((k) => [k, SP[k].name])].map(([k, label]) => {
-        const on = s.hsport === k; return { label, on, bg: on ? '#FFCC00' : '#0B0F19', fg: on ? '#0B0F19' : '#FFFFFF', bd: on ? '#FFCC00' : '#8FA0C4', pick: () => this.setState({ hsport: on ? '' : k, max: 25 }) };
+onQ: (e) => {
+        const v = e.target.value.slice(0, 60), n = codigo(v);
+        // Tres cifras: se abre la página, como en el teletexto
+        const p = n.length === 3 && paginas().find((x) => String(x.n) === n);
+        if (p) { document.activeElement?.blur(); return p.go(); }
+        this.setState({ q: v, max: 25, hday: n ? dia : v.trim() ? (s.q.trim() && !code ? s.hday : null) : dia });
+      },
+      guia, showGuia: isHome && !!(code || s.guia), noPage: !!code && !guia.length, guiaOn: s.guia, guiaBg: s.guia ? '#FFCC00' : '#0B0F19', guiaFg: s.guia ? '#0B0F19' : '#FFCC00', toggleGuia: () => this.setState({ guia: !s.guia }),
+      guiaTitle: !code ? 'Guía de páginas' : code[0] === '8' ? 'Eventos ' + (dia > 1 ? 'del ' + full(dia) + ' ' + num(dia) : 'de ' + nomDia) : 'Páginas que empiezan por ' + code,
+      guiaNote: code ? (guia.length ? '' : Object.values(pagina).length && dia === 0 && +code > 800 && +code <= 800 + (cont[0] || 0) ? 'El evento ' + code + ' ya ha terminado.' : 'La página ' + code + ' no existe' + (code[0] === '8' ? ' ' + nomDia : '') + '. Abre la guía para ver los números.') : 'Escribe el número en el buscador y se abre sola. Los eventos van del 801 en adelante y cambian cada día: su número sale debajo de la hora.',
+      chips: [['', 'Todos'], ...Object.keys(SP).filter((k) => k === s.hsport || hits.some((e) => e.sp === k && inDay(e) && free(e))).sort((a, b) => isFav(b) - isFav(a)).map((k) => [k, SP[k].name, SP[k].page])].map(([k, label, n]) => {
+        const on = s.hsport === k; return { label, n, on, nfg: on ? '#0B0F19' : '#FFCC00', bg: on ? '#FFCC00' : '#0B0F19', fg: on ? '#0B0F19' : '#FFFFFF', bd: on ? '#FFCC00' : '#8FA0C4', pick: () => this.setState({ hsport: on ? '' : k, max: 25 }) };
       }),
       freeOn: s.hfree, freeBg: s.hfree ? '#6BE092' : '#0B0F19', freeFg: s.hfree ? '#0B0F19' : '#6BE092', toggleFree: () => this.setState({ hfree: !s.hfree, max: 25 }),
       found: all.length + (all.length === 1 ? ' evento' : ' eventos') + (s.hday === null ? ' en 7 días' : ''), showFound: isHome && filtered && all.length > 0, clearAll: go(clear),
-      more: isHome && all.length > s.max, moreText: 'Ver ' + Math.min(25, all.length - s.max) + ' más', showMore: () => this.setState({ max: s.max + 25 }),
+      more: isHome && !code && all.length > s.max, moreText: 'Ver ' + Math.min(25, all.length - s.max) + ' más', showMore: () => this.setState({ max: s.max + 25 }),
       days: week.map((i) => { const on = sel === i, h = has(i); return { wd: i === 0 ? 'Hoy' : wd(i), num: num(i), on, label: full(i) + ' ' + num(i) + ' de ' + mon(i) + (h ? '' : ', sin eventos'),
         bg: on ? '#FFCC00' : '#0B0F19', fg: on ? '#0B0F19' : '#FFFFFF', dot: h ? (on ? '#0B0F19' : '#6BE092') : 'transparent',
         // Con una búsqueda en marcha, tocar otra vez el día vuelve a toda la semana

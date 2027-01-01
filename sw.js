@@ -1,5 +1,5 @@
 // SportText360 service worker. Sube VERSION a la vez que en app.js y ?v= en index.html.
-const VERSION='v7',CACHE='sporttext360-'+VERSION,V='?v='+VERSION.slice(1);
+const VERSION='v8',CACHE='sporttext360-'+VERSION,V='?v='+VERSION.slice(1);
 const CORE=['./','app.css'+V,'motor.js'+V,'app.js'+V,'aviso360.js'+V,'guia.js'+V,'novedades.json','eventos.json','manifest.webmanifest','icon.svg','icon-192.png','fonts/plex-400.woff2','fonts/plex-600.woff2','fonts/plex-mono-500.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>null)))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sporttext360-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
