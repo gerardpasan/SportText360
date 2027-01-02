@@ -25,13 +25,14 @@ class Logic {
   constructor(props) { this.props = props; }
   setState(o) { Object.assign(this.state, o); this.paint(); try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(KEEP.map((k) => [k, this.state[k]])))); } catch (e) {} }
   paint() {
-    const a = document.activeElement, id = a && a.id, pos = id && a.selectionStart, top = this.sc ? this.sc.scrollTop : 0, lado = root.querySelector('[data-lado]')?.scrollLeft;
+    const a = document.activeElement, id = a && a.id, pos = id && a.selectionStart, top = this.sc ? this.sc.scrollTop : 0, lados = [...root.querySelectorAll('[data-lado]')].map((n) => [n.dataset.lado, n.scrollLeft]);
     const idx = a && root.contains(a) ? [...root.querySelectorAll('button,a,input')].indexOf(a) : -1;
     const f = document.createDocumentFragment(), sc = this.renderVals();
     tpl.childNodes.forEach((n) => draw(n, sc, f));
     root.replaceChildren(f);
     if (this.sc) this.sc.scrollTop = top;
-    if (lado) { const n = root.querySelector('[data-lado]'); if (n) n.scrollLeft = lado; }
+    // Cada fila conserva su posición mientras siga siendo la misma
+    root.querySelectorAll('[data-lado]').forEach((n) => { const v = lados.find((x) => x[0] === n.dataset.lado); if (v) n.scrollLeft = v[1]; });
     const back = id ? document.getElementById(id) : root.querySelectorAll('button,a,input')[idx];
     if (back) { back.focus({ preventScroll: true }); if (id && back.setSelectionRange) back.setSelectionRange(pos, pos); }
   }

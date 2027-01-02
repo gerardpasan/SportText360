@@ -1,5 +1,14 @@
 [
  {
+  "version": "v15",
+  "fecha": "02/01/2027",
+  "titulo": "Busca por competición",
+  "cambios": [
+   "Nueva fila con LaLiga, Premier, Champions, NBA… Toca una y ves todos sus próximos partidos.",
+   "También puedes escribirla en el buscador."
+  ]
+ },
+ {
   "version": "v14",
   "fecha": "01/01/2027",
   "titulo": "¿Te aviso?",

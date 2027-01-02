@@ -29,7 +29,7 @@
   ];
   var PASOS = [
     ['Qué hay hoy, de un vistazo', 'Nada más abrir ves lo que está en directo y lo que empieza después, con la hora de tu país. Como el teletexto de siempre.'],
-    ['Busca, o ve por número', 'Escribe un equipo, un canal o un número de página: 301 abre Fútbol, como en el teletexto. Los números están en «P Guía». También puedes elegir el día, el deporte o «Gratis».'],
+    ['Busca, o ve por número', 'Escribe un equipo, una liga, un canal o un número de página: 301 abre Fútbol, como en el teletexto. Los números están en «P Guía». También puedes elegir el día, el deporte, la competición o «Gratis».'],
     ['Dónde verlo', 'Toca un evento para ver en qué plataforma se emite y si es gratis. SportText360 no emite nada: te lleva a la plataforma.'],
     ['Tus deportes y tus avisos', 'Con la estrella, tus deportes salen antes en el inicio. En «País» cambias los horarios. Toca la campana de un partido y, con la app instalada, te avisamos antes de que empiece.'],
     ['Compártelo con quien quieras', 'Con «Compartir» mandas el evento por WhatsApp con la hora, el canal y un enlace que lo abre directo. Tus ajustes se quedan solo en este móvil.']

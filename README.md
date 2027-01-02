@@ -42,6 +42,7 @@ Cada mañana, una tarea programada revisa la agenda y sube solo estos dos archiv
 
 ## Historial de versiones
 
+- **v15 · 02/01/2027:** filtro por competición en la portada y otros nombres de las ligas en el buscador.
 - **v14 · 01/01/2027:** el botón de avisos pasa a llamarse «¿Te aviso?», con campana.
 - **v13 · 01/01/2027:** pie y botones más compactos: caben más eventos en la pantalla.
 - **v12 · 01/01/2027:** los derbis salen solos en los mensajes y en los avisos (`datos/derbis.txt`).
