@@ -45,3 +45,5 @@ futbol|Mónaco|Niza|Derbi de la Costa Azul|1
 futbol|Bayern|Borussia Dortmund|El Clásico alemán|5
 futbol|Boca Juniors|River Plate|El Superclásico argentino|7
 futbol|Ajax|Feyenoord|El Clásico neerlandés|3
+futbol|Fenerbahçe|Galatasaray|Derbi de Estambul|3
+basket|Fenerbahçe|Galatasaray|Derbi de Estambul|1

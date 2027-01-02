@@ -4,15 +4,28 @@
 # Los derbis de derbis.txt salen solos: escribe aquí uno solo si quieres otro texto.
 # Solo hechos comprobados: finales, eliminatorias, derbis, estrenos, grandes partidos gratis. Nada de pronósticos ni exageraciones.
 
-2027-01-01|Cuartos de final, sesión 2|Mundial PDC|El Mundial de Dardos, gratis|Se completan las semifinales del Campeonato del Mundo.|1
 2027-01-02|Espanyol|LaLiga, jornada 18|Derbi barcelonés|Espanyol y Barça se ven las caras en LaLiga.|4
 2027-01-02|Denver Nuggets|NBA|Noche NBA en buen horario|Nuggets y Knicks, sin tener que madrugar.|1
+2027-01-02|Semifinales|Mundial PDC|Semifinales de dardos, gratis|Quedan cuatro en el Mundial. Hoy se deciden los dos finalistas.|2
 2027-01-03|Final|Mundial PDC|Final del Mundial de Dardos|Se decide el campeón del mundo.|5
 2027-01-03|Barça|Liga Endesa, jornada 16|Duelo clásico de la Liga Endesa|Barça y Baskonia, el domingo por la tarde.|2
+2027-01-03|Racing de Santander|LaLiga, jornada 18|LaLiga, gratis este domingo|Racing y Athletic Club se miden en El Sardinero, en abierto.|3
+2027-01-03|Carolina Panthers|NFL, semana 17|NFL gratis en la tele|Panthers y Seahawks, en la penúltima semana de la fase regular.|2
+2027-01-04|España|United Cup, grupos|Debut de España en la United Cup|Primera eliminatoria del equipo, ante Argentina y gratis.|2
+2027-01-04|Valencia Basket|Liga Endesa, jornada 15|Valencia Basket y Madrid, cara a cara|Duelo de Liga Endesa para empezar la semana.|2
+2027-01-05|Rayo Majadahonda|Copa del Rey, octavos|La Copa abre los octavos|El Rayo Majadahonda recibe al Atlético de Madrid.|2
 2027-01-06|Saltos: final masculina|Cuatro Trampolines, Bischofshofen|Se decide el Cuatro Trampolines|Cuarta y última parada del torneo de saltos.|3
 2027-01-06|CE Europa|Copa del Rey, octavos|Copa del Rey en abierto|El Real Madrid visita al CE Europa en octavos.|4
+2027-01-06|Barça|Euroliga|Euroliga en la noche de Reyes|El Barça recibe al Beşiktaş el 6 de enero.|1
 2027-01-07|Real Madrid|Euroliga|Noche grande de Euroliga|Real Madrid y Olympiacos, en la Euroliga.|3
+2027-01-07|Sporting de Gijón|Copa del Rey, octavos|El Barça visita El Molinón|Sporting y Barça se juegan el pase a cuartos de la Copa.|3
+2027-01-09|Deportivo|LaLiga, jornada 19|LaLiga, gratis en Riazor|Deportivo y Rayo Vallecano, en abierto el sábado.|2
+2027-01-09|Resumen del prólogo|Rally Dakar|Arranca el Dakar|El rally se pone en marcha con el prólogo.|3
 2027-01-10|Final|United Cup|Final de la United Cup|El primer gran título por equipos del año en el tenis.|4
+2027-01-10|Real Madrid|Liga Endesa, jornada 17|Última parada antes de la Copa|La jornada 17 cierra la lista de equipos de la Copa del Rey.|2
+2027-01-14|España|Mundial masculino, primera fase|Los Hispanos debutan en el Mundial|España y Turquía, estreno de la selección de balonmano.|7
+2027-01-17|Primera jornada|Open de Australia|Empieza el Open de Australia|Primer Grand Slam del año, para trasnochadores con raqueta.|7
+2027-01-17|Ciclocross, mujeres y hombres|Copa del Mundo, Benidorm|El ciclocross llega a Benidorm|La Copa del Mundo hace parada en casa.|3
 2027-01-19|Real Madrid|Champions League, jornada 7|Vuelve la Champions|El Real Madrid recibe al LASK en la penúltima jornada.|21
 2027-01-20|Sporting CP|Champions League, jornada 7|El Barça, en Lisboa|Sporting y Barça, en la Champions.|10
 2027-01-30|Final femenina|Open de Australia|Final del Open de Australia|El primer Grand Slam del año, en la final femenina.|14
